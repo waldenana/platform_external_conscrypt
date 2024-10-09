@@ -17,15 +17,24 @@
 
 package com.android.org.conscrypt;
 
+import com.android.org.conscrypt.metrics.MetricsCipher;
+import com.android.org.conscrypt.metrics.MetricsMode;
+import com.android.org.conscrypt.metrics.MetricsPadding;
+
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
+<<<<<<< PATCH SET (258fe0 [WIP] Add cipher usage metrics to Conscrypt)
+
+||||||| BASE
+=======
 import java.util.Arrays;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.ShortBufferException;
 import javax.crypto.spec.IvParameterSpec;
@@ -46,7 +55,11 @@ public class OpenSSLCipherChaCha20 extends OpenSSLCipher {
     private int currentBlockConsumedBytes = 0;
     private int blockCounter = 0;
 
-    public OpenSSLCipherChaCha20() {}
+    public OpenSSLCipherChaCha20() {
+        Platform.countCipherUsage(MetricsCipher.CHACHA20.getId(),
+            MetricsMode.NO_MODE.getId(),
+            MetricsPadding.NO_PADDING.getId());
+    }
 
     @Override
     void engineInitInternal(byte[] encodedKey, AlgorithmParameterSpec params, SecureRandom random)

@@ -952,11 +952,19 @@ final public class Platform {
         return NoopStatsLog.getInstance();
     }
 
+<<<<<<< PATCH SET (258fe0 [WIP] Add cipher usage metrics to Conscrypt)
+    public static void countCipherUsage(int cipherId, inh modeId, int paddingId) {
+        ConscryptStatsLog.write(cipherId, modeId, paddingId);
+    }
+
+||||||| BASE
+=======
     public static Source getStatsSource() {
         return Source.SOURCE_GMS;
     }
 
     // Only called from StatsLogImpl, so protected by build version check above.
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
     @TargetApi(30)
     public static int[] getUids() {
         return new int[] {Os.getuid(), Binder.getCallingUid()};

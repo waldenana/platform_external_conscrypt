@@ -88,6 +88,43 @@ public class ReflexiveStatsEvent {
         return builder.build();
     }
 
+<<<<<<< PATCH SET (258fe0 [WIP] Add cipher usage metrics to Conscrypt)
+    public static ReflexiveStatsEvent buildEvent(
+        int atomId, int cipherId, int modeId, int paddingId) {
+        ReflexiveStatsEvent.Builder builder = ReflexiveStatsEvent.newBuilder();
+        builder.setAtomId(atomId);
+        builder.writeInt(cipherId);
+        builder.writeInt(modeId);
+        builder.writeInt(paddingId);
+        builder.usePooledBuffer();
+        return builder.build();
+    }
+
+    static Object getSdkVersion() {
+        try {
+            OptionalMethod getSdkVersion =
+                    new OptionalMethod(Class.forName("dalvik.system.VMRuntime"),
+                                        "getSdkVersion");
+            return getSdkVersion.invokeStatic();
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
+    }
+
+||||||| BASE
+    static Object getSdkVersion() {
+        try {
+            OptionalMethod getSdkVersion =
+                    new OptionalMethod(Class.forName("dalvik.system.VMRuntime"),
+                                        "getSdkVersion");
+            return getSdkVersion.invokeStatic();
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
+    }
+
+=======
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
     /**
      * @hide This class is not part of the Android public SDK API
      */

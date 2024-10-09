@@ -47,6 +47,7 @@ public final class ConscryptStatsLog {
      * Usage: StatsLog.write(StatsLog.TLS_HANDSHAKE_REPORTED, boolean success, int protocol, int cipher_suite, int handshake_duration_millis, int source, int[] uid);<br>
      */
     public static final int TLS_HANDSHAKE_REPORTED = 317;
+    public static final int CONSCRYPT_CIPHER_USED = 500;
 
     /**
      * CertificateTransparencyLogListStateChanged certificate_transparency_log_list_state_changed<br>
@@ -199,6 +200,20 @@ public final class ConscryptStatsLog {
         ReflexiveStatsLog.write(builder.build());
     }
 
+<<<<<<< PATCH SET (258fe0 [WIP] Add cipher usage metrics to Conscrypt)
+    public static void write(int cipherId, int modeId, int paddingId) {
+        e.execute(new Runnable() {
+            @Override
+            public void run() {
+                ReflexiveStatsEvent event = ReflexiveStatsEvent.buildEvent(
+                    CONSCRYPT_CIPHER_USED, cipherId, modeId, paddingId);
+
+                ReflexiveStatsLog.write(event);
+            }
+        });
+    }
+||||||| BASE
+=======
     public static void write(int code, int arg1, int arg2, int arg3, int arg4) {
         final ReflexiveStatsEvent.Builder builder = ReflexiveStatsEvent.newBuilder();
         builder.setAtomId(code);
@@ -241,4 +256,5 @@ public final class ConscryptStatsLog {
     }
 
     // clang-format on
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
 }

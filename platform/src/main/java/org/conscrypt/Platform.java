@@ -560,9 +560,27 @@ final public class Platform {
         return System.currentTimeMillis();
     }
 
+<<<<<<< PATCH SET (258fe0 [WIP] Add cipher usage metrics to Conscrypt)
+    public static void countCipherUsage(int cipherId, int modeId, int paddingId) {
+        ConscryptStatsLog.write(cipherId, modeId, paddingId);
+    }
+
+    static void countTlsHandshake(
+            boolean success, String protocol, String cipherSuite, long durationLong) {
+        Protocol proto = Protocol.forName(protocol);
+        CipherSuite suite = CipherSuite.forName(cipherSuite);
+        int duration = (int) durationLong;
+||||||| BASE
+    static void countTlsHandshake(
+            boolean success, String protocol, String cipherSuite, long durationLong) {
+        Protocol proto = Protocol.forName(protocol);
+        CipherSuite suite = CipherSuite.forName(cipherSuite);
+        int duration = (int) durationLong;
+=======
     public static StatsLog getStatsLog() {
         return StatsLogImpl.getInstance();
     }
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
 
     public static Source getStatsSource() {
         return Source.SOURCE_MAINLINE;
