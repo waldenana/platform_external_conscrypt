@@ -16,6 +16,7 @@
  */
 package com.android.org.conscrypt.metrics;
 
+import com.android.org.conscrypt.metrics.GeneratedStatsLog;
 import com.android.org.conscrypt.Internal;
 
 /**
@@ -62,6 +63,46 @@ public final class ConscryptStatsLog {
      */
     public static final int CONSCRYPT_SERVICE_USED = 965;
 
+<<<<<<< PATCH SET (9175ff Add statslog java library to conscrypt)
+    private static final Object sdkVersion;
+    private static final boolean sdkVersionBiggerThan32;
+
+    static {
+        sdkVersion = getSdkVersion();
+        sdkVersionBiggerThan32 = (sdkVersion != null) && ((int) sdkVersion > 32);
+    }
+
+    @SuppressWarnings("NewApi")
+    public static void write(int atomId, boolean success, int protocol, int cipherSuite,
+            int duration, Source source, int[] uids) {
+      e.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (sdkVersionBiggerThan32) {
+                    GeneratedStatsLog.write(atomId, success, protocol, cipherSuite,
+                        duration, source.ordinal(), uids);
+                } else {
+                    ReflexiveStatsEvent event = ReflexiveStatsEvent.buildEvent(
+                            atomId, success, protocol, cipherSuite, duration,
+                            source.ordinal(), uids);
+                    ReflexiveStatsLog.write(event);
+                }
+            }
+        });
+||||||| BASE
+    public static void write(int atomId, boolean success, int protocol, int cipherSuite,
+            int duration, Source source, int[] uids) {
+      e.execute(new Runnable() {
+            @Override
+            public void run() {
+                ReflexiveStatsEvent event = ReflexiveStatsEvent.buildEvent(
+                        atomId, success, protocol, cipherSuite, duration,
+                        source.ordinal(), uids);
+
+                ReflexiveStatsLog.write(event);
+            }
+        });
+=======
     /**
      * CertificateTransparencyVerificationReported certificate_transparency_verification_reported<br>
      * Usage: StatsLog.write(StatsLog.CERTIFICATE_TRANSPARENCY_VERIFICATION_REPORTED, int result, int reason, int policy_compatibility_version, int major_version, int minor_version, int num_cert_scts, int num_ocsp_scts, int num_tls_scts);<br>
@@ -199,8 +240,23 @@ public final class ConscryptStatsLog {
 
         builder.usePooledBuffer();
         ReflexiveStatsLog.write(builder.build());
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
     }
 
+<<<<<<< PATCH SET (9175ff Add statslog java library to conscrypt)
+
+    static Object getSdkVersion() {
+        try {
+            OptionalMethod getSdkVersion =
+                    new OptionalMethod(Class.forName("dalvik.system.VMRuntime"),
+                                        "getSdkVersion");
+            return getSdkVersion.invokeStatic();
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
+    }
+||||||| BASE
+=======
     public static void write(int code, int arg1, int arg2, int arg3, int arg4) {
         final ReflexiveStatsEvent.Builder builder = ReflexiveStatsEvent.newBuilder();
         builder.setAtomId(code);
@@ -243,4 +299,5 @@ public final class ConscryptStatsLog {
     }
 
     // clang-format on
+>>>>>>> BASE      (cff369 [automerger skipped] Make assertValidCipherSuites more resis)
 }
