@@ -41,11 +41,14 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.PublicKey;
 import java.security.cert.X509Certificate;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.function.Supplier;
 
 @RunWith(JUnit4.class)
 public class LogStoreImplTest {
+    /** FakeStatsLog captures the events being reported */
     static class FakeStatsLog extends NoopStatsLog {
         public ArrayList<LogStore.State> states = new ArrayList<LogStore.State>();
 
@@ -78,6 +81,24 @@ public class LogStoreImplTest {
             return PolicyCompliance.COMPLY;
         }
     };
+
+    /* Time supplier that can be set to any arbitrary time */
+    static class TimeSupplier implements Supplier<Long> {
+        private long value;
+
+        TimeSupplier(long value) {
+            this.value = value;
+        }
+
+        @Override
+        public Long get() {
+            return value;
+        }
+
+        public void set(long value) {
+            this.value = value;
+        }
+    }
 
     // clang-format off
     static final String validLogList = "" +
@@ -149,17 +170,23 @@ public class LogStoreImplTest {
 "}";
     // clang-format on
 
+    Path grandParentDir;
+    Path parentDir;
     Path logList;
 
     @After
     public void tearDown() throws Exception {
-        Files.deleteIfExists(logList);
+        if (logList != null) {
+            Files.deleteIfExists(logList);
+            Files.deleteIfExists(parentDir);
+            Files.deleteIfExists(grandParentDir);
+        }
     }
 
     @Test
     public void loadValidLogList_Succeeds() throws Exception {
         FakeStatsLog metrics = new FakeStatsLog();
-        logList = writeFile(validLogList);
+        logList = writeLogList(validLogList);
         LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, logList, metrics);
         byte[] pem = ("-----BEGIN PUBLIC KEY-----\n"
                 + "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHblsqctplMVc5ramA7vSuNxUQxcomQwGAVAdnWTAWUYr"
@@ -188,7 +215,7 @@ public class LogStoreImplTest {
     public void loadMalformedLogList_Fails() throws Exception {
         FakeStatsLog metrics = new FakeStatsLog();
         String content = "}}";
-        logList = writeFile(content);
+        logList = writeLogList(content);
         LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, logList, metrics);
 
         assertEquals(
@@ -201,8 +228,8 @@ public class LogStoreImplTest {
     @Test
     public void loadMissingLogList_Fails() throws Exception {
         FakeStatsLog metrics = new FakeStatsLog();
-        logList = Paths.get("does_not_exist");
-        LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, logList, metrics);
+        Path missingLogList = Paths.get("missing_dir", "missing_subdir", "does_not_exist_log_list");
+        LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, missingLogList, metrics);
 
         assertEquals(
                 "The log state should be not found", LogStore.State.NOT_FOUND, store.getState());
@@ -211,9 +238,92 @@ public class LogStoreImplTest {
                 LogStore.State.NOT_FOUND, metrics.states.get(0));
     }
 
-    private Path writeFile(String content) throws IOException {
-        Path file = Files.createTempFile("test", null);
+    @Test
+    public void loadMissingAndThenFoundLogList_LogListIsLoaded() throws Exception {
+        FakeStatsLog metrics = new FakeStatsLog();
+        // Allocate a temporary file path and delete it. We keep the temporary
+        // path so that we can add a valid log list later on.
+        logList = writeLogList("");
+        Files.deleteIfExists(logList);
+        Files.deleteIfExists(parentDir);
+        Files.deleteIfExists(grandParentDir);
+        TimeSupplier fakeTime = new TimeSupplier(0);
+        PathWatcher watcher = new PathWatcher(logList, fakeTime);
+        LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, logList, metrics, watcher);
+
+        assertEquals(
+                "The log state should be not found", LogStore.State.NOT_FOUND, store.getState());
+
+        Files.createDirectory(grandParentDir);
+        Files.createDirectory(parentDir);
+        Files.write(logList, validLogList.getBytes());
+
+        // 10ms < 2min, we should not check the log list yet.
+        fakeTime.set(10);
+        assertEquals(
+                "The log state should be not found", LogStore.State.NOT_FOUND, store.getState());
+
+        // 3min, the log list should be reloadable.
+        fakeTime.set(3L * 60 * 1000);
+        assertEquals(
+                "The log state should be compliant", LogStore.State.COMPLIANT, store.getState());
+    }
+
+    @Test
+    public void loadExistingAndThenRemovedLogList_LogListIsNotFound() throws Exception {
+        FakeStatsLog metrics = new FakeStatsLog();
+        logList = writeLogList(validLogList);
+        TimeSupplier fakeTime = new TimeSupplier(0);
+        PathWatcher watcher = new PathWatcher(logList, fakeTime);
+        LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, logList, metrics, watcher);
+        assertEquals("The log should be loaded", LogStore.State.COMPLIANT, store.getState());
+
+        Files.delete(logList);
+
+        inotifyWaitState(store, LogStore.State.NOT_FOUND);
+        assertEquals(
+                "The log should have been refreshed", LogStore.State.NOT_FOUND, store.getState());
+    }
+
+    @Test
+    public void loadExistingLogListAndThenMoveDirectory_LogListIsNotFound() throws Exception {
+        FakeStatsLog metrics = new FakeStatsLog();
+        logList = writeLogList(validLogList);
+        TimeSupplier fakeTime = new TimeSupplier(0);
+        PathWatcher watcher = new PathWatcher(logList, fakeTime);
+        LogStore store = new LogStoreImpl(alwaysCompliantStorePolicy, logList, metrics, watcher);
+        assertEquals("The log should be loaded", LogStore.State.COMPLIANT, store.getState());
+
+        Path oldParentDir = parentDir;
+        parentDir = grandParentDir.resolve("more_current");
+        Files.move(oldParentDir, parentDir);
+        logList = parentDir.resolve("log_list.json");
+
+        inotifyWaitState(store, LogStore.State.NOT_FOUND);
+        assertEquals(
+                "The log should have been refreshed", LogStore.State.NOT_FOUND, store.getState());
+    }
+
+    private Path writeLogList(String content) throws IOException {
+        grandParentDir = Files.createTempDirectory("v1");
+        parentDir = Files.createDirectory(grandParentDir.resolve("current"));
+        Path file = Files.createFile(parentDir.resolve("log_list.json"));
         Files.write(file, content.getBytes());
         return file;
+    }
+
+    /* We are testing the real inotify interface from the system. There could
+     * be some delay between the file being deleted and the notification to the
+     * process. In practice, this is about 1~5ms. Iterate a few times (20ms at
+     * most), to avoid any flakiness in the test.
+     */
+    private void inotifyWaitState(LogStore store, LogStore.State expectedState)
+            throws InterruptedException {
+        for (int i = 0; i < 10; i++) {
+            if (store.getState() == expectedState) {
+                break;
+            }
+            Thread.sleep(2);
+        }
     }
 }
