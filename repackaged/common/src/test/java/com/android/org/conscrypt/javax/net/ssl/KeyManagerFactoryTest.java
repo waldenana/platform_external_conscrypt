@@ -30,7 +30,6 @@ import com.android.org.conscrypt.java.security.StandardNames;
 import com.android.org.conscrypt.java.security.TestKeyStore;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -325,7 +324,6 @@ public class KeyManagerFactoryTest {
     }
 
     @Test
-    @Ignore
     public void test_KeyManagerFactory_getInstance() throws Exception {
         ServiceTester.test("KeyManagerFactory")
             .run(new ServiceTester.Test() {
