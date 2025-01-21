@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34407fab_1921cb9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T16:58:35Z",
+      "side": 1,
+      "message": "SG.",
+      "parentUuid": "677568e5_b870815a",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e29b98_d130b3e1",
@@ -135,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d32eba_0670ad50",
+        "filename": "repackaged/common/src/main/java/com/android/org/conscrypt/Spake2PlusKeyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T16:58:35Z",
+      "side": 1,
+      "message": "Cool",
+      "parentUuid": "7853ed18_39718dd2",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "717cfe40_6c24935e",
@@ -172,6 +214,30 @@
           ]
         }
       ],
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c24fc5_b7bad879",
+        "filename": "repackaged/common/src/main/java/com/android/org/conscrypt/Spake2PlusTrustManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T16:58:35Z",
+      "side": 1,
+      "message": "Reolved.",
+      "parentUuid": "717cfe40_6c24935e",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 61
+      },
       "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -397,6 +463,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bede47_56c81655",
+        "filename": "repackaged/platform/src/main/java/com/android/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T16:58:35Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "45eb80df_43a3860e",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2194b3bc_0d3205c1",
@@ -410,6 +500,30 @@
       "writtenOn": "2025-01-21T16:42:05Z",
       "side": 1,
       "message": "Delete.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6e8f10_8e27ccd0",
+        "filename": "repackaged/platform/src/main/java/com/android/org/conscrypt/PakeTrustManagerFactory.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T16:58:35Z",
+      "side": 1,
+      "message": "REsolved.",
+      "parentUuid": "2194b3bc_0d3205c1",
       "range": {
         "startLine": 39,
         "startChar": 0,
