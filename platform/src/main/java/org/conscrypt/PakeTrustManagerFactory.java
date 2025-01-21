@@ -64,6 +64,11 @@ public class PakeTrustManagerFactory extends TrustManagerFactorySpi {
      */
     @Override
     public TrustManager[] engineGetTrustManagers() {
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
         return new TrustManager[] { new Spake2PlusTrustManager() };
+||||||| BASE
+=======
+        return new TrustManager[] {new Spake2PlusTrustManager()};
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
     }
 }

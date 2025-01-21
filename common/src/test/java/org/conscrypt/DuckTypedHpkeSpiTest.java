@@ -248,7 +248,14 @@ public class DuckTypedHpkeSpiTest {
         // Verify the SPI is indeed foreign.
         assertTrue(duckTyped.getDelegate() instanceof HpkeForeignSpi);
 
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
         // And that it is delegating to a real HpkeImpl, so we can test it.
+||||||| BASE
+        // And that it is delegating to a real HpkeImpl, so we can test it.
+        HpkeForeignSpi foreign = (HpkeForeignSpi) duckTyped.getDelegate();
+=======
+        // And that it is delegating to a real implementation, so we can test it.
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
         assertNotNull(duckTyped.getDelegate());
     }
 

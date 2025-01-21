@@ -30,6 +30,11 @@ import dalvik.system.CloseGuard;
 import org.conscrypt.NativeCrypto;
 import org.conscrypt.ct.CertificateTransparency;
 import org.conscrypt.metrics.CertificateTransparencyVerificationReason;
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
+||||||| BASE
+=======
+import org.conscrypt.metrics.NoopStatsLog;
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
 import org.conscrypt.metrics.Source;
 import org.conscrypt.metrics.StatsLog;
 import org.conscrypt.metrics.StatsLogImpl;
