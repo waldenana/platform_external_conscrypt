@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34acc8c_237d1fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:25:18Z",
+      "side": 1,
+      "message": "This is a large merge commit, which means all the upstream commits end up in PARENT 1, and then conflict resolution and repackaging happens in the final merge commit, which you will see for many files resets them to unchanged, which is expected because the change originated on AOSP and was later upstreamed.\n\nLocal tests still running.",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
