@@ -295,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44221828_15efe476",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/SSLSocketTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T17:18:49Z",
+      "side": 1,
+      "message": "I can also do this in the follow up with the string comparison change.",
+      "parentUuid": "dc3fc48b_4a2894c0",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1261b76_9d8eb8f2",
         "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
         "patchSetId": 1
