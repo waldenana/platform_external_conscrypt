@@ -356,6 +356,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aae62f_aa0018c5",
+        "filename": "repackaged/openjdk/src/main/java/com/android/org/conscrypt/Platform.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:56:38Z",
+      "side": 1,
+      "message": "Actually GMS uses the android Platform.java, but same reasoning applies.",
+      "parentUuid": "d74e3526_e6124466",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45eb80df_43a3860e",
