@@ -242,6 +242,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6da0be6_d527572f",
+        "filename": "repackaged/openjdk/src/main/java/com/android/org/conscrypt/Platform.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T16:42:48Z",
+      "side": 1,
+      "message": "That\u0027s for gms. We decided we do not want to filter it there.",
+      "parentUuid": "8460b9bf_68060c8a",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45eb80df_43a3860e",
