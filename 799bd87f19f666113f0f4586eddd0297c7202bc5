@@ -16,6 +16,57 @@
       "message": "This is a large merge commit, which means all the upstream commits end up in PARENT 1, and then conflict resolution and repackaging happens in the final merge commit, which you will see for many files resets them to unchanged, which is expected because the change originated on AOSP and was later upstreamed.\n\nLocal tests still running.",
       "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee66fed_363897bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-01-21T16:37:28Z",
+      "side": 1,
+      "message": "Wow, the formatting difference causes a lot of conflicts. Thanks for resolving these!",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1261b76_9d8eb8f2",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-01-21T16:37:28Z",
+      "side": 1,
+      "message": "This looks wrong. I think it shouldn\u0027t be here given the next `if` and `else`.",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8460b9bf_68060c8a",
+        "filename": "repackaged/openjdk/src/main/java/com/android/org/conscrypt/Platform.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-01-21T16:37:28Z",
+      "side": 1,
+      "message": "We don\u0027t want to filter TLSv1 in Android anymore? I thought we still need to do it.",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
