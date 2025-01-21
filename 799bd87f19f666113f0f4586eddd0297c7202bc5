@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c631c1b_6c1f99af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:49:45Z",
+      "side": 1,
+      "message": "Git is a bit over-picky... If two sides of a merge touch the same lines, even if they change them to the same thing, it conflicts.  Maybe there\u0027s a setting I can tweak.",
+      "parentUuid": "bee66fed_363897bd",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e29b98_d130b3e1",
@@ -186,6 +204,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29b01f2d_158d9ba1",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:49:45Z",
+      "side": 1,
+      "message": "*sigh* it looks like Github is missing https://r.android.com/3451851 - i.e. see https://r.android.com/c/platform/external/conscrypt/+/3451851/5/common/src/test/java/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java - great catch!\n\nAs it\u0027s almost entirely test code, I *think* we can upstream and downstream it in a subsequent CL rather than having to rework this one.\n\nAlso this code is buggy - you can\u0027t use `\u003d\u003d` for String comparisons",
+      "parentUuid": "f1261b76_9d8eb8f2",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ceac4ae_e536bba4",
         "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
         "patchSetId": 1
@@ -255,6 +291,24 @@
       "writtenOn": "2025-01-21T16:42:48Z",
       "side": 1,
       "message": "That\u0027s for gms. We decided we do not want to filter it there.",
+      "parentUuid": "8460b9bf_68060c8a",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74e3526_e6124466",
+        "filename": "repackaged/openjdk/src/main/java/com/android/org/conscrypt/Platform.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:49:45Z",
+      "side": 1,
+      "message": "This is the OpenJDK Platform.java though 😊",
       "parentUuid": "8460b9bf_68060c8a",
       "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
