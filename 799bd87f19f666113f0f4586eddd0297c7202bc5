@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc6d711_930b1616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T17:25:15Z",
+      "side": 1,
+      "message": "Local tests now all pass.",
+      "parentUuid": "b34acc8c_237d1fbd",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e29b98_d130b3e1",
@@ -317,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035e7a56_85301cab",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/SSLSocketTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T17:25:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44221828_15efe476",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1261b76_9d8eb8f2",
@@ -420,6 +462,24 @@
       "side": 1,
       "message": "Yes, (2) sounds much better.",
       "parentUuid": "9ccb1ac7_542f2d0d",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574ebcbc_a95eb2fe",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T17:25:15Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0e452da2_bdabaae0",
       "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
