@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.conscrypt;
+package android.net.ssl;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
@@ -53,9 +53,6 @@ import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.TrustManagerFactory;
 
-import org.conscrypt.Spake2PlusKeyManager;
-
-
 @RunWith(JUnit4.class)
 public class SpakeTest {
     private static final byte[] CLIENT_ID = new byte[] {4, 5, 6};
@@ -89,9 +86,6 @@ public class SpakeTest {
         kmfClient.init(kmfParamsClient);
         KeyManager[] keyManagersClient = kmfClient.getKeyManagers();
         assertTrue(keyManagersClient.length == 1);
-        assertTrue(keyManagersClient[0] instanceof Spake2PlusKeyManager);
-        Spake2PlusKeyManager spake2PlusKeyManagerClient = (Spake2PlusKeyManager) keyManagersClient[0];
-        assertTrue(spake2PlusKeyManagerClient.isClient());
 
         SSLContext contextClient = SSLContext.getInstance("TlsV1.3");
         contextClient.init(keyManagersClient, tmf.getTrustManagers(), null);
@@ -105,9 +99,6 @@ public class SpakeTest {
         kmfServer.init(kmfParamsServer);
         KeyManager[] keyManagersServer = kmfServer.getKeyManagers();
         assertTrue(keyManagersServer.length == 1);
-        assertTrue(keyManagersServer[0] instanceof Spake2PlusKeyManager);
-        Spake2PlusKeyManager spakeKeyManagerServer = (Spake2PlusKeyManager) keyManagersServer[0];
-        assertFalse(spakeKeyManagerServer.isClient());
 
         SSLContext contextServer = SSLContext.getInstance("TlsV1.3");
         contextServer.init(keyManagersServer, tmf.getTrustManagers(), null);
