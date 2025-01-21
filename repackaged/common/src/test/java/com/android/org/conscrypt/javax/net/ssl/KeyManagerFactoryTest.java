@@ -151,7 +151,7 @@ public class KeyManagerFactoryTest {
             }
         }
 
-        if (kmf.getAlgorithm() == "PAKE") {
+        if (kmf.getAlgorithm().equals("PAKE")) {
             assertThrows(KeyStoreException.class, () -> kmf.init(null, null));
             return;
         }
