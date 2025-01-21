@@ -366,6 +366,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c8b6fa6_9f4e9c80",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T17:17:24Z",
+      "side": 1,
+      "message": "2 works for me. I can do upstreaming after (and change the string comparison)",
+      "parentUuid": "9ccb1ac7_542f2d0d",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ceac4ae_e536bba4",
         "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
         "patchSetId": 1
@@ -401,6 +419,30 @@
           ]
         }
       ],
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865902d9_184ab151",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-01-21T17:17:24Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "0ceac4ae_e536bba4",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 9
+      },
       "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
