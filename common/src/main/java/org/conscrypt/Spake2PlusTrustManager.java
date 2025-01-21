@@ -23,10 +23,19 @@ import javax.net.ssl.TrustManager;
  */
 @Internal
 public class Spake2PlusTrustManager implements TrustManager {
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
 
   Spake2PlusTrustManager() {}
 
   public void checkClientTrusted() {}
 
   public void checkServerTrusted() {}
+||||||| BASE
+=======
+    Spake2PlusTrustManager() {}
+
+    public void checkClientTrusted() {}
+
+    public void checkServerTrusted() {}
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
 }

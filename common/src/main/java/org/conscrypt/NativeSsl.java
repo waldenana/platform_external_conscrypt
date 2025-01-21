@@ -25,6 +25,10 @@ import static org.conscrypt.NativeConstants.SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
 import static org.conscrypt.NativeConstants.SSL_VERIFY_NONE;
 import static org.conscrypt.NativeConstants.SSL_VERIFY_PEER;
 
+import org.conscrypt.NativeCrypto.SSLHandshakeCallbacks;
+import org.conscrypt.SSLParametersImpl.AliasChooser;
+import org.conscrypt.SSLParametersImpl.PSKCallbacks;
+
 import java.io.FileDescriptor;
 import java.io.IOException;
 import java.net.SocketException;
@@ -40,15 +44,13 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+
 import javax.crypto.SecretKey;
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.X509KeyManager;
 import javax.net.ssl.X509TrustManager;
 import javax.security.auth.x500.X500Principal;
-import org.conscrypt.NativeCrypto.SSLHandshakeCallbacks;
-import org.conscrypt.SSLParametersImpl.AliasChooser;
-import org.conscrypt.SSLParametersImpl.PSKCallbacks;
 
 /**
  * A utility wrapper that abstracts operations on the underlying native SSL instance.
@@ -89,10 +91,16 @@ final class NativeSsl {
 
     void initSpake() throws SSLException, InvalidAlgorithmParameterException {
         Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
         byte[] context =
                 spakeKeyManager.getContext() == null
                         ? "spake2+".getBytes()
                         : spakeKeyManager.getContext();
+||||||| BASE
+=======
+        byte[] context = spakeKeyManager.getContext() == null ? "spake2+".getBytes()
+                                                              : spakeKeyManager.getContext();
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
         byte[] idProverArray = spakeKeyManager.getIdProver();
         byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
         byte[] pwArray = spakeKeyManager.getPassword();
@@ -353,7 +361,12 @@ final class NativeSsl {
         // not registered at the moment.
         if (!parameters.isSpake()) {
             NativeCrypto.setEnabledCipherSuites(
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
                 ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
+||||||| BASE
+=======
+                    ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
         }
 
         if (parameters.applicationProtocols.length > 0) {
@@ -395,7 +408,12 @@ final class NativeSsl {
         NativeCrypto.SSL_set_mode(ssl, this, SSL_MODE_CBC_RECORD_SPLITTING);
 
         if (!parameters.isSpake()) {
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
           setCertificateValidation();
+||||||| BASE
+=======
+            setCertificateValidation();
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
         }
         setTlsChannelId(channelIdPrivateKey);
     }

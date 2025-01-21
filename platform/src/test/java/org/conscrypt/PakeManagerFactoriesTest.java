@@ -22,6 +22,7 @@ import static org.junit.Assert.assertThrows;
 
 import android.net.ssl.PakeClientKeyManagerParameters;
 import android.net.ssl.PakeOption;
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.KeyManager;
 import javax.net.ssl.ManagerFactoryParameters;
@@ -82,6 +83,68 @@ public class PakeManagerFactoriesTest {
                         .setServerId(SERVER_ID.clone())
                         .addOption(option)
                         .build();
+||||||| BASE
+=======
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyStoreException;
+
+import javax.net.ssl.KeyManager;
+import javax.net.ssl.ManagerFactoryParameters;
+import javax.net.ssl.TrustManager;
+
+/**
+ * @hide This class is not part of the Android public SDK API
+ */
+public class PakeManagerFactoriesTest {
+    private static final byte[] CLIENT_ID = new byte[] {4, 5, 6};
+    private static final byte[] SERVER_ID = new byte[] {7, 8, 9};
+
+    @Test
+    public void testEngineInitParameters() throws InvalidAlgorithmParameterException {
+        PakeKeyManagerFactory keyManagerFactory = new PakeKeyManagerFactory();
+
+        byte[] password = new byte[] {1, 2, 3};
+        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                                    .addMessageComponent("password", password)
+                                    .build();
+
+        assertThrows(KeyStoreException.class, () -> keyManagerFactory.engineInit(null, null));
+
+        PakeClientKeyManagerParameters params =
+                new PakeClientKeyManagerParameters.Builder().addOption(option).build();
+        // Initialize with valid parameters
+        keyManagerFactory.engineInit(params);
+        // Try to initialize again
+        assertThrows(IllegalStateException.class, () -> keyManagerFactory.engineInit(params));
+
+        PakeTrustManagerFactory trustManagerFactory = new PakeTrustManagerFactory();
+        // The trust manager factory does not accept parameters
+        assertThrows(InvalidAlgorithmParameterException.class,
+                () -> trustManagerFactory.engineInit(params));
+        trustManagerFactory.engineInit((ManagerFactoryParameters) null);
+    }
+
+    @Test
+    public void testEngineGetKeyManagers() throws InvalidAlgorithmParameterException {
+        PakeKeyManagerFactory factory = new PakeKeyManagerFactory();
+        assertThrows(IllegalStateException.class, () -> factory.engineGetKeyManagers());
+
+        byte[] password = new byte[] {1, 2, 3};
+        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                                    .addMessageComponent("password", password)
+                                    .build();
+
+        PakeClientKeyManagerParameters params = new PakeClientKeyManagerParameters.Builder()
+                                                        .setClientId(CLIENT_ID.clone())
+                                                        .setServerId(SERVER_ID.clone())
+                                                        .addOption(option)
+                                                        .build();
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
 
         factory.engineInit(params);
         KeyManager[] keyManagers = factory.engineGetKeyManagers();

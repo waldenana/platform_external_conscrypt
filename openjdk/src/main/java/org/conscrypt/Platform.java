@@ -99,7 +99,12 @@ final public class Platform {
     private static final Method GET_CURVE_NAME_METHOD;
     static boolean DEPRECATED_TLS_V1 = true;
     static boolean ENABLED_TLS_V1 = false;
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
     private static boolean FILTERED_TLS_V1 = true;
+||||||| BASE
+=======
+    private static boolean FILTERED_TLS_V1 = false;
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
 
     static {
         NativeCrypto.setTlsV1DeprecationStatus(DEPRECATED_TLS_V1, ENABLED_TLS_V1);

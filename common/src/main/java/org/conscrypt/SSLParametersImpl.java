@@ -145,7 +145,12 @@ final class SSLParametersImpl implements Cloneable {
                 if (x509KeyManager != null || pskKeyManager != null) {
                     throw new KeyManagementException(
                             "Spake2PlusManagers should not be set with X509KeyManager,"
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
                                 + " x509TrustManager or PSKKeyManager");
+||||||| BASE
+=======
+                            + " x509TrustManager or PSKKeyManager");
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
                 }
                 setUseClientMode(spake2PlusKeyManager.isClient());
             }
@@ -184,8 +189,16 @@ final class SSLParametersImpl implements Cloneable {
         }
         boolean x509CipherSuitesNeeded = (x509KeyManager != null) || (x509TrustManager != null);
         boolean pskCipherSuitesNeeded = pskKeyManager != null;
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
         enabledCipherSuites = getDefaultCipherSuites(
                 x509CipherSuitesNeeded, pskCipherSuitesNeeded, isSpake());
+||||||| BASE
+        enabledCipherSuites = getDefaultCipherSuites(
+                x509CipherSuitesNeeded, pskCipherSuitesNeeded);
+=======
+        enabledCipherSuites =
+                getDefaultCipherSuites(x509CipherSuitesNeeded, pskCipherSuitesNeeded, isSpake());
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
 
         // We ignore the SecureRandom passed in by the caller. The native code below
         // directly accesses /dev/urandom, which makes it irrelevant.
@@ -193,6 +206,7 @@ final class SSLParametersImpl implements Cloneable {
 
     // Copy constructor for the purposes of changing the final fields
     @SuppressWarnings("deprecation") // for PSKKeyManager
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
     private SSLParametersImpl(
             ClientSessionContext clientSessionContext,
             ServerSessionContext serverSessionContext,
@@ -202,6 +216,20 @@ final class SSLParametersImpl implements Cloneable {
             Spake2PlusTrustManager spake2PlusTrustManager,
             Spake2PlusKeyManager spake2PlusKeyManager,
             SSLParametersImpl sslParams) {
+||||||| BASE
+    private SSLParametersImpl(ClientSessionContext clientSessionContext,
+        ServerSessionContext serverSessionContext,
+        X509KeyManager x509KeyManager,
+        PSKKeyManager pskKeyManager,
+        X509TrustManager x509TrustManager,
+        SSLParametersImpl sslParams) {
+=======
+    private SSLParametersImpl(ClientSessionContext clientSessionContext,
+            ServerSessionContext serverSessionContext, X509KeyManager x509KeyManager,
+            PSKKeyManager pskKeyManager, X509TrustManager x509TrustManager,
+            Spake2PlusTrustManager spake2PlusTrustManager,
+            Spake2PlusKeyManager spake2PlusKeyManager, SSLParametersImpl sslParams) {
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
         this.clientSessionContext = clientSessionContext;
         this.serverSessionContext = serverSessionContext;
         this.x509KeyManager = x509KeyManager;
@@ -571,6 +599,7 @@ final class SSLParametersImpl implements Cloneable {
     }
 
     SSLParametersImpl cloneWithTrustManager(X509TrustManager newTrustManager) {
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
         return new SSLParametersImpl(clientSessionContext, serverSessionContext,
             x509KeyManager, pskKeyManager, newTrustManager, null, null, this);
     }
@@ -578,6 +607,18 @@ final class SSLParametersImpl implements Cloneable {
     SSLParametersImpl cloneWithSpake() {
         return new SSLParametersImpl(clientSessionContext, serverSessionContext,
             null, null, null, spake2PlusTrustManager, spake2PlusKeyManager, this);
+||||||| BASE
+        return new SSLParametersImpl(clientSessionContext, serverSessionContext,
+            x509KeyManager, pskKeyManager, newTrustManager, this);
+=======
+        return new SSLParametersImpl(clientSessionContext, serverSessionContext, x509KeyManager,
+                pskKeyManager, newTrustManager, null, null, this);
+    }
+
+    SSLParametersImpl cloneWithSpake() {
+        return new SSLParametersImpl(clientSessionContext, serverSessionContext, null, null, null,
+                spake2PlusTrustManager, spake2PlusKeyManager, this);
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
     }
 
     private static X509KeyManager getDefaultX509KeyManager() throws KeyManagementException {
@@ -744,10 +785,16 @@ final class SSLParametersImpl implements Cloneable {
         this.useCipherSuitesOrder = useCipherSuitesOrder;
     }
 
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
     private static String[] getDefaultCipherSuites(
             boolean x509CipherSuitesNeeded,
             boolean pskCipherSuitesNeeded,
             boolean spake2PlusCipherSuitesNeeded) {
+||||||| BASE
+=======
+    private static String[] getDefaultCipherSuites(boolean x509CipherSuitesNeeded,
+            boolean pskCipherSuitesNeeded, boolean spake2PlusCipherSuitesNeeded) {
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
         if (spake2PlusCipherSuitesNeeded) {
             return NativeCrypto.DEFAULT_SPAKE_CIPHER_SUITES;
         }

@@ -16,13 +16,21 @@
 
 package org.conscrypt.ct;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+
 import static java.nio.charset.StandardCharsets.US_ASCII;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-import junit.framework.TestCase;
-
 import org.conscrypt.OpenSSLKey;
 import org.conscrypt.metrics.NoopStatsLog;
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
+||||||| BASE
+=======
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -37,7 +45,14 @@ import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Base64;
 
+<<<<<<< HEAD   (9af440 [automerger skipped] Update certificate used for testing bla)
 public class LogStoreImplTest extends TestCase {
+||||||| BASE
+public class LogStoreImplTest extends TestCase {
+=======
+@RunWith(JUnit4.class)
+public class LogStoreImplTest {
+>>>>>>> BRANCH (63ac9c Rename registration_record to L for SPAKE2+ parameters (#129)
     static class FakeStatsLog extends NoopStatsLog {
         public ArrayList<LogStore.State> states = new ArrayList<LogStore.State>();
 
@@ -71,6 +86,7 @@ public class LogStoreImplTest extends TestCase {
         }
     };
 
+    @Test
     public void test_loadValidLogList() throws Exception {
         // clang-format off
         String content = "" +
@@ -170,6 +186,7 @@ public class LogStoreImplTest extends TestCase {
                 metrics.states.get(0), LogStore.State.COMPLIANT);
     }
 
+    @Test
     public void test_loadMalformedLogList() throws Exception {
         FakeStatsLog metrics = new FakeStatsLog();
         String content = "}}";
@@ -183,6 +200,7 @@ public class LogStoreImplTest extends TestCase {
                 metrics.states.get(0), LogStore.State.MALFORMED);
     }
 
+    @Test
     public void test_loadMissingLogList() throws Exception {
         FakeStatsLog metrics = new FakeStatsLog();
         File logList = new File("does_not_exist");
