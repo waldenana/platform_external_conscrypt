@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "677568e5_b870815a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:53:13Z",
+      "side": 1,
+      "message": "Let\u0027s roll with it for now, but we need to double check the upstream clang-format config against the AOSP standard.",
+      "parentUuid": "0ee8cc58_6623b8ff",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41e29b98_d130b3e1",
         "filename": "repackaged/common/src/main/java/com/android/org/conscrypt/Spake2PlusKeyManager.java",
         "patchSetId": 1
@@ -83,6 +101,30 @@
       "writtenOn": "2025-01-21T16:42:05Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7853ed18_39718dd2",
+        "filename": "repackaged/common/src/main/java/com/android/org/conscrypt/Spake2PlusKeyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T16:53:13Z",
+      "side": 1,
+      "message": "This is generated code, so it should be harmless (but it\u0027s a currysrc bug).",
+      "parentUuid": "41e29b98_d130b3e1",
       "range": {
         "startLine": 28,
         "startChar": 0,
