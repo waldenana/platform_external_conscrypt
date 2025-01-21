@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dcf258_a94e4579",
+        "filename": "common/src/main/java/org/conscrypt/Spake2PlusKeyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-21T14:19:59Z",
+      "side": 1,
+      "message": "Nice that you fixed the lines you touched, but it looks like the original (and maybe others) in this series were submitted with an indent of 2.  Can we try and fix them please to use the AOSP style while their git history is still young?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "c7efc39ba3f2d2accf12a4a235ff60be700a6d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
