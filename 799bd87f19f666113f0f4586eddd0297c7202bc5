@@ -330,6 +330,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e919a803_688ef967",
+        "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-01-21T17:00:59Z",
+      "side": 1,
+      "message": "\u003e you can\u0027t use \u003d\u003d for String comparisons\n\n😮 I missed that in the original review.",
+      "parentUuid": "29b01f2d_158d9ba1",
+      "revId": "799bd87f19f666113f0f4586eddd0297c7202bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ceac4ae_e536bba4",
         "filename": "repackaged/common/src/test/java/com/android/org/conscrypt/javax/net/ssl/TrustManagerFactoryTest.java",
         "patchSetId": 1
