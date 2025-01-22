@@ -84,12 +84,13 @@ public class TrustManagerFactoryTest {
         assertNotNull(tmf.getAlgorithm());
         assertNotNull(tmf.getProvider());
 
-        if (tmf.getAlgorithm() == "PAKE") {
-            return;
-        }
-
         // before init
+<<<<<<< HEAD   (623001 [automerger skipped] Merge "Update test certs for CertBlockl)
         if (tmf.getAlgorithm() != "PAKE") {
+||||||| BASE
+=======
+        if (!tmf.getAlgorithm().equals("PAKE")) {
+>>>>>>> BRANCH (dad8ff Add testing for PAKE in TrustManagerFactory and KeyManagerFa)
             try {
                 tmf.getTrustManagers();
                 fail();
@@ -148,7 +149,12 @@ public class TrustManagerFactoryTest {
         test_TrustManagerFactory_getTrustManagers(tmf);
 
         // init with specific key store
+<<<<<<< HEAD   (623001 [automerger skipped] Merge "Update test certs for CertBlockl)
         if (tmf.getAlgorithm() != "PAKE") {
+||||||| BASE
+=======
+        if (!tmf.getAlgorithm().equals("PAKE")) {
+>>>>>>> BRANCH (dad8ff Add testing for PAKE in TrustManagerFactory and KeyManagerFa)
             tmf.init(getTestKeyStore().keyStore);
             test_TrustManagerFactory_getTrustManagers(tmf);
         }
