@@ -91,8 +91,10 @@ final class NativeSsl {
 
     void initSpake() throws SSLException, InvalidAlgorithmParameterException {
         Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
-        byte[] context = spakeKeyManager.getContext() == null ? "spake2+".getBytes()
-                                                              : spakeKeyManager.getContext();
+        byte[] context =
+                spakeKeyManager.getContext() == null
+                        ? "spake2+".getBytes()
+                        : spakeKeyManager.getContext();
         byte[] idProverArray = spakeKeyManager.getIdProver();
         byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
         byte[] pwArray = spakeKeyManager.getPassword();
@@ -101,8 +103,6 @@ final class NativeSsl {
         byte[] lArray = spakeKeyManager.getL();
         boolean isClient = spakeKeyManager.isClient();
 
-        // TODO: uncomment this once the native code is ready.
-        /*
         if (pwArray != null) {
             NativeCrypto.SSL_CTX_set_spake_credential(
                 context, pwArray, idProverArray,
@@ -116,7 +116,6 @@ final class NativeSsl {
                 context, w0Array, lArray,
                 idProverArray, idVerifierArray, this);
         }
-        */
     }
 
     void offerToResumeSession(long sslSessionNativePointer) throws SSLException {
@@ -349,12 +348,9 @@ final class NativeSsl {
                     + " are no longer supported and were filtered from the list");
         }
         NativeCrypto.setEnabledProtocols(ssl, this, parameters.enabledProtocols);
-        // Not sure if we need to do this for SPAKE, but the SPAKE cipher suite
-        // not registered at the moment.
-        if (!parameters.isSpake()) {
-            NativeCrypto.setEnabledCipherSuites(
-                    ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
-        }
+
+        NativeCrypto.setEnabledCipherSuites(
+            ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
 
         if (parameters.applicationProtocols.length > 0) {
             NativeCrypto.setApplicationProtocols(ssl, this, isClient(), parameters.applicationProtocols);
