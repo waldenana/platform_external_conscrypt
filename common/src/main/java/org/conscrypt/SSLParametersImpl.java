@@ -749,7 +749,9 @@ final class SSLParametersImpl implements Cloneable {
             boolean pskCipherSuitesNeeded,
             boolean spake2PlusCipherSuitesNeeded) {
         if (spake2PlusCipherSuitesNeeded) {
-            return NativeCrypto.DEFAULT_SPAKE_CIPHER_SUITES;
+            return SSLUtils.concat(
+                    NativeCrypto.DEFAULT_SPAKE_CIPHER_SUITES,
+                    new String[] {NativeCrypto.TLS_EMPTY_RENEGOTIATION_INFO_SCSV});
         }
         if (x509CipherSuitesNeeded) {
             // X.509 based cipher suites need to be listed.
