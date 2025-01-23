@@ -25,10 +25,6 @@ import static org.conscrypt.NativeConstants.SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
 import static org.conscrypt.NativeConstants.SSL_VERIFY_NONE;
 import static org.conscrypt.NativeConstants.SSL_VERIFY_PEER;
 
-import org.conscrypt.NativeCrypto.SSLHandshakeCallbacks;
-import org.conscrypt.SSLParametersImpl.AliasChooser;
-import org.conscrypt.SSLParametersImpl.PSKCallbacks;
-
 import java.io.FileDescriptor;
 import java.io.IOException;
 import java.net.SocketException;
@@ -44,13 +40,15 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-
 import javax.crypto.SecretKey;
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.X509KeyManager;
 import javax.net.ssl.X509TrustManager;
 import javax.security.auth.x500.X500Principal;
+import org.conscrypt.NativeCrypto.SSLHandshakeCallbacks;
+import org.conscrypt.SSLParametersImpl.AliasChooser;
+import org.conscrypt.SSLParametersImpl.PSKCallbacks;
 
 /**
  * A utility wrapper that abstracts operations on the underlying native SSL instance.
@@ -91,8 +89,10 @@ final class NativeSsl {
 
     void initSpake() throws SSLException, InvalidAlgorithmParameterException {
         Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
-        byte[] context = spakeKeyManager.getContext() == null ? "spake2+".getBytes()
-                                                              : spakeKeyManager.getContext();
+        byte[] context =
+                spakeKeyManager.getContext() == null
+                        ? "spake2+".getBytes()
+                        : spakeKeyManager.getContext();
         byte[] idProverArray = spakeKeyManager.getIdProver();
         byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
         byte[] pwArray = spakeKeyManager.getPassword();
@@ -101,8 +101,6 @@ final class NativeSsl {
         byte[] lArray = spakeKeyManager.getL();
         boolean isClient = spakeKeyManager.isClient();
 
-        // TODO: uncomment this once the native code is ready.
-        /*
         if (pwArray != null) {
             NativeCrypto.SSL_CTX_set_spake_credential(
                 context, pwArray, idProverArray,
@@ -116,7 +114,6 @@ final class NativeSsl {
                 context, w0Array, lArray,
                 idProverArray, idVerifierArray, this);
         }
-        */
     }
 
     void offerToResumeSession(long sslSessionNativePointer) throws SSLException {
@@ -349,12 +346,9 @@ final class NativeSsl {
                     + " are no longer supported and were filtered from the list");
         }
         NativeCrypto.setEnabledProtocols(ssl, this, parameters.enabledProtocols);
-        // Not sure if we need to do this for SPAKE, but the SPAKE cipher suite
-        // not registered at the moment.
-        if (!parameters.isSpake()) {
-            NativeCrypto.setEnabledCipherSuites(
-                    ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
-        }
+
+        NativeCrypto.setEnabledCipherSuites(
+            ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
 
         if (parameters.applicationProtocols.length > 0) {
             NativeCrypto.setApplicationProtocols(ssl, this, isClient(), parameters.applicationProtocols);
