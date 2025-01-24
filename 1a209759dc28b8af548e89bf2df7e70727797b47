@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2348a37_498db74e",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-24T14:12:22Z",
+      "side": 1,
+      "message": "Not wild about this. Having a PathWatcher for every LogStoreImpl (i.e. one per TrustManager, which is one per nsconfig in every running app essentially) seems like a lot of overhead.\n\n(nice code and tests though, thanks!)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f28fd79_1f92b728",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-24T14:12:22Z",
+      "side": 1,
+      "message": "Optional nit:  The synchronized block covers the whole method so maybe just make the method synchronized?",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 20
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde94203_a8a5eaa6",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-24T14:12:22Z",
+      "side": 1,
+      "message": "Can we maybe do something much simpler? e.g.just call `resetLogListIfRequired()` once every `n` calls to this method?  Or if `t` seconds (e.g. an hour) have elapsed since we last called it?  The \"nothing changed\" path through `resetLogListIfRequired()` is super cheap (one `stat()` system call and some simple logic) so we can afford to call it quite often and still win compared to having a PathWatcher.\n\nI assume we already have atomic updating of the data file so we don\u0027t risk catching in-progress update?",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6396e8e3_9556a0d8",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-24T14:12:22Z",
+      "side": 1,
+      "message": "Maybe also make this synchronized for safety (or comment that the intrinsic lock needs to be held)?",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
