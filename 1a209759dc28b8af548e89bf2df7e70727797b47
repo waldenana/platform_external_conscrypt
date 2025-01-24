@@ -91,6 +91,276 @@
       },
       "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e41d28_360716f4",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Uber uber nit: there appears to be different indentation for the summary fragment and the following paragraph. Is this intentional?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 4
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0a03b7_0465cfe9",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Nit: WATCHING_PARENT_DIR or WAITING_DIR_CREATION?\nI find WAITING_PARENT_DIR a bit ambiguous.",
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6efb997_d56a5c4f",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Uber uber nit: grandparent is just one word, so no need to camel-case or hyphenate. Please fix throughout.",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b05d157_38fb17d8",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Uber nit: indication",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 47
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1864c58_c7da035e",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Would it make sense to use a stream to filter out any OVERFLOW WatchEvent.Kind\u0027s or use something like anyMatch() to decide whether we should return true here?\n\ngo/java-practices/streams\nhttps://g3doc.corp.google.com/company/users/fdachille/Java8Cheatsheet.md#boolean-operations\n\ne.g. `key.pollEvents().stream().anyMatch(e -\u003e e.kind !\u003d OVERFLOW);`",
+      "range": {
+        "startLine": 146,
+        "startChar": 20,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02807b2_6ba87132",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Are you planning on doing an early return here if the kind !\u003d OVERFLOW? Otherwise, I don\u0027t entirely understand why it\u0027s necessary to loop over all the events if the only thing that will happen is ret will be set to true repeatedly?\n\nPotential alternatives:\n(preferred)\n```\nif (kind !\u003d OVERFLOW) {\n  return true;\n}\n```\n\nOR \n\n```\nif (kind \u003d\u003d OVERFLOW) {...}\nret \u003d true;\nbreak;\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc459be_a5cdbe1c",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Instead of using System.currentTimeMillis() which isn\u0027t monotonic, would using Stopwatch or System.nanoTime() be better to measure the elapsed time?\n\ngo/java-practices/time#stopwatch",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 50
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b1f236_50c62755",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Nit: is value meant to represent the current time? Can you name it to something more descriptive, e.g. currentTimeMs?",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0171fd_03c6832b",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Uber nit: this should be logListIsLoaded() for proper camel-casing. Please fix throughout (feel free to do in a separate CL since I can see the convention in the test was to capitalize here).\n\ngo/unit-testing-practices?polyglot\u003djava#naming",
+      "range": {
+        "startLine": 242,
+        "startChar": 47,
+        "endLine": 242,
+        "endChar": 62
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec1ec9a_96182106",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Uber nit: inline comment for this call site literal? Please fix throughout.\n\ngo/java-practices/methods#call-site-literals",
+      "range": {
+        "startLine": 250,
+        "startChar": 49,
+        "endLine": 250,
+        "endChar": 50
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43300872_0afd01dc",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "You mentioned over chat how you weren\u0027t sure how to break up this test into the standard Arrange/Act/Assert block, and I agree with you that because this is a more complex test, it doesn\u0027t fit perfectly into that 3-block structure and that\u0027s perfectly alright! 😊\n\nYou could add // Arrange, // Act, // Assert comments here to make it a bit clearer, which is the convention when additional new lines need to be added for clarity in a more complicated test.\n```\n// Arrange\nFakeStatsLog metrics \u003d new FakeStatsLog();\n...\n\n// Act\nFiles.createDirectory(grandparentDir);\n...\n\n// Assert\n// Check that the log list state has not been updated yet\nfakeTime.set(10);\n...\n// Check that the log list is now reloadable\nfakeTime.set(3L * 60 * 1000);\n...",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 97
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a9d7b6_d3c70671",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T17:58:03Z",
+      "side": 1,
+      "message": "Nicely named and well-structured unit tests! 🎉",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 88
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
