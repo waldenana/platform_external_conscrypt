@@ -1,5 +1,75 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eaf479f_e80863ec",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T13:58:42Z",
+      "side": 1,
+      "message": "Can you be more specific with what you mean by succeeds/fails? e.g. loadValidLogList_returnsCompliantState() or loadMalformedLogList_returnsMalformedState()?",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 41
+      },
+      "revId": "f08c1dffe041ad8ed2e55ca07f42cfa5fd4d6919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b983cd1_8bc42950",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T13:58:42Z",
+      "side": 1,
+      "message": "Uber uber nit: this should be lowercased throughout to keep with camel-case. Feel free to do in a follow-up CL since this one has been merged already.\n\ne.g. loadValidLogList_succeeds(), loadMalformedLogList_fails()\n\ngo/unit-testing-practices?polyglot\u003djava#naming",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 41
+      },
+      "revId": "f08c1dffe041ad8ed2e55ca07f42cfa5fd4d6919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fca9ac_e1138314",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1724935
+      },
+      "writtenOn": "2025-01-24T13:58:42Z",
+      "side": 1,
+      "message": "Uber nit: /* logId\u003d */ null\n\nIt\u0027s not immediately clear what the semantics of the bare value is, consider documenting it with an inline comment, a named constant or a local variable.\n\ngo/java-practices/methods#call-site-literals",
+      "range": {
+        "startLine": 180,
+        "startChar": 72,
+        "endLine": 180,
+        "endChar": 76
+      },
+      "revId": "f08c1dffe041ad8ed2e55ca07f42cfa5fd4d6919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
