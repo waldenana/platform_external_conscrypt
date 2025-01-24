@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fc34e2_bf4fd044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-01-24T13:38:55Z",
+      "side": 1,
+      "message": "I think your tree must have been out of sync... Those lines were removed in https://r.android.com/3461639 and rebasing this change makes it a no-op.",
+      "revId": "a2535519f8fd3bf17e3e319498c4e75d03d2a250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
