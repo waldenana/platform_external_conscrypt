@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+import java.security.InvalidAlgorithmParameterException;
 
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLSession;
@@ -204,6 +205,61 @@ abstract class AbstractSessionContext implements SSLSessionContext {
     // result may be incorrect by the time it is used.
     private boolean isValid() {
         return (sslCtxNativePointer != 0);
+    }
+
+    void initSpake(SSLParametersImpl parameters) throws SSLException, InvalidAlgorithmParameterException {
+        Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
+        byte[] context =
+                spakeKeyManager.getContext() == null
+                        ? "spake2+".getBytes()
+                        : spakeKeyManager.getContext();
+        byte[] idProverArray = spakeKeyManager.getIdProver();
+        byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
+        byte[] pwArray = spakeKeyManager.getPassword();
+        byte[] w0Array = spakeKeyManager.getW0();
+        byte[] w1Array = spakeKeyManager.getW1();
+        byte[] lArray = spakeKeyManager.getL();
+        boolean isClient = spakeKeyManager.isClient();
+        lock.readLock().lock();
+        try {
+            if (isValid()) {
+                if (pwArray != null) {
+                    NativeCrypto.SSL_CTX_set_spake_credential(
+                            context,
+                            pwArray,
+                            idProverArray,
+                            idVerifierArray,
+                            isClient,
+                            ssl,
+                            sslCtxNativePointer,
+                            this);
+                } else if (isClient && w0Array != null && w1Array != null) {
+                    NativeCrypto.SSL_CTX_set_spake_credential_client(
+                            context,
+                            w0Array,
+                            w1Array,
+                            idProverArray,
+                            idVerifierArray,
+                            ssl,
+                            sslCtxNativePointer,
+                            this);
+                } else if (!isClient && w0Array != null && lArray != null) {
+                    NativeCrypto.SSL_CTX_set_spake_credential_server(
+                            context,
+                            w0Array,
+                            lArray,
+                            idProverArray,
+                            idVerifierArray,
+                            ssl,
+                            sslCtxNativePointer,
+                            this);
+                }
+            } else {
+                throw new SSLException("Invalid session context");
+            }
+        } finally {
+            lock.readLock().unlock();
+        }
     }
 
     /**
