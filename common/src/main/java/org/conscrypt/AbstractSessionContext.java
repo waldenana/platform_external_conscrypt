@@ -206,6 +206,73 @@ abstract class AbstractSessionContext implements SSLSessionContext {
         return (sslCtxNativePointer != 0);
     }
 
+    NativeRef.SSL_CREDENTIAL initSpake(SSLParametersImpl parameters, long ssl, NativeSsl nativeSsl) throws SSLException {
+        Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
+        byte[] context =
+                spakeKeyManager.getContext() == null
+                        ? "spake2+".getBytes()
+                        : spakeKeyManager.getContext();
+        byte[] idProverArray = spakeKeyManager.getIdProver();
+        byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
+        byte[] pwArray = spakeKeyManager.getPassword();
+        byte[] w0Array = spakeKeyManager.getW0();
+        byte[] w1Array = spakeKeyManager.getW1();
+        byte[] lArray = spakeKeyManager.getL();
+        boolean isClient = spakeKeyManager.isClient();
+        lock.readLock().lock();
+        NativeRef.SSL_CREDENTIAL credential;
+        try {
+            if (isValid()) {
+                if (pwArray != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential(
+                                            context,
+                                            pwArray,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            isClient,
+                                            ssl,
+                                            sslCtxNativePointer,
+                                            nativeSsl));
+                } else if (isClient && w0Array != null && w1Array != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential_client(
+                                            context,
+                                            w0Array,
+                                            w1Array,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            ssl,
+                                            sslCtxNativePointer,
+                                            nativeSsl));
+                } else if (!isClient && w0Array != null && lArray != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential_server(
+                                            context,
+                                            w0Array,
+                                            lArray,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            ssl,
+                                            sslCtxNativePointer,
+                                            nativeSsl));
+                }
+            } else {
+                throw new SSLException("Invalid session context");
+            }
+            if (credential != null) {
+                return credential;
+            } else {
+                throw new SSLException("Invalid session context");
+            }
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
     /**
      * Returns a native pointer to a new SSL object in this SSL_CTX.
      */
