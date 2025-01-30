@@ -1547,11 +1547,17 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
 
     @Override
     public int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key) {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         return ssl.clientPSKKeyRequested(identityHint, identity, key);
     }
 
     @Override
     public int serverPSKKeyRequested(String identityHint, String identity, byte[] key) {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         return ssl.serverPSKKeyRequested(identityHint, identity, key);
     }
 
@@ -1582,6 +1588,9 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
 
     @Override
     public void serverCertificateRequested() throws IOException {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         synchronized (ssl) {
             ssl.configureServerCertificate();
         }

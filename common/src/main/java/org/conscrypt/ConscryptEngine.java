@@ -1547,11 +1547,17 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
 
     @Override
     public int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key) {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         return ssl.clientPSKKeyRequested(identityHint, identity, key);
     }
 
     @Override
     public int serverPSKKeyRequested(String identityHint, String identity, byte[] key) {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         return ssl.serverPSKKeyRequested(identityHint, identity, key);
     }
 
@@ -1582,6 +1588,9 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
 
     @Override
     public void serverCertificateRequested() throws IOException {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         synchronized (ssl) {
             ssl.configureServerCertificate();
         }
@@ -1618,6 +1627,9 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
     public void verifyCertificateChain(byte[][] certChain, String authMethod)
             throws CertificateException {
         try {
+            if (sslParameters.isSpake()) {
+                throw new CertificateException("Spake is not supported");
+            }
             if (certChain == null || certChain.length == 0) {
                 throw new CertificateException("Peer sent no certificate");
             }
@@ -1648,6 +1660,9 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
     public void clientCertificateRequested(byte[] keyTypeBytes, int[] signatureAlgs,
             byte[][] asn1DerEncodedPrincipals)
             throws CertificateEncodingException, SSLException {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("Spake is not supported");
+        }
         ssl.chooseClientCertificate(keyTypeBytes, signatureAlgs, asn1DerEncodedPrincipals);
     }
 
