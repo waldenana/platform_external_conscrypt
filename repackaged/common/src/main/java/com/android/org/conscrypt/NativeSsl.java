@@ -34,7 +34,6 @@ import java.io.FileDescriptor;
 import java.io.IOException;
 import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
-import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
@@ -88,36 +87,6 @@ final class NativeSsl {
         } catch (SSLException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    void initSpake() throws SSLException, InvalidAlgorithmParameterException {
-        Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
-        byte[] context = spakeKeyManager.getContext() == null ? "spake2+".getBytes()
-                                                              : spakeKeyManager.getContext();
-        byte[] idProverArray = spakeKeyManager.getIdProver();
-        byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
-        byte[] pwArray = spakeKeyManager.getPassword();
-        byte[] w0Array = spakeKeyManager.getW0();
-        byte[] w1Array = spakeKeyManager.getW1();
-        byte[] lArray = spakeKeyManager.getL();
-        boolean isClient = spakeKeyManager.isClient();
-
-        // TODO: uncomment this once the native code is ready.
-        /*
-        if (pwArray != null) {
-            NativeCrypto.SSL_CTX_set_spake_credential(
-                context, pwArray, idProverArray,
-                idVerifierArray, isClient, this);
-        } else if (isClient && w0Array != null && w1Array != null) {
-            NativeCrypto.SSL_CTX_set_spake_credential_client(
-                context, w0Array, w1Array,
-                idProverArray, idVerifierArray, this);
-        } else if (!isClient && w0Array != null && lArray != null) {
-            NativeCrypto.SSL_CTX_set_spake_credential_server(
-                context, w0Array, lArray,
-                idProverArray, idVerifierArray, this);
-        }
-        */
     }
 
     void offerToResumeSession(long sslSessionNativePointer) throws SSLException {
@@ -306,13 +275,34 @@ final class NativeSsl {
         return NativeCrypto.SSL_get_tls_channel_id(ssl, this);
     }
 
+    void initSpake() throws IOException {
+        try {
+            if (!parameters.hasSslCredential()) {
+                NativeRef.SSL_CREDENTIAL credential =
+                        parameters.getSessionContext().initSpake(parameters, ssl, this);
+                if (credential == null || credential.getNativeRef() == 0) {
+                    throw new SSLHandshakeException("Spake initialization failed " + e.getMessage());
+                }
+                parameters.setSslCredential(credential);
+            } else {
+                // Might need to perform a call to add credential to context.
+            }
+            if (isClient()) {
+                NativeCrypto.SSL_set_connect_state(ssl, this);
+            } else {
+                NativeCrypto.SSL_set_accept_state(ssl, this);
+            }
+            NativeCrypto.setEnabledProtocols(ssl, this, parameters.enabledProtocols);
+            return;
+        } catch (Exception e) {
+            throw new SSLHandshakeException("Spake initialization failed " + e.getMessage());
+        }
+    }
+
     void initialize(String hostname, OpenSSLKey channelIdPrivateKey) throws IOException {
         if (parameters.isSpake()) {
-            try {
-                initSpake();
-            } catch (Exception e) {
-                throw new SSLHandshakeException("Spake initialization failed " + e.getMessage());
-            }
+            initSpake();
+            return;
         }
 
         boolean enableSessionCreation = parameters.getEnableSessionCreation();
@@ -354,7 +344,7 @@ final class NativeSsl {
         // not registered at the moment.
         if (!parameters.isSpake()) {
             NativeCrypto.setEnabledCipherSuites(
-                    ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
+                ssl, this, parameters.enabledCipherSuites, parameters.enabledProtocols);
         }
 
         if (parameters.applicationProtocols.length > 0) {
