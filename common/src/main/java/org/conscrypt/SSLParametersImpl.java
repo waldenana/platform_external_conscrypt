@@ -108,6 +108,7 @@ final class SSLParametersImpl implements Cloneable {
     ApplicationProtocolSelectorAdapter applicationProtocolSelector;
     boolean useSessionTickets;
     private Boolean useSni;
+    private NativeRef.SSL_CREDENTIAL sslCredential;
 
     /**
      * Whether the TLS Channel ID extension is enabled. This field is
@@ -742,9 +743,6 @@ final class SSLParametersImpl implements Cloneable {
 
     private static String[] getDefaultCipherSuites(boolean x509CipherSuitesNeeded,
             boolean pskCipherSuitesNeeded, boolean spake2PlusCipherSuitesNeeded) {
-        if (spake2PlusCipherSuitesNeeded) {
-            return NativeCrypto.DEFAULT_SPAKE_CIPHER_SUITES;
-        }
         if (x509CipherSuitesNeeded) {
             // X.509 based cipher suites need to be listed.
             if (pskCipherSuitesNeeded) {
@@ -792,5 +790,13 @@ final class SSLParametersImpl implements Cloneable {
 
     boolean isSpake() {
         return spake2PlusKeyManager != null;
+    }
+
+    void setSslCredential(NativeRef.SSL_CREDENTIAL credential) {
+        sslCredential = credential;
+    }
+
+    boolean hasSslCredential() {
+        return sslCredential != null;
     }
 }
