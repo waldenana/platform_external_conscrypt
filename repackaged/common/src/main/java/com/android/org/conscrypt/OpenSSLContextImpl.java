@@ -49,12 +49,6 @@ public abstract class OpenSSLContextImpl extends SSLContextSpi {
     /** TLS protocols to enable by default. */
     private final String[] protocols;
 
-    /** Client session cache. */
-    private final ClientSessionContext clientSessionContext;
-
-    /** Server session cache. */
-    private final ServerSessionContext serverSessionContext;
-
     SSLParametersImpl sslParameters;
 
     /** Allows outside callers to get the preferred SSLContext. */
@@ -65,8 +59,6 @@ public abstract class OpenSSLContextImpl extends SSLContextSpi {
 
     OpenSSLContextImpl(String[] protocols) {
         this.protocols = protocols;
-        clientSessionContext = new ClientSessionContext();
-        serverSessionContext = new ServerSessionContext();
     }
 
     // BEGIN Android-added: Restore missing constructor that is used by apps
@@ -90,20 +82,10 @@ public abstract class OpenSSLContextImpl extends SSLContextSpi {
             // This is the only place defaultSslContextImpl is read or written so all
             // access is actually synchronized.
             if (defaultSslContextImpl == null) {
-                clientSessionContext = new ClientSessionContext();
-                serverSessionContext = new ServerSessionContext();
                 defaultSslContextImpl = (DefaultSSLContextImpl) this;
-            } else {
-                clientSessionContext =
-                        (ClientSessionContext)
-                                defaultSslContextImpl.engineGetClientSessionContext();
-                serverSessionContext =
-                        (ServerSessionContext)
-                                defaultSslContextImpl.engineGetServerSessionContext();
             }
             sslParameters = new SSLParametersImpl(defaultSslContextImpl.getKeyManagers(),
-                    defaultSslContextImpl.getTrustManagers(), null, clientSessionContext,
-                    serverSessionContext, protocols);
+                    defaultSslContextImpl.getTrustManagers(), null, protocols);
         }
     }
 
@@ -121,7 +103,7 @@ public abstract class OpenSSLContextImpl extends SSLContextSpi {
     public void engineInit(KeyManager[] kms, TrustManager[] tms, SecureRandom sr)
             throws KeyManagementException {
         sslParameters = new SSLParametersImpl(
-                kms, tms, sr, clientSessionContext, serverSessionContext, protocols);
+                kms, tms, sr, protocols);
     }
 
     @Override
@@ -158,16 +140,6 @@ public abstract class OpenSSLContextImpl extends SSLContextSpi {
         SSLParametersImpl p = (SSLParametersImpl) sslParameters.clone();
         p.setUseClientMode(false);
         return wrapEngine(new ConscryptEngine(p));
-    }
-
-    @Override
-    public SSLSessionContext engineGetServerSessionContext() {
-        return serverSessionContext;
-    }
-
-    @Override
-    public SSLSessionContext engineGetClientSessionContext() {
-        return clientSessionContext;
     }
 
     /**
