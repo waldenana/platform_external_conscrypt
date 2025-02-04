@@ -520,6 +520,24 @@ int throwSSLExceptionWithSslErrors(JNIEnv* env, SSL* ssl, int sslErrorCode, cons
         case SSL_ERROR_WANT_ACCEPT:
             sslErrorStr = "SSL_ERROR_WANT_ACCEPT occurred. You should never see this.";
             break;
+        case SSL_R_NO_MATCHING_ISSUER:
+            sslErrorStr = "SSL_R_NO_MATCHING_ISSUER occurred";
+            break;
+        case SSL_R_INVALID_SPAKE2PLUSV1_VALUE:
+            sslErrorStr = "SSL_R_INVALID_SPAKE2PLUSV1_VALUE occurred";
+            break;
+        case SSL_R_PAKE_EXHAUSTED:
+            sslErrorStr = "SSL_R_PAKE_EXHAUSTED occurred";
+            break;
+        case SSL_R_PEER_PAKE_MISMATCH:
+            sslErrorStr = "SSL_R_PEER_PAKE_MISMATCH occurred";
+            break;
+        case SSL_R_UNSUPPORTED_CREDENTIAL_LIST:
+            sslErrorStr = "SSL_R_UNSUPPORTED_CREDENTIAL_LIST occurred";
+            break;
+        case SSL_R_PAKE_AND_KEY_SHARE_NOT_ALLOWED:
+            sslErrorStr = "SSL_R_PAKE_AND_KEY_SHARE_NOT_ALLOWED occurred";
+            break;
         default:
             sslErrorStr = "Unknown SSL error";
     }
@@ -553,7 +571,7 @@ int throwSSLExceptionWithSslErrors(JNIEnv* env, SSL* ssl, int sslErrorCode, cons
 
             ERR_error_string_n(err, errStr, sizeof(errStr));
 
-            int ret = asprintf(&str, "%s\n%s (%s:%d %p:0x%08x)",
+            int ret = asprintf(&str, "AllocStr: %s\n errStr: %s\nfile: %s \nline:%d\n data: %p\n flags:0x%08x)",
                                (allocStr == nullptr) ? "" : allocStr, errStr, file, line,
                                (flags & ERR_TXT_STRING) ? data : "(no data)", flags);
 
