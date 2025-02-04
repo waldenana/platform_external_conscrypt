@@ -1546,12 +1546,20 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
     }
 
     @Override
-    public int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key) {
+    public int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key)
+            throws CertificateException {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("We should not expect a PSK request with SPAKE");
+        }
         return ssl.clientPSKKeyRequested(identityHint, identity, key);
     }
 
     @Override
-    public int serverPSKKeyRequested(String identityHint, String identity, byte[] key) {
+    public int serverPSKKeyRequested(String identityHint, String identity, byte[] key)
+            throws CertificateException {
+        if (sslParameters.isSpake()) {
+            throw new CertificateException("We should not expect a PSK request with SPAKE");
+        }
         return ssl.serverPSKKeyRequested(identityHint, identity, key);
     }
 
@@ -1582,6 +1590,9 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
 
     @Override
     public void serverCertificateRequested() throws IOException {
+        if (sslParameters.isSpake()) {
+            throw new IOException("Certificates should not be requested with SPAKE");
+        }
         synchronized (ssl) {
             ssl.configureServerCertificate();
         }
@@ -1648,6 +1659,9 @@ final class ConscryptEngine extends AbstractConscryptEngine implements NativeCry
     public void clientCertificateRequested(byte[] keyTypeBytes, int[] signatureAlgs,
             byte[][] asn1DerEncodedPrincipals)
             throws CertificateEncodingException, SSLException {
+        if (sslParameters.isSpake()) {
+            throw new SSLException("Certificates should not be requested with SPAKE");
+        }
         ssl.chooseClientCertificate(keyTypeBytes, signatureAlgs, asn1DerEncodedPrincipals);
     }
 

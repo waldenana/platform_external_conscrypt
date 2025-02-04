@@ -647,6 +647,43 @@ public final class NativeCrypto {
 
     static native int X509_supported_extension(long x509ExtensionRef);
 
+    // --- SPAKE ---------------------------------------------------------------
+
+    static native long SSL_CTX_set_spake_credential(
+            byte[] context,
+            byte[] pw_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            boolean is_client,
+            long ssl,
+            long ssl_ctx,
+            NativeSsl ssl_holder)
+        throws SSLException;
+
+    static native long SSL_CTX_set_spake_credential_client(
+            byte[] context,
+            byte[] w0_array,
+            byte[] w1_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl,
+            long ssl_ctx,
+            NativeSsl ssl_holder)
+        throws SSLException;
+
+    static native long SSL_CTX_set_spake_credential_server(
+            byte[] context,
+            byte[] w0_array,
+            byte[] registration_record_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl,
+            long ssl_ctx,
+            NativeSsl ssl_holder)
+        throws SSLException;
+
+    static native void SSL_CREDENTIAL_free(long sslCredentialNativePointer);
+
     // --- ASN1_TIME -----------------------------------------------------------
 
     static native void ASN1_TIME_to_Calendar(long asn1TimeCtx, Calendar cal) throws ParsingException;
@@ -969,11 +1006,6 @@ public final class NativeCrypto {
             "TLS_PSK_WITH_AES_256_CBC_SHA",
     };
 
-    /** TLS-SPAKE */
-    static final String[] DEFAULT_SPAKE_CIPHER_SUITES = new String[] {
-            "TLS1_3_NAMED_PAKE_SPAKE2PLUSV1",
-    };
-
     static String[] getSupportedCipherSuites() {
         return SSLUtils.concat(SUPPORTED_TLS_1_3_CIPHER_SUITES, SUPPORTED_TLS_1_2_CIPHER_SUITES.clone());
     }
@@ -985,6 +1017,8 @@ public final class NativeCrypto {
     static native long SSL_CTX_set_timeout(long ssl_ctx, AbstractSessionContext holder, long seconds);
 
     static native long SSL_new(long ssl_ctx, AbstractSessionContext holder) throws SSLException;
+
+    static native long SSL_new_spake(long ssl_ctx, AbstractSessionContext holder) throws SSLException;
 
     static native void SSL_enable_tls_channel_id(long ssl, NativeSsl ssl_holder) throws SSLException;
 
@@ -1221,11 +1255,6 @@ public final class NativeCrypto {
             if (SUPPORTED_TLS_1_2_CIPHER_SUITES_SET.contains(cipherSuites[i])) {
                 continue;
             }
-            // Not sure if we need to do this for SPAKE, but the SPAKE cipher suite
-            // not registered at the moment.
-            if (DEFAULT_SPAKE_CIPHER_SUITES[0] == cipherSuites[i]) {
-                continue;
-            }
 
             // For backwards compatibility, it's allowed for |cipherSuite| to
             // be an OpenSSL-style cipher-suite name.
@@ -1376,7 +1405,7 @@ public final class NativeCrypto {
          * @return number of bytes this method stored in the {@code key} buffer or {@code 0} if an
          *         error occurred in which case the handshake will be aborted.
          */
-        int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key);
+        int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key) throws CertificateException;
 
         /**
          * Gets the key to be used in server mode for this connection in Pre-Shared Key (PSK) key
@@ -1390,7 +1419,7 @@ public final class NativeCrypto {
          * @return number of bytes this method stored in the {@code key} buffer or {@code 0} if an
          *         error occurred in which case the handshake will be aborted.
          */
-        int serverPSKKeyRequested(String identityHint, String identity, byte[] key);
+        int serverPSKKeyRequested(String identityHint, String identity, byte[] key) throws CertificateException;
 
         /**
          * Called when SSL state changes. This could be handshake completion.
@@ -1493,6 +1522,9 @@ public final class NativeCrypto {
     static native int ENGINE_SSL_do_handshake(long ssl, NativeSsl ssl_holder, SSLHandshakeCallbacks shc)
             throws IOException;
 
+    static native int ENGINE_SSL_do_handshake_spake(long ssl, NativeSsl ssl_holder)
+            throws IOException;
+
     /**
      * Variant of the {@link #SSL_read} for a direct {@link java.nio.ByteBuffer} used by {@link
      * ConscryptEngine}.
@@ -1510,12 +1542,16 @@ public final class NativeCrypto {
     static native int ENGINE_SSL_read_direct(long ssl, NativeSsl ssl_holder, long address, int length,
             SSLHandshakeCallbacks shc) throws IOException, CertificateException;
 
+    static native int ENGINE_SSL_read_direct_spake(long ssl, NativeSsl ssl_holder, long address, int length) throws IOException, CertificateException;
+
     /**
      * Variant of the {@link #SSL_write} for a direct {@link java.nio.ByteBuffer} used by {@link
      * ConscryptEngine}. This version does not lock or and does no error pre-processing.
      */
     static native int ENGINE_SSL_write_direct(long ssl, NativeSsl ssl_holder, long address, int length,
             SSLHandshakeCallbacks shc) throws IOException;
+
+    static native int ENGINE_SSL_write_direct_spake(long ssl, NativeSsl ssl_holder, long address, int length) throws IOException;
 
     /**
      * Writes data from the given direct {@link java.nio.ByteBuffer} to the BIO.
