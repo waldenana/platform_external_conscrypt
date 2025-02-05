@@ -907,6 +907,8 @@ public final class NativeCrypto {
 
     static native long SSL_CTX_new();
 
+    static native long SSL_CTX_new_spake();
+
     // IMPLEMENTATION NOTE: The default list of cipher suites is a trade-off between what we'd like
     // to use and what servers currently support. We strive to be secure enough by default. We thus
     // avoid unacceptably weak suites (e.g., those with bulk cipher secret key shorter than 128
@@ -985,6 +987,8 @@ public final class NativeCrypto {
     static native long SSL_CTX_set_timeout(long ssl_ctx, AbstractSessionContext holder, long seconds);
 
     static native long SSL_new(long ssl_ctx, AbstractSessionContext holder) throws SSLException;
+
+    static native long SSL_new_spake(long ssl_ctx, AbstractSessionContext holder) throws SSLException;
 
     static native void SSL_enable_tls_channel_id(long ssl, NativeSsl ssl_holder) throws SSLException;
 
@@ -1494,6 +1498,17 @@ public final class NativeCrypto {
             throws IOException;
 
     /**
+     * Variant of the {@link #SSL_do_handshake} used by {@link ConscryptEngine} for SPAKE. This
+     * differs slightly from the above becuase it does not use the SSLHandshakeCallbacks.
+     *
+     * @return Returns the SSL error code for the operation when the error was {@code
+     * SSL_ERROR_NONE}, {@code SSL_ERROR_WANT_READ}, or {@code SSL_ERROR_WANT_WRITE}.
+     * @throws IOException when the error code is anything except those returned by this method.
+     */
+    static native int ENGINE_SSL_do_handshake_spake(long ssl, NativeSsl ssl_holder)
+            throws IOException;
+
+    /**
      * Variant of the {@link #SSL_read} for a direct {@link java.nio.ByteBuffer} used by {@link
      * ConscryptEngine}.
      *
@@ -1511,11 +1526,35 @@ public final class NativeCrypto {
             SSLHandshakeCallbacks shc) throws IOException, CertificateException;
 
     /**
+     * Variant of the {@link #SSL_read} for a direct {@link java.nio.ByteBuffer} used by {@link
+     * ConscryptEngine} for SPAKE. This differs slightly from the above because it does not use the
+     * SSLHandshakeCallbacks.
+     *
+     * @return if positive, represents the number of bytes read into the given buffer. Returns
+     *     {@code -SSL_ERROR_WANT_READ} if more data is needed. Returns {@code
+     *     -SSL_ERROR_WANT_WRITE} if data needs to be written out to flush the BIO.
+     * @throws java.io.InterruptedIOException if the read if the read was interrupted.
+     * @throws java.io.EOFException if the end of stream has been reached.
+     * @throws SSLException if any other error occurs.
+     */
+    static native int ENGINE_SSL_read_direct_spake(
+            long ssl, NativeSsl ssl_holder, long address, int length)
+            throws IOException;
+
+    /**
      * Variant of the {@link #SSL_write} for a direct {@link java.nio.ByteBuffer} used by {@link
      * ConscryptEngine}. This version does not lock or and does no error pre-processing.
      */
     static native int ENGINE_SSL_write_direct(long ssl, NativeSsl ssl_holder, long address, int length,
             SSLHandshakeCallbacks shc) throws IOException;
+
+    /**
+     * Variant of the {@link #SSL_write} for a direct {@link java.nio.ByteBuffer} used by {@link
+     * ConscryptEngine}. This version does not lock or and does no error pre-processing. Without the
+     * SSLHandshakeCallbacks.
+     */
+    static native int ENGINE_SSL_write_direct_spake(
+            long ssl, NativeSsl ssl_holder, long address, int length) throws IOException;
 
     /**
      * Writes data from the given direct {@link java.nio.ByteBuffer} to the BIO.
@@ -1524,10 +1563,24 @@ public final class NativeCrypto {
             SSLHandshakeCallbacks shc) throws IOException;
 
     /**
+     * Writes data from the given direct {@link java.nio.ByteBuffer} to the BIO.
+     * Without the SSLHandshakeCallbacks.
+     */
+    static native int ENGINE_SSL_write_BIO_direct_spake(
+            long ssl, NativeSsl ssl_holder, long bioRef, long pos, int length) throws IOException;
+
+    /**
      * Reads data from the given BIO into a direct {@link java.nio.ByteBuffer}.
      */
     static native int ENGINE_SSL_read_BIO_direct(long ssl, NativeSsl ssl_holder, long bioRef, long address, int len,
             SSLHandshakeCallbacks shc) throws IOException;
+
+    /**
+     * Reads data from the given BIO into a direct {@link java.nio.ByteBuffer}.
+     * Without the SSLHandshakeCallbacks.
+     */
+    static native int ENGINE_SSL_read_BIO_direct_spake(
+            long ssl, NativeSsl ssl_holder, long bioRef, long address, int len) throws IOException;
 
     /**
      * Forces the SSL object to process any data pending in the BIO.

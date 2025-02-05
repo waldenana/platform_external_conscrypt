@@ -447,6 +447,9 @@ final class NativeSsl {
             if (isClosed() || fd == null || !fd.valid()) {
                 throw new SocketException("Socket is closed");
             }
+            if (parameters.isSpake()) {
+                throw new IOException("Spake is not supported for FileDescriptor");
+            }
             NativeCrypto.SSL_do_handshake(ssl, this, fd, handshakeCallbacks, timeoutMillis);
         } finally {
             lock.readLock().unlock();
@@ -456,6 +459,9 @@ final class NativeSsl {
     int doHandshake() throws IOException {
         lock.readLock().lock();
         try {
+            if (parameters.isSpake()) {
+                return NativeCrypto.ENGINE_SSL_do_handshake_spake(ssl, this);
+            }
             return NativeCrypto.ENGINE_SSL_do_handshake(ssl, this, handshakeCallbacks);
         } finally {
             lock.readLock().unlock();
@@ -469,6 +475,9 @@ final class NativeSsl {
         try {
             if (isClosed() || fd == null || !fd.valid()) {
                 throw new SocketException("Socket is closed");
+            }
+            if (parameters.isSpake()) {
+                throw new IOException("Spake is not supported for FileDescriptor");
             }
             return NativeCrypto
                     .SSL_read(ssl, this, fd, handshakeCallbacks, buf, offset, len, timeoutMillis);
@@ -484,6 +493,9 @@ final class NativeSsl {
         try {
             if (isClosed() || fd == null || !fd.valid()) {
                 throw new SocketException("Socket is closed");
+            }
+            if (parameters.isSpake()) {
+                throw new IOException("Spake is not supported for FileDescriptor");
             }
             NativeCrypto
                     .SSL_write(ssl, this, fd, handshakeCallbacks, buf, offset, len, timeoutMillis);
@@ -608,6 +620,10 @@ final class NativeSsl {
             throws IOException, CertificateException {
         lock.readLock().lock();
         try {
+            if (parameters.isSpake()) {
+                return NativeCrypto.ENGINE_SSL_read_direct_spake(
+                        ssl, this, destAddress, destLength);
+            }
             return NativeCrypto.ENGINE_SSL_read_direct(
                     ssl, this, destAddress, destLength, handshakeCallbacks);
         } finally {
@@ -618,6 +634,10 @@ final class NativeSsl {
     int writeDirectByteBuffer(long sourceAddress, int sourceLength) throws IOException {
         lock.readLock().lock();
         try {
+            if (parameters.isSpake()) {
+                return NativeCrypto.ENGINE_SSL_write_direct_spake(
+                        ssl, this, sourceAddress, sourceLength);
+            }
             return NativeCrypto.ENGINE_SSL_write_direct(
                     ssl, this, sourceAddress, sourceLength, handshakeCallbacks);
         } finally {
@@ -714,6 +734,10 @@ final class NativeSsl {
                 if (isClosed()) {
                     throw new SSLException("Connection closed");
                 }
+                if (parameters.isSpake()) {
+                    return NativeCrypto.ENGINE_SSL_write_BIO_direct_spake(
+                            ssl, NativeSsl.this, bio, address, length);
+                }
                 return NativeCrypto.ENGINE_SSL_write_BIO_direct(
                         ssl, NativeSsl.this, bio, address, length, handshakeCallbacks);
             } finally {
@@ -726,6 +750,10 @@ final class NativeSsl {
             try {
                 if (isClosed()) {
                     throw new SSLException("Connection closed");
+                }
+                if (parameters.isSpake()) {
+                    return NativeCrypto.ENGINE_SSL_read_BIO_direct_spake(
+                            ssl, NativeSsl.this, bio, destAddress, destLength);
                 }
                 return NativeCrypto.ENGINE_SSL_read_BIO_direct(
                         ssl, NativeSsl.this, bio, destAddress, destLength, handshakeCallbacks);
