@@ -29,7 +29,11 @@ public final class ServerSessionContext extends AbstractSessionContext {
     private SSLServerSessionCache persistentCache;
 
     ServerSessionContext() {
-        super(100);
+        this(false);
+    }
+
+    ServerSessionContext(boolean isSpake) {
+        super(100, isSpake);
 
         // TODO make sure SSL_CTX does not automaticaly clear sessions we want it to cache
         // SSL_CTX_set_session_cache_mode(sslCtxNativePointer, SSL_SESS_CACHE_NO_AUTO_CLEAR);
