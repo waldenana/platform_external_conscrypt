@@ -624,6 +624,7 @@ public class SSLContextTest {
     public void test_SSLContext_getServerSessionContext() throws Exception {
         for (String protocol : StandardNames.SSL_CONTEXT_PROTOCOLS) {
             SSLContext sslContext = SSLContext.getInstance(protocol);
+            sslContext.init(null, null, null);
             SSLSessionContext sessionContext = sslContext.getServerSessionContext();
             assertNotNull(sessionContext);
 
@@ -641,6 +642,7 @@ public class SSLContextTest {
     public void test_SSLContext_getClientSessionContext() throws Exception {
         for (String protocol : StandardNames.SSL_CONTEXT_PROTOCOLS) {
             SSLContext sslContext = SSLContext.getInstance(protocol);
+            sslContext.init(null, null, null);
             SSLSessionContext sessionContext = sslContext.getClientSessionContext();
             assertNotNull(sessionContext);
 
