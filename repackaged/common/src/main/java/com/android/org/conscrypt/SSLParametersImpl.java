@@ -126,12 +126,8 @@ final class SSLParametersImpl implements Cloneable {
      * SecureRandom)} for more information
      */
     SSLParametersImpl(KeyManager[] kms, TrustManager[] tms,
-            SecureRandom sr, ClientSessionContext clientSessionContext,
-            ServerSessionContext serverSessionContext, String[] protocols)
+            SecureRandom sr, String[] protocols)
             throws KeyManagementException {
-        this.serverSessionContext = serverSessionContext;
-        this.clientSessionContext = clientSessionContext;
-
         // initialize key managers
         if (kms == null) {
             x509KeyManager = getDefaultX509KeyManager();
@@ -188,6 +184,8 @@ final class SSLParametersImpl implements Cloneable {
         enabledCipherSuites =
                 getDefaultCipherSuites(x509CipherSuitesNeeded, pskCipherSuitesNeeded, isSpake());
 
+        this.clientSessionContext = new ClientSessionContext(isSpake());
+        this.serverSessionContext = new ServerSessionContext(isSpake());
         // We ignore the SecureRandom passed in by the caller. The native code below
         // directly accesses /dev/urandom, which makes it irrelevant.
     }
@@ -241,8 +239,6 @@ final class SSLParametersImpl implements Cloneable {
             defaultParameters = result = new SSLParametersImpl(null,
                                                                null,
                                                                null,
-                                                               new ClientSessionContext(),
-                                                               new ServerSessionContext(),
                                                                null);
         }
         return (SSLParametersImpl) result.clone();
@@ -260,6 +256,13 @@ final class SSLParametersImpl implements Cloneable {
      */
     ClientSessionContext getClientSessionContext() {
         return clientSessionContext;
+    }
+
+    /*
+     * Returns the server session context.
+     */
+    ServerSessionContext getServerSessionContext() {
+        return serverSessionContext;
     }
 
     /**

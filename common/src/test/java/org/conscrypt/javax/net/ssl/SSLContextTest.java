@@ -606,15 +606,20 @@ public class SSLContextTest {
     public void test_SSLContext_getServerSessionContext() throws Exception {
         for (String protocol : StandardNames.SSL_CONTEXT_PROTOCOLS) {
             SSLContext sslContext = SSLContext.getInstance(protocol);
+            if (!protocol.equals(StandardNames.SSL_CONTEXT_PROTOCOLS_DEFAULT)) {
+                sslContext.init(null, null, null);
+            }
             SSLSessionContext sessionContext = sslContext.getServerSessionContext();
             assertNotNull(sessionContext);
 
+            SSLContext sslContext2 = SSLContext.getInstance(protocol);
             if (protocol.equals(StandardNames.SSL_CONTEXT_PROTOCOLS_DEFAULT)) {
                 assertSame(
                         SSLContext.getInstance(protocol).getServerSessionContext(), sessionContext);
             } else {
+                sslContext2.init(null, null, null);
                 assertNotSame(
-                        SSLContext.getInstance(protocol).getServerSessionContext(), sessionContext);
+                        sslContext2.getServerSessionContext(), sessionContext);
             }
         }
     }
@@ -623,15 +628,20 @@ public class SSLContextTest {
     public void test_SSLContext_getClientSessionContext() throws Exception {
         for (String protocol : StandardNames.SSL_CONTEXT_PROTOCOLS) {
             SSLContext sslContext = SSLContext.getInstance(protocol);
+            if (!protocol.equals(StandardNames.SSL_CONTEXT_PROTOCOLS_DEFAULT)) {
+                sslContext.init(null, null, null);
+            }
             SSLSessionContext sessionContext = sslContext.getClientSessionContext();
             assertNotNull(sessionContext);
 
+            SSLContext sslContext2 = SSLContext.getInstance(protocol);
             if (protocol.equals(StandardNames.SSL_CONTEXT_PROTOCOLS_DEFAULT)) {
                 assertSame(
                         SSLContext.getInstance(protocol).getClientSessionContext(), sessionContext);
             } else {
+                sslContext2.init(null, null, null);
                 assertNotSame(
-                        SSLContext.getInstance(protocol).getClientSessionContext(), sessionContext);
+                        sslContext2.getClientSessionContext(), sessionContext);
             }
         }
     }
