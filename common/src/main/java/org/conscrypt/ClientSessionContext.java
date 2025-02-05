@@ -42,7 +42,11 @@ public final class ClientSessionContext extends AbstractSessionContext {
     private SSLClientSessionCache persistentCache;
 
     ClientSessionContext() {
-        super(10);
+        this(false);
+    }
+
+    ClientSessionContext(boolean isSpake) {
+        super(10, isSpake);
     }
 
     /**

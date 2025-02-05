@@ -24,7 +24,7 @@
 namespace conscrypt {
 namespace trace {
 
-constexpr bool kWithJniTrace = false;
+constexpr bool kWithJniTrace = true;
 constexpr bool kWithJniTraceMd = false;
 constexpr bool kWithJniTraceData = false;
 // Don't overwhelm logcat when tracing data.
