@@ -622,9 +622,17 @@ public class SSLContextTest {
 
     @Test
     public void test_SSLContext_getServerSessionContext() throws Exception {
+        List<String> protocols = new ArrayList<>();
         for (String protocol : StandardNames.SSL_CONTEXT_PROTOCOLS) {
             SSLContext sslContext = SSLContext.getInstance(protocol);
-            SSLSessionContext sessionContext = sslContext.getServerSessionContext();
+            sslContext.init(null, null, null);
+            SSLSessionContext sessionContext;
+            try {
+                sessionContext = sslContext.getServerSessionContext();
+            } catch (IllegalStateException expected) {
+                protocols.add(protocol);
+                continue;
+            }
             assertNotNull(sessionContext);
 
             if (protocol.equals(StandardNames.SSL_CONTEXT_PROTOCOLS_DEFAULT)) {
@@ -635,12 +643,16 @@ public class SSLContextTest {
                         SSLContext.getInstance(protocol).getServerSessionContext(), sessionContext);
             }
         }
+        if (!protocols.isEmpty()) {
+            fail("Protocols failed: " + protocols);
+        }
     }
 
     @Test
     public void test_SSLContext_getClientSessionContext() throws Exception {
         for (String protocol : StandardNames.SSL_CONTEXT_PROTOCOLS) {
             SSLContext sslContext = SSLContext.getInstance(protocol);
+            sslContext.init(null, null, null);
             SSLSessionContext sessionContext = sslContext.getClientSessionContext();
             assertNotNull(sessionContext);
 
