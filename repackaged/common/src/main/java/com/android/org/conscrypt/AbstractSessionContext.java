@@ -47,6 +47,7 @@ abstract class AbstractSessionContext implements SSLSessionContext {
     private volatile long sslCtxNativePointer = NativeCrypto.SSL_CTX_new();
 
     private final ReadWriteLock lock = new ReentrantReadWriteLock();
+    private final boolean isSpake;
 
     private final Map<ByteArray, NativeSslSession> sessions =
             new LinkedHashMap<ByteArray, NativeSslSession>() {
@@ -71,6 +72,12 @@ abstract class AbstractSessionContext implements SSLSessionContext {
      */
     AbstractSessionContext(int maximumSize) {
         this.maximumSize = maximumSize;
+        this.isSpake = false;
+    }
+
+    AbstractSessionContext(int maximumSize, boolean isSpake) {
+        this.maximumSize = maximumSize;
+        this.isSpake = isSpake;
     }
 
     /**
