@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beceeee7_15a6476c",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-02-06T22:51:52Z",
+      "side": 1,
+      "message": "@sorinbasca@google.com @miguelaranda@google.com PTAL. Thanks.",
+      "parentUuid": "4a7b1719_d1265641",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6396e8e3_9556a0d8",
         "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
         "patchSetId": 3
