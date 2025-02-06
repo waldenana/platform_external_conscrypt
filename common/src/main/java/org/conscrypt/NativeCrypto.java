@@ -647,6 +647,45 @@ public final class NativeCrypto {
 
     static native int X509_supported_extension(long x509ExtensionRef);
 
+    // --- SPAKE ---------------------------------------------------------------
+
+    static native long SSL_CTX_set_spake_credential(
+            byte[] context,
+            byte[] pw_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            boolean is_client,
+            long ssl_ctx,
+            NativeSsl ssl_holder)
+        throws SSLException;
+
+    static native long SSL_CTX_set_spake_credential_client(
+            byte[] context,
+            byte[] w0_array,
+            byte[] w1_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl_ctx,
+            NativeSsl ssl_holder)
+        throws SSLException;
+
+    static native long SSL_CTX_set_spake_credential_server(
+            byte[] context,
+            byte[] w0_array,
+            byte[] registration_record_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl_ctx,
+            NativeSsl ssl_holder)
+        throws SSLException;
+
+    static native void SSL_CTX_set_credential(
+            NativeRef.SSL_CREDENTIAL credential,
+            long ssl_ctx,
+            NativeSsl ssl_holder);
+
+    static native void SSL_CREDENTIAL_free(long sslCredentialNativePointer);
+
     // --- ASN1_TIME -----------------------------------------------------------
 
     static native void ASN1_TIME_to_Calendar(long asn1TimeCtx, Calendar cal) throws ParsingException;
@@ -969,11 +1008,6 @@ public final class NativeCrypto {
             "TLS_PSK_WITH_AES_256_CBC_SHA",
     };
 
-    /** TLS-SPAKE */
-    static final String[] DEFAULT_SPAKE_CIPHER_SUITES = new String[] {
-            "TLS1_3_NAMED_PAKE_SPAKE2PLUSV1",
-    };
-
     static String[] getSupportedCipherSuites() {
         return SSLUtils.concat(SUPPORTED_TLS_1_3_CIPHER_SUITES, SUPPORTED_TLS_1_2_CIPHER_SUITES.clone());
     }
@@ -1221,11 +1255,6 @@ public final class NativeCrypto {
             if (SUPPORTED_TLS_1_2_CIPHER_SUITES_SET.contains(cipherSuites[i])) {
                 continue;
             }
-            // Not sure if we need to do this for SPAKE, but the SPAKE cipher suite
-            // not registered at the moment.
-            if (DEFAULT_SPAKE_CIPHER_SUITES[0] == cipherSuites[i]) {
-                continue;
-            }
 
             // For backwards compatibility, it's allowed for |cipherSuite| to
             // be an OpenSSL-style cipher-suite name.
@@ -1376,7 +1405,7 @@ public final class NativeCrypto {
          * @return number of bytes this method stored in the {@code key} buffer or {@code 0} if an
          *         error occurred in which case the handshake will be aborted.
          */
-        int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key);
+        int clientPSKKeyRequested(String identityHint, byte[] identity, byte[] key) throws CertificateException;
 
         /**
          * Gets the key to be used in server mode for this connection in Pre-Shared Key (PSK) key
@@ -1390,7 +1419,7 @@ public final class NativeCrypto {
          * @return number of bytes this method stored in the {@code key} buffer or {@code 0} if an
          *         error occurred in which case the handshake will be aborted.
          */
-        int serverPSKKeyRequested(String identityHint, String identity, byte[] key);
+        int serverPSKKeyRequested(String identityHint, String identity, byte[] key) throws CertificateException;
 
         /**
          * Called when SSL state changes. This could be handshake completion.
