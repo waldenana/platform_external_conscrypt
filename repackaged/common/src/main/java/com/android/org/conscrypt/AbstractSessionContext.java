@@ -44,9 +44,10 @@ abstract class AbstractSessionContext implements SSLSessionContext {
     private volatile int maximumSize;
     private volatile int timeout = DEFAULT_SESSION_TIMEOUT_SECONDS;
 
-    private volatile long sslCtxNativePointer = NativeCrypto.SSL_CTX_new();
+    private volatile long sslCtxNativePointer;
 
     private final ReadWriteLock lock = new ReentrantReadWriteLock();
+    private final boolean isSpake;
 
     private final Map<ByteArray, NativeSslSession> sessions =
             new LinkedHashMap<ByteArray, NativeSslSession>() {
@@ -71,6 +72,7 @@ abstract class AbstractSessionContext implements SSLSessionContext {
      */
     AbstractSessionContext(int maximumSize) {
         this.maximumSize = maximumSize;
+        this.sslCtxNativePointer = NativeCrypto.SSL_CTX_new();
     }
 
     /**
@@ -205,6 +207,68 @@ abstract class AbstractSessionContext implements SSLSessionContext {
         return (sslCtxNativePointer != 0);
     }
 
+    NativeRef.SSL_CREDENTIAL initSpake(SSLParametersImpl parameters, NativeSsl nativeSsl) throws SSLException {
+        Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
+        byte[] context =
+                spakeKeyManager.getContext() == null
+                        ? "spake2+".getBytes()
+                        : spakeKeyManager.getContext();
+        byte[] idProverArray = spakeKeyManager.getIdProver();
+        byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
+        byte[] pwArray = spakeKeyManager.getPassword();
+        byte[] w0Array = spakeKeyManager.getW0();
+        byte[] w1Array = spakeKeyManager.getW1();
+        byte[] lArray = spakeKeyManager.getL();
+        boolean isClient = spakeKeyManager.isClient();
+        lock.readLock().lock();
+        NativeRef.SSL_CREDENTIAL credential;
+        try {
+            if (isValid()) {
+                if (pwArray != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential(
+                                            context,
+                                            pwArray,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            isClient,
+                                            sslCtxNativePointer,
+                                            nativeSsl));
+                    return credential;
+                } else if (isClient && w0Array != null && w1Array != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential(
+                                            context,
+                                            w0Array,
+                                            w1Array,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            sslCtxNativePointer,
+                                            nativeSsl));
+                    return credential;
+                } else if (!isClient && w0Array != null && lArray != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential(
+                                            context,
+                                            w0Array,
+                                            lArray,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            sslCtxNativePointer,
+                                            nativeSsl));
+                    return credential;
+                }
+            }
+            throw new SSLException("Invalid session context");
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
+
     /**
      * Returns a native pointer to a new SSL object in this SSL_CTX.
      */
@@ -212,6 +276,9 @@ abstract class AbstractSessionContext implements SSLSessionContext {
         lock.readLock().lock();
         try {
             if (isValid()) {
+                if (isSpake) {
+                    return NativeCrypto.SSL_new_spake(sslCtxNativePointer, this);
+                }
                 return NativeCrypto.SSL_new(sslCtxNativePointer, this);
             } else {
                 throw new SSLException("Invalid session context");
