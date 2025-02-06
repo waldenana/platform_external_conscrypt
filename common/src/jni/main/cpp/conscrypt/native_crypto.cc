@@ -50,10 +50,13 @@
 #include <openssl/ssl.h>
 #include <openssl/x509v3.h>
 
+#include <cstddef>
 #include <limits>
 #include <optional>
 #include <type_traits>
 #include <vector>
+#include "jni.h"
+#include "openssl/base.h"
 
 using conscrypt::AppData;
 using conscrypt::BioInputStream;
@@ -7868,6 +7871,64 @@ static jlong NativeCrypto_SSL_CTX_new(JNIEnv* env, jclass) {
     return (jlong)sslCtx.release();
 }
 
+/*
+ * public static native int SSL_CTX_new();
+ */
+static jlong NativeCrypto_SSL_CTX_new_spake(JNIEnv* env, jclass) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    bssl::UniquePtr<SSL_CTX> sslCtx(SSL_CTX_new(TLS_with_buffers_method()));
+    if (sslCtx.get() == nullptr) {
+        conscrypt::jniutil::throwExceptionFromBoringSSLError(env, "SSL_CTX_new_spake");
+        return 0;
+    }
+    SSL_CTX_set_options(
+            sslCtx.get(),
+            SSL_OP_ALL
+                    // We also disable session tickets for better compatibility b/2682876
+                    | SSL_OP_NO_TICKET
+                    // We also disable compression for better compatibility b/2710492 b/2710497
+                    | SSL_OP_NO_COMPRESSION
+                    // Generate a fresh ECDH keypair for each key exchange.
+                    | SSL_OP_SINGLE_ECDH_USE);
+    SSL_CTX_set_min_proto_version(sslCtx.get(), TLS1_3_VERSION);
+    SSL_CTX_set_max_proto_version(sslCtx.get(), TLS1_3_VERSION);
+
+    uint32_t mode = SSL_CTX_get_mode(sslCtx.get());
+    /*
+     * Turn on "partial write" mode. This means that SSL_write() will
+     * behave like Posix write() and possibly return after only
+     * writing a partial buffer. Note: The alternative, perhaps
+     * surprisingly, is not that SSL_write() always does full writes
+     * but that it will force you to retry write calls having
+     * preserved the full state of the original call. (This is icky
+     * and undesirable.)
+     */
+    mode |= SSL_MODE_ENABLE_PARTIAL_WRITE;
+
+    // Reuse empty buffers within the SSL_CTX to save memory
+    mode |= SSL_MODE_RELEASE_BUFFERS;
+
+    // Enable False Start.
+    mode |= SSL_MODE_ENABLE_FALSE_START;
+
+    // We need to enable SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER as the memory address may change
+    // between
+    // calls to wrap(...).
+    // See https://github.com/netty/netty-tcnative/issues/100
+    mode |= SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER;
+
+    SSL_CTX_set_mode(sslCtx.get(), mode);
+
+    // By default BoringSSL will cache in server mode, but we want to get
+    // notified of new sessions being created in client mode. We set
+    // SSL_SESS_CACHE_BOTH in order to get the callback in client mode, but
+    // ignore it in server mode in favor of the internal cache.
+    SSL_CTX_set_session_cache_mode(sslCtx.get(), SSL_SESS_CACHE_BOTH);
+
+    JNI_TRACE("NativeCrypto_SSL_CTX_new_spake => %p", sslCtx.get());
+    return (jlong)sslCtx.release();
+}
+
 /**
  * public static native void SSL_CTX_free(long ssl_ctx)
  */
@@ -7963,6 +8024,26 @@ static jlong NativeCrypto_SSL_new(JNIEnv* env, jclass, jlong ssl_ctx_address,
     SSL_set_custom_verify(ssl.get(), SSL_VERIFY_PEER, cert_verify_callback);
 
     JNI_TRACE("ssl_ctx=%p NativeCrypto_SSL_new => ssl=%p appData=%p", ssl_ctx, ssl.get(), appData);
+    return (jlong)ssl.release();
+}
+
+static jlong NativeCrypto_SSL_new_spake(JNIEnv* env, jclass, jlong ssl_ctx_address,
+                                  CONSCRYPT_UNUSED jobject holder) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL_CTX* ssl_ctx = to_SSL_CTX(env, ssl_ctx_address, true);
+    JNI_TRACE("ssl_ctx=%p NativeCrypto_SSL_new_spake", ssl_ctx);
+    if (ssl_ctx == nullptr) {
+        return 0;
+    }
+    bssl::UniquePtr<SSL> ssl(SSL_new(ssl_ctx));
+    if (ssl.get() == nullptr) {
+        conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, nullptr, SSL_ERROR_NONE,
+                                                           "Unable to create SSL structure");
+        JNI_TRACE("ssl_ctx=%p NativeCrypto_SSL_new_spake => null", ssl_ctx);
+        return 0;
+    }
+
+    JNI_TRACE("ssl_ctx=%p NativeCrypto_SSL_new_spake => ssl=%p ", ssl_ctx, ssl.get());
     return (jlong)ssl.release();
 }
 
@@ -10617,6 +10698,66 @@ static jint NativeCrypto_ENGINE_SSL_do_handshake(JNIEnv* env, jclass, jlong ssl_
     return code;
 }
 
+static jint NativeCrypto_ENGINE_SSL_do_handshake_spake(JNIEnv* env, jclass, jlong ssl_address,
+                                                 CONSCRYPT_UNUSED jobject ssl_holder) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    if (ssl == nullptr) {
+        return 0;
+    }
+    JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_do_handshake_spake", ssl);
+
+    errno = 0;
+
+    int ret = SSL_do_handshake(ssl);
+    if (env->ExceptionCheck()) {
+        ERR_clear_error();
+        JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_do_handshake_spake => exception", ssl);
+        return 0;
+    }
+
+    SslError sslError(ssl, ret);
+    int code = sslError.get();
+
+    if (ret > 0 || code == SSL_ERROR_WANT_READ || code == SSL_ERROR_WANT_WRITE) {
+        // Non-exceptional case.
+        JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_do_handshake_spake => ret=%d", ssl, code);
+        return code;
+    }
+
+    // Exceptional case...
+    if (ret == 0) {
+        // TODO(nmittler): Can this happen with memory BIOs?
+        /*
+         * Clean error. See SSL_do_handshake(3SSL) man page.
+         * The other side closed the socket before the handshake could be
+         * completed, but everything is within the bounds of the TLS protocol.
+         * We still might want to find out the real reason of the failure.
+         */
+        if (code == SSL_ERROR_NONE || (code == SSL_ERROR_SYSCALL && errno == 0) ||
+            (code == SSL_ERROR_ZERO_RETURN)) {
+            conscrypt::jniutil::throwSSLHandshakeExceptionStr(env, "Connection closed by peer");
+        } else {
+            conscrypt::jniutil::throwSSLExceptionWithSslErrors(
+                    env, ssl, sslError.release(), "SSL handshake terminated",
+                    conscrypt::jniutil::throwSSLHandshakeExceptionStr);
+        }
+        JNI_TRACE("ssl=%p NativeCrypto_SSL_do_handshake_spake clean error => exception", ssl);
+        return code;
+    }
+
+    /*
+     * Unclean error. See SSL_do_handshake(3SSL) man page.
+     * Translate the error and throw exception. We are sure it is an error
+     * at this point.
+     */
+    conscrypt::jniutil::throwSSLExceptionWithSslErrors(
+            env, ssl, sslError.release(), "SSL handshake aborted",
+            conscrypt::jniutil::throwSSLHandshakeExceptionStr);
+    JNI_TRACE("ssl=%p NativeCrypto_SSL_do_handshake_spake unclean error => exception", ssl);
+    return code;
+}
+
 static void NativeCrypto_ENGINE_SSL_shutdown(JNIEnv* env, jclass, jlong ssl_address,
                                              CONSCRYPT_UNUSED jobject ssl_holder, jobject shc) {
     CHECK_ERROR_QUEUE_ON_RETURN;
@@ -10777,6 +10918,81 @@ static jint NativeCrypto_ENGINE_SSL_read_direct(JNIEnv* env, jclass, jlong ssl_a
     return result;
 }
 
+static jint NativeCrypto_ENGINE_SSL_read_direct_spake(JNIEnv* env, jclass, jlong ssl_address,
+                                                CONSCRYPT_UNUSED jobject ssl_holder, jlong address,
+                                                jint length) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    char* destPtr = reinterpret_cast<char*>(address);
+    if (ssl == nullptr) {
+        return -1;
+    }
+    JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_read_direct_spake address=%p length=%d", ssl,
+              destPtr, length);
+
+    // Maybe readd appData stuff here.
+    errno = 0;
+
+    int result = SSL_read(ssl, destPtr, length);
+    if (env->ExceptionCheck()) {
+        // An exception was thrown by one of the callbacks. Just propagate that exception.
+        ERR_clear_error();
+        JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_read_direct_spake => THROWN_EXCEPTION", ssl);
+        return -1;
+    }
+
+    SslError sslError(ssl, result);
+    switch (sslError.get()) {
+        case SSL_ERROR_NONE: {
+            // Successfully read at least one byte. Just return the result.
+            break;
+        }
+        case SSL_ERROR_ZERO_RETURN: {
+            // A close_notify was received, this stream is finished.
+            return -SSL_ERROR_ZERO_RETURN;
+        }
+        case SSL_ERROR_WANT_READ:
+        case SSL_ERROR_WANT_WRITE: {
+            // Return the negative of these values.
+            result = -sslError.get();
+            break;
+        }
+        case SSL_ERROR_SYSCALL: {
+            // A problem occurred during a system call, but this is not
+            // necessarily an error.
+            if (result == 0) {
+                // TODO(nmittler): Can this happen with memory BIOs?
+                // Connection closed without proper shutdown. Tell caller we
+                // have reached end-of-stream.
+                conscrypt::jniutil::throwException(env, "java/io/EOFException", "Read error");
+                break;
+            }
+
+            if (errno == EINTR) {
+                // TODO(nmittler): Can this happen with memory BIOs?
+                // System call has been interrupted. Simply retry.
+                conscrypt::jniutil::throwException(env, "java/io/InterruptedIOException",
+                                                   "Read error");
+                break;
+            }
+
+            // Note that for all other system call errors we fall through
+            // to the default case, which results in an Exception.
+            FALLTHROUGH_INTENDED;
+        }
+        default: {
+            // Everything else is basically an error.
+            conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, ssl, sslError.release(),
+                                                               "Read error");
+            break;
+        }
+    }
+
+    JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_read_direct_spake address=%p length=%d result=%d",
+              ssl, destPtr, length, result);
+    return result;
+}
+
 static int NativeCrypto_ENGINE_SSL_write_BIO_direct(JNIEnv* env, jclass, jlong ssl_address,
                                                     CONSCRYPT_UNUSED jobject ssl_holder,
                                                     jlong bioRef, jlong address, jint len,
@@ -10832,6 +11048,37 @@ static int NativeCrypto_ENGINE_SSL_write_BIO_direct(JNIEnv* env, jclass, jlong s
     return result;
 }
 
+static int NativeCrypto_ENGINE_SSL_write_BIO_direct_spake(JNIEnv* env, jclass, jlong ssl_address,
+                                                    CONSCRYPT_UNUSED jobject ssl_holder,
+                                                    jlong bioRef, jlong address, jint len) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    if (ssl == nullptr) {
+        return -1;
+    }
+    BIO* bio = to_BIO(env, bioRef);
+    if (bio == nullptr) {
+        return -1;
+    }
+    if (len < 0 || BIO_ctrl_get_write_guarantee(bio) < static_cast<size_t>(len)) {
+        // The network BIO couldn't handle the entire write. Don't write anything, so that we
+        // only process one packet at a time.
+        return 0;
+    }
+    const char* sourcePtr = reinterpret_cast<const char*>(address);
+
+    errno = 0;
+
+    int result = BIO_write(bio, reinterpret_cast<const char*>(sourcePtr), len);
+    JNI_TRACE(
+            "ssl=%p NativeCrypto_ENGINE_SSL_write_BIO_direct_spake bio=%p sourcePtr=%p len=%d => "
+            "ret=%d",
+            ssl, bio, sourcePtr, len, result);
+    JNI_TRACE_PACKET_DATA(ssl, 'O', reinterpret_cast<const char*>(sourcePtr),
+                          static_cast<size_t>(result));
+    return result;
+}
+
 static int NativeCrypto_ENGINE_SSL_read_BIO_direct(JNIEnv* env, jclass, jlong ssl_address,
                                                    CONSCRYPT_UNUSED jobject ssl_holder,
                                                    jlong bioRef, jlong address, jint outputSize,
@@ -10879,6 +11126,35 @@ static int NativeCrypto_ENGINE_SSL_read_BIO_direct(JNIEnv* env, jclass, jlong ss
             "ssl=%p NativeCrypto_ENGINE_SSL_read_BIO_direct bio=%p destPtr=%p outputSize=%d shc=%p "
             "=> ret=%d",
             ssl, bio, destPtr, outputSize, shc, result);
+    JNI_TRACE_PACKET_DATA(ssl, 'I', destPtr, static_cast<size_t>(result));
+    return result;
+}
+
+static int NativeCrypto_ENGINE_SSL_read_BIO_direct_spake(JNIEnv* env, jclass, jlong ssl_address,
+                                                   CONSCRYPT_UNUSED jobject ssl_holder,
+                                                   jlong bioRef, jlong address, jint outputSize) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    if (ssl == nullptr) {
+        return -1;
+    }
+    BIO* bio = to_BIO(env, bioRef);
+    if (bio == nullptr) {
+        return -1;
+    }
+    char* destPtr = reinterpret_cast<char*>(address);
+    if (destPtr == nullptr) {
+        conscrypt::jniutil::throwNullPointerException(env, "destPtr == null");
+        return -1;
+    }
+
+    errno = 0;
+
+    int result = BIO_read(bio, destPtr, outputSize);
+    JNI_TRACE(
+            "ssl=%p NativeCrypto_ENGINE_SSL_read_BIO_direct_spake bio=%p destPtr=%p outputSize=%d "
+            "=> ret=%d",
+            ssl, bio, destPtr, outputSize, result);
     JNI_TRACE_PACKET_DATA(ssl, 'I', destPtr, static_cast<size_t>(result));
     return result;
 }
@@ -11006,6 +11282,26 @@ static int NativeCrypto_ENGINE_SSL_write_direct(JNIEnv* env, jclass, jlong ssl_a
     return result;
 }
 
+static int NativeCrypto_ENGINE_SSL_write_direct_spake(JNIEnv* env, jclass, jlong ssl_address,
+                                                CONSCRYPT_UNUSED jobject ssl_holder, jlong address,
+                                                jint len) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    const char* sourcePtr = reinterpret_cast<const char*>(address);
+    if (ssl == nullptr) {
+        return -1;
+    }
+    JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_write_direct_spake address=%p length=%d", ssl,
+              sourcePtr, len);
+
+    errno = 0;
+
+    int result = SSL_write(ssl, sourcePtr, len);
+    JNI_TRACE("ssl=%p NativeCrypto_ENGINE_SSL_write_direct_spake address=%p length=%d => ret=%d",
+              ssl, sourcePtr, len, result);
+    return result;
+}
+
 /**
  * public static native bool usesBoringSsl_FIPS_mode();
  */
@@ -11055,6 +11351,380 @@ static jbyteArray NativeCrypto_Scrypt_generate_key(JNIEnv* env, jclass, jbyteArr
         return nullptr;
     }
     return key_bytes;
+}
+
+/**
+ * SPAKE2+ support
+ */
+
+#define SPAKE2PLUS_PW_VERIFIER_SIZE 32
+#define SPAKE2PLUS_REGISTRATION_RECORD_SIZE 65
+
+static jlong NativeCrypto_SSL_CTX_set_spake_credential(JNIEnv* env, jclass,
+                                                      jbyteArray context, jbyteArray pw_array,
+                                                      jbyteArray id_prover_array,
+                                                      jbyteArray id_verifier_array,
+                                                      jboolean is_client,
+                                                      jlong ssl_address,
+                                                      jlong ssl_ctx_address,
+                                                      CONSCRYPT_UNUSED jobject ssl_holder) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    JNI_TRACE("SSL_CTX_set_spake_credential(%p, %p, %p, %p, %d, %ld, %ld)", context, pw_array,
+              id_prover_array, id_verifier_array, is_client, ssl_address, ssl_ctx_address);
+
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    if (ssl == nullptr || ssl_address == 0) {
+        conscrypt::jniutil::throwNullPointerException(env, "ssl cannot be null");
+        return 0;
+    }
+
+    SSL_CTX* ssl_ctx = reinterpret_cast<SSL_CTX*>(static_cast<uintptr_t>(ssl_ctx_address));
+    if (ssl_ctx == nullptr || ssl_ctx_address == 0) {
+        conscrypt::jniutil::throwNullPointerException(env, "ssl_ctx_address cannot be null");
+        return 0;
+    }
+
+    JNI_TRACE("SSL_CTX_set_spake_credential(%p, %p, %p, %p, %d, %p, %p)", context, pw_array,
+              id_prover_array, id_verifier_array, is_client, ssl, ssl_ctx);
+
+    if (context == nullptr || pw_array == nullptr || id_prover_array == nullptr ||
+        id_verifier_array == nullptr) {
+        conscrypt::jniutil::throwNullPointerException(env, "Input parameters cannot be null");
+        return 0;
+    }
+
+    ScopedByteArrayRO context_bytes(env, context);
+    if (context_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for context");
+        return 0;
+    }
+
+    ScopedByteArrayRO pw_bytes(env, pw_array);
+    if (pw_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for pw_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO id_prover_bytes(env, id_prover_array);
+    if (id_prover_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for id_prover_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO id_verifier_bytes(env, id_verifier_array);
+    if (id_verifier_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for id_verifier_array");
+        return 0;
+    }
+
+    uint8_t pw_verifier_w0[SPAKE2PLUS_PW_VERIFIER_SIZE];
+    uint8_t pw_verifier_w1[SPAKE2PLUS_PW_VERIFIER_SIZE];
+    uint8_t registration_record[SPAKE2PLUS_REGISTRATION_RECORD_SIZE];
+    int ret = SSL_spake2plusv1_register(
+                /* out_pw_verifier_w0= */ pw_verifier_w0,
+                /* out_pw_verifier_w1= */ pw_verifier_w1,
+                /* out_registration_record= */ registration_record,
+                /* pw= */ reinterpret_cast<const uint8_t*>(pw_bytes.get()),
+                /* pw_len= */ pw_bytes.size(),
+                /* id_prover= */ reinterpret_cast<const uint8_t*>(id_prover_bytes.get()),
+                /* id_prover_len= */ id_prover_bytes.size(),
+                /* id_verifier= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
+                /* id_verifier_len= */ id_verifier_bytes.size());
+    if (ret != 1) {
+        SslError sslError(ssl, ret);
+        conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, ssl, sslError.get(), "SSL_spake2plusv1_register failed");
+        return 0;
+    }
+
+    if (is_client) {
+        bssl::UniquePtr<SSL_CREDENTIAL> creds(SSL_CREDENTIAL_new_spake2plusv1_client(
+            /* context= */ reinterpret_cast<const uint8_t*>(context_bytes.get()),
+            /* context_len= */ context_bytes.size(),
+            /* client_identity= */ reinterpret_cast<const uint8_t*>(id_prover_bytes.get()),
+            /* client_identity_len= */ id_prover_bytes.size(),
+            /* server_identity= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
+            /* server_identity_len= */ id_verifier_bytes.size(),
+            /* attempts= */ 1,
+            /* w0= */ pw_verifier_w0,
+            /* w0_len= */ sizeof(pw_verifier_w0),
+            /* w1= */ pw_verifier_w1,
+            /* w1_len= */ sizeof(pw_verifier_w1)));
+        if (creds == nullptr) {
+            SslError sslError(ssl, 0);
+            conscrypt::jniutil::throwSSLExceptionWithSslErrors(
+                    env, ssl, sslError.get(), "SSL_CREDENTIAL_new_spake2plusv1_client failed");
+            SSL_CREDENTIAL_free(creds.get());
+            return 0;
+        }
+        ret = SSL_CTX_add1_credential(ssl_ctx, creds.get());
+        if (ret != 1) {
+            SslError sslError(ssl, ret);
+            conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, ssl, sslError.get(), "SSL_CTX_add1_credential failed");
+            SSL_CREDENTIAL_free(creds.get());
+            return 0;
+        }
+        JNI_TRACE("SSL_CTX_set_spake_credential (client) (%p, %p, %p, %p, %d, %p, %p) => %p", context, pw_array,
+              id_prover_array, id_verifier_array, is_client, ssl, ssl_ctx, creds.get());
+        return (jlong) 0;
+    } else {
+        bssl::UniquePtr<SSL_CREDENTIAL> creds(SSL_CREDENTIAL_new_spake2plusv1_server(
+            /* context= */ reinterpret_cast<const uint8_t*>(context_bytes.get()),
+            /* context_len= */ context_bytes.size(),
+            /* client_identity= */ reinterpret_cast<const uint8_t*>(id_prover_bytes.get()),
+            /* client_identity_len= */ id_prover_bytes.size(),
+            /* server_identity= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
+            /* server_identity_len= */ id_verifier_bytes.size(),
+            /* attempts= */ 1,
+            /* w0= */ pw_verifier_w0,
+            /* w0_len= */ sizeof(pw_verifier_w0),
+            /* registration_record= */ registration_record,
+            /* registration_record_len= */ sizeof(registration_record)));
+        if (creds == nullptr) {
+            SslError sslError(ssl, 0);
+            conscrypt::jniutil::throwSSLExceptionWithSslErrors(
+                    env, ssl, sslError.get(), "SSL_CREDENTIAL_new_spake2plusv1_server failed");
+            SSL_CREDENTIAL_free(creds.get());
+            return 0;
+        }
+        ret = SSL_CTX_add1_credential(ssl_ctx, creds.get());
+        if (ret != 1) {
+            SslError sslError(ssl, ret);
+            conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, ssl, sslError.get(), "SSL_CTX_add1_credential failed");
+            SSL_CREDENTIAL_free(creds.get());
+            return 0;
+        }
+        JNI_TRACE("SSL_CTX_set_spake_credential (server) (%p, %p, %p, %p, %d, %p, %p) => %p", context, pw_array,
+              id_prover_array, id_verifier_array, is_client, ssl, ssl_ctx, creds.get());
+        return (jlong) 0;
+    }
+}
+
+static jlong NativeCrypto_SSL_CTX_set_spake_credential_client(JNIEnv* env, jclass,
+                                                      jbyteArray context, jbyteArray w0_array,
+                                                      jbyteArray w1_array,
+                                                      jbyteArray id_prover_array,
+                                                      jbyteArray id_verifier_array,
+                                                      jlong ssl_address,
+                                                      jlong ssl_ctx_address,
+                                                      CONSCRYPT_UNUSED jobject ssl_holder) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    JNI_TRACE("SSL_CTX_set_spake_credential_client(%p, %p, %p, %p, %p, %ld, %ld)", context, w0_array,
+              w1_array, id_prover_array, id_verifier_array, ssl_address, ssl_ctx_address);
+
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    if (ssl == nullptr || ssl_address == 0) {
+        conscrypt::jniutil::throwNullPointerException(env, "ssl cannot be null");
+        return 0;
+    }
+
+    SSL_CTX* ssl_ctx = reinterpret_cast<SSL_CTX*>(static_cast<uintptr_t>(ssl_ctx_address));
+    if (ssl_ctx == nullptr || ssl_ctx_address == 0) {
+        conscrypt::jniutil::throwNullPointerException(env, "ssl_ctx_address cannot be null");
+        return 0;
+    }
+
+    JNI_TRACE("SSL_CTX_set_spake_credential_client(%p, %p, %p, %p, %p, %p, %p)", context, w0_array,
+              w1_array, id_prover_array, id_verifier_array, ssl, ssl_ctx);
+
+    if (context == nullptr || w0_array == nullptr || w1_array == nullptr || id_prover_array == nullptr ||
+        id_verifier_array == nullptr) {
+        conscrypt::jniutil::throwNullPointerException(env, "Input parameters cannot be null");
+        return 0;
+    }
+
+    ScopedByteArrayRO context_bytes(env, context);
+    if (context_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for context");
+        return 0;
+    }
+
+    ScopedByteArrayRO w0_bytes(env, w0_array);
+    if (w0_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for w0_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO w1_bytes(env, w1_array);
+    if (w1_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for pw_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO id_prover_bytes(env, id_prover_array);
+    if (id_prover_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for id_prover_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO id_verifier_bytes(env, id_verifier_array);
+    if (id_verifier_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for id_verifier_array");
+        return 0;
+    }
+
+    bssl::UniquePtr<SSL_CREDENTIAL> creds(SSL_CREDENTIAL_new_spake2plusv1_client(
+        /* context= */ reinterpret_cast<const uint8_t*>(context_bytes.get()),
+        /* context_len= */ context_bytes.size(),
+        /* client_identity= */ reinterpret_cast<const uint8_t*>(id_prover_bytes.get()),
+        /* client_identity_len= */ id_prover_bytes.size(),
+        /* server_identity= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
+        /* server_identity_len= */ id_verifier_bytes.size(),
+        /* attempts= */ 1,
+        /* w0= */ reinterpret_cast<const uint8_t*>(w0_bytes.get()),
+        /* w0_len= */ w0_bytes.size(),
+        /* w1= */ reinterpret_cast<const uint8_t*>(w1_bytes.get()),
+        /* w1_len= */ w1_bytes.size()));
+    if (creds == nullptr) {
+        SslError sslError(ssl, 0);
+        conscrypt::jniutil::throwSSLExceptionWithSslErrors(
+                env, ssl, sslError.get(), "SSL_CREDENTIAL_new_spake2plusv1_client failed");
+        SSL_CREDENTIAL_free(creds.get());
+        return 0;
+    }
+
+    int ret = SSL_CTX_add1_credential(ssl_ctx, creds.get());
+    if (ret != 1) {
+        SslError sslError(ssl, ret);
+        conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, ssl, sslError.get(), "SSL_CTX_add1_credential failed");
+        SSL_CREDENTIAL_free(creds.get());
+        return 0;
+    }
+    JNI_TRACE("SSL_CTX_set_spake_credential_client(%p, %p, %p, %p, %p, %p, %p) => %p", context, w0_array,
+              w1_array, id_prover_array, id_verifier_array, ssl, ssl_ctx, creds.get());
+    return (jlong) 0;
+}
+
+static jlong NativeCrypto_SSL_CTX_set_spake_credential_server(JNIEnv* env, jclass,
+                                                      jbyteArray context, jbyteArray w0_array,
+                                                      jbyteArray registration_record_array,
+                                                      jbyteArray id_prover_array,
+                                                      jbyteArray id_verifier_array,
+                                                      jlong ssl_address,
+                                                      jlong ssl_ctx_address,
+                                                      CONSCRYPT_UNUSED jobject ssl_holder) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    JNI_TRACE("SSL_CTX_set_spake_credential_server(%p, %p, %p, %p, %p %ld %ld)", context, w0_array,
+              registration_record_array, id_prover_array, id_verifier_array, ssl_address, ssl_ctx_address);
+
+    SSL* ssl = to_SSL(env, ssl_address, true);
+    if (ssl == nullptr || ssl_address == 0) {
+        conscrypt::jniutil::throwNullPointerException(env, "ssl cannot be null");
+        return 0;
+    }
+
+    SSL_CTX* ssl_ctx = reinterpret_cast<SSL_CTX*>(static_cast<uintptr_t>(ssl_ctx_address));
+    if (ssl_ctx == nullptr || ssl_ctx_address == 0) {
+        conscrypt::jniutil::throwNullPointerException(env, "ssl_ctx_address cannot be null");
+        return 0;
+    }
+
+    JNI_TRACE("SSL_CTX_set_spake_credential_server(%p, %p, %p, %p, %p %p %p)", context, w0_array,
+              registration_record_array, id_prover_array, id_verifier_array, ssl, ssl_ctx);
+
+    if (context == nullptr || w0_array == nullptr || registration_record_array == nullptr || id_prover_array == nullptr ||
+        id_verifier_array == nullptr) {
+        conscrypt::jniutil::throwNullPointerException(env, "Input parameters cannot be null");
+        return 0;
+    }
+
+    ScopedByteArrayRO context_bytes(env, context);
+    if (context_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for context");
+        return 0;
+    }
+
+    ScopedByteArrayRO w0_bytes(env, w0_array);
+    if (w0_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for w0_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO registration_record_bytes(env, registration_record_array);
+    if (registration_record_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for pw_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO id_prover_bytes(env, id_prover_array);
+    if (id_prover_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for id_prover_array");
+        return 0;
+    }
+
+    ScopedByteArrayRO id_verifier_bytes(env, id_verifier_array);
+    if (id_verifier_bytes.get() == nullptr) {
+        JNI_TRACE("ctx=%p NativeCrypto_SSL_CTX_set_spake_credential => threw exception", ssl);
+        conscrypt::jniutil::throwOutOfMemory(env, "Unable to allocate buffer for id_verifier_array");
+        return 0;
+    }
+
+    bssl::UniquePtr<SSL_CREDENTIAL> creds(SSL_CREDENTIAL_new_spake2plusv1_server(
+        /* context= */ reinterpret_cast<const uint8_t*>(context_bytes.get()),
+        /* context_len= */ context_bytes.size(),
+        /* client_identity= */ reinterpret_cast<const uint8_t*>(id_prover_bytes.get()),
+        /* client_identity_len= */ id_prover_bytes.size(),
+        /* server_identity= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
+        /* server_identity_len= */ id_verifier_bytes.size(),
+        /* attempts= */ 1,
+        /* w0= */ reinterpret_cast<const uint8_t*>(w0_bytes.get()),
+        /* w0_len= */ w0_bytes.size(),
+        /* w1= */ reinterpret_cast<const uint8_t*>(registration_record_bytes.get()),
+        /* w1_len= */ registration_record_bytes.size()));
+    if (creds == nullptr) {
+        SslError sslError(ssl, 0);
+        conscrypt::jniutil::throwSSLExceptionWithSslErrors(
+                env, ssl, sslError.get(), "SSL_CREDENTIAL_new_spake2plusv1_server failed");
+        SSL_CREDENTIAL_free(creds.get());
+        return 0;
+    }
+
+    int ret = SSL_CTX_add1_credential(ssl_ctx, creds.get());
+    if (ret != 1) {
+        SslError sslError(ssl, ret);
+        conscrypt::jniutil::throwSSLExceptionWithSslErrors(env, ssl, sslError.get(), "SSL_CTX_add1_credential failed");
+        SSL_CREDENTIAL_free(creds.get());
+        return 0;
+    }
+
+    JNI_TRACE("SSL_CTX_set_spake_credential_server(%p, %p, %p, %p, %p %p %p) => %p", context, w0_array,
+              registration_record_array, id_prover_array, id_verifier_array, ssl, ssl_ctx, creds.get());
+    return (jlong) 0;
+}
+
+static SSL_CREDENTIAL* to_SSL_CREDENTIAL(JNIEnv* env, jlong ssl_credential_address, bool throwIfNull) {
+    SSL_CREDENTIAL* ssl_credential =
+            reinterpret_cast<SSL_CREDENTIAL*>(static_cast<uintptr_t>(ssl_credential_address));
+    if ((ssl_credential == nullptr) && throwIfNull) {
+        JNI_TRACE("ssl_credential == null");
+        conscrypt::jniutil::throwNullPointerException(env, "ssl_credential == null");
+    }
+    return ssl_credential;
+}
+
+/**
+ * Frees the SSL session.
+ */
+static void NativeCrypto_SSL_CREDENTIAL_free(JNIEnv* env, jclass, jlong ssl_credential_address) {
+    CHECK_ERROR_QUEUE_ON_RETURN;
+    SSL_CREDENTIAL* ssl_credential = to_SSL_CREDENTIAL(env, ssl_credential_address, true);
+    JNI_TRACE("ssl_credential=%p NativeCrypto_SSL_CREDENTIAL_free", ssl_credential);
+    if (ssl_credential == nullptr) {
+        return;
+    }
+    SSL_CREDENTIAL_free(ssl_credential);
 }
 
 // TESTING METHODS BEGIN
@@ -11457,10 +12127,12 @@ static JNINativeMethod sNativeCryptoMethods[] = {
         CONSCRYPT_NATIVE_METHOD(asn1_write_free, "(J)V"),
         CONSCRYPT_NATIVE_METHOD(EVP_has_aes_hardware, "()I"),
         CONSCRYPT_NATIVE_METHOD(SSL_CTX_new, "()J"),
+        CONSCRYPT_NATIVE_METHOD(SSL_CTX_new_spake, "()J"),
         CONSCRYPT_NATIVE_METHOD(SSL_CTX_free, "(J" REF_SSL_CTX ")V"),
         CONSCRYPT_NATIVE_METHOD(SSL_CTX_set_session_id_context, "(J" REF_SSL_CTX "[B)V"),
         CONSCRYPT_NATIVE_METHOD(SSL_CTX_set_timeout, "(J" REF_SSL_CTX "J)J"),
         CONSCRYPT_NATIVE_METHOD(SSL_new, "(J" REF_SSL_CTX ")J"),
+        CONSCRYPT_NATIVE_METHOD(SSL_new_spake, "(J" REF_SSL_CTX ")J"),
         CONSCRYPT_NATIVE_METHOD(SSL_enable_tls_channel_id, "(J" REF_SSL ")V"),
         CONSCRYPT_NATIVE_METHOD(SSL_get_tls_channel_id, "(J" REF_SSL ")[B"),
         CONSCRYPT_NATIVE_METHOD(SSL_set1_tls_channel_id, "(J" REF_SSL REF_EVP_PKEY ")V"),
@@ -11532,14 +12204,23 @@ static JNINativeMethod sNativeCryptoMethods[] = {
         CONSCRYPT_NATIVE_METHOD(SSL_pending_written_bytes_in_BIO, "(J)I"),
         CONSCRYPT_NATIVE_METHOD(SSL_get_error, "(J" REF_SSL "I)I"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_do_handshake, "(J" REF_SSL SSL_CALLBACKS ")I"),
+        CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_do_handshake_spake, "(J" REF_SSL ")I"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_read_direct, "(J" REF_SSL "JI" SSL_CALLBACKS ")I"),
+        CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_read_direct_spake, "(J" REF_SSL "JI)I"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_write_direct, "(J" REF_SSL "JI" SSL_CALLBACKS ")I"),
+        CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_write_direct_spake, "(J" REF_SSL "JI)I"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_write_BIO_direct, "(J" REF_SSL "JJI" SSL_CALLBACKS ")I"),
+        CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_write_BIO_direct_spake, "(J" REF_SSL "JJI)I"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_read_BIO_direct, "(J" REF_SSL "JJI" SSL_CALLBACKS ")I"),
+        CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_read_BIO_direct_spake, "(J" REF_SSL "JJI)I"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_force_read, "(J" REF_SSL SSL_CALLBACKS ")V"),
         CONSCRYPT_NATIVE_METHOD(ENGINE_SSL_shutdown, "(J" REF_SSL SSL_CALLBACKS ")V"),
         CONSCRYPT_NATIVE_METHOD(usesBoringSsl_FIPS_mode, "()Z"),
         CONSCRYPT_NATIVE_METHOD(Scrypt_generate_key, "([B[BIIII)[B"),
+        CONSCRYPT_NATIVE_METHOD(SSL_CTX_set_spake_credential, "([B[B[B[BZJJ" REF_SSL ")J"),
+        CONSCRYPT_NATIVE_METHOD(SSL_CTX_set_spake_credential_client, "([B[B[B[B[BJJ" REF_SSL ")J"),
+        CONSCRYPT_NATIVE_METHOD(SSL_CTX_set_spake_credential_server, "([B[B[B[B[BJJ" REF_SSL ")J"),
+        CONSCRYPT_NATIVE_METHOD(SSL_CREDENTIAL_free, "(J)V"),
 
         // Used for testing only.
         CONSCRYPT_NATIVE_METHOD(BIO_read, "(J[B)I"),
