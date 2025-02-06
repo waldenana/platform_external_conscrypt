@@ -110,6 +110,7 @@ final class SSLParametersImpl implements Cloneable {
     ApplicationProtocolSelectorAdapter applicationProtocolSelector;
     boolean useSessionTickets;
     private Boolean useSni;
+    private long sslCredential = 0;
 
     /**
      * Whether the TLS Channel ID extension is enabled. This field is
@@ -126,12 +127,8 @@ final class SSLParametersImpl implements Cloneable {
      * SecureRandom)} for more information
      */
     SSLParametersImpl(KeyManager[] kms, TrustManager[] tms,
-            SecureRandom sr, ClientSessionContext clientSessionContext,
-            ServerSessionContext serverSessionContext, String[] protocols)
+            SecureRandom sr, String[] protocols)
             throws KeyManagementException {
-        this.serverSessionContext = serverSessionContext;
-        this.clientSessionContext = clientSessionContext;
-
         // initialize key managers
         if (kms == null) {
             x509KeyManager = getDefaultX509KeyManager();
@@ -188,6 +185,8 @@ final class SSLParametersImpl implements Cloneable {
         enabledCipherSuites =
                 getDefaultCipherSuites(x509CipherSuitesNeeded, pskCipherSuitesNeeded, isSpake());
 
+        this.clientSessionContext = new ClientSessionContext(isSpake());
+        this.serverSessionContext = new ServerSessionContext(isSpake());
         // We ignore the SecureRandom passed in by the caller. The native code below
         // directly accesses /dev/urandom, which makes it irrelevant.
     }
@@ -241,8 +240,6 @@ final class SSLParametersImpl implements Cloneable {
             defaultParameters = result = new SSLParametersImpl(null,
                                                                null,
                                                                null,
-                                                               new ClientSessionContext(),
-                                                               new ServerSessionContext(),
                                                                null);
         }
         return (SSLParametersImpl) result.clone();
@@ -260,6 +257,13 @@ final class SSLParametersImpl implements Cloneable {
      */
     ClientSessionContext getClientSessionContext() {
         return clientSessionContext;
+    }
+
+    /*
+     * Returns the server session context.
+     */
+    ServerSessionContext getServerSessionContext() {
+        return serverSessionContext;
     }
 
     /**
@@ -747,9 +751,6 @@ final class SSLParametersImpl implements Cloneable {
 
     private static String[] getDefaultCipherSuites(boolean x509CipherSuitesNeeded,
             boolean pskCipherSuitesNeeded, boolean spake2PlusCipherSuitesNeeded) {
-        if (spake2PlusCipherSuitesNeeded) {
-            return NativeCrypto.DEFAULT_SPAKE_CIPHER_SUITES;
-        }
         if (x509CipherSuitesNeeded) {
             // X.509 based cipher suites need to be listed.
             if (pskCipherSuitesNeeded) {
@@ -797,5 +798,13 @@ final class SSLParametersImpl implements Cloneable {
 
     boolean isSpake() {
         return spake2PlusKeyManager != null;
+    }
+
+    void setSslCredential(long credential) {
+        sslCredential = credential;
+    }
+
+    boolean hasSslCredential() {
+        return sslCredential != 0;
     }
 }
