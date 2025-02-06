@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a7b1719_d1265641",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-02-06T03:25:47Z",
+      "side": 1,
+      "message": "There is a trade-off here. \n\nI don\u0027t think testing on the `n`th connection is robust enough. I can easily imagine a network-intensive app that requires many connections. This may end up testing every few minutes. Or altenatively, extremely rarely for an app with one or two connections.\n\nIf we pick a `t`, we need to keep in mind the implied delays:\n\n1. When the device boot and the log list isn\u0027t downloaded yet. If the app starts early, why wait for 1 hour to try again? (something like ~10min would be more appropriate).\n2. If the kill-switch is triggered (aka the list is removed), we want to refresh and ignore the list as soon as possible.\n\nWe could go for a `t` ~ 10 minutes. But then again, this may be too frequent.\n\nAnd yes, `stat` is fast but it may still incur a back and forth to the flash drive. In comparison, `poll` will be faster.\n\nThe pros for this patch are:\n- An update to the log list is effective immediately.\n- The kill switch will be effective immediately.\n\nThe cons for this patch are:\n- Complexity of the code?\n- Extra memory usage. I could remediate this making PathWatcher a singleton?\n\n\u003e I assume we already have atomic updating of the data file so we don\u0027t risk catching in-progress update?\n\nThat\u0027s correct.",
+      "parentUuid": "bde94203_a8a5eaa6",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6396e8e3_9556a0d8",
         "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
         "patchSetId": 3
