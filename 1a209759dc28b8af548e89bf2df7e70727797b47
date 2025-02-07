@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74cdc42e_32c45545",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-07T18:32:41Z",
+      "side": 1,
+      "message": "\u003e And yes, stat is fast but it may still incur a back and forth to the flash drive. In comparison, poll will be faster\n\nYeah, but we\u0027re also consuming kernel resources for every active watcher, it just seems like we\u0027e risking noticable SH impact when we have at least one of these for every app process.  Are we sure that even on an overloaded decide the event queue won\u0027t overflow? (Seems unlikely watching just one file)\n\nPlus it does seem like a lot of code for a simple task 😊\n\nMy preference would still be polling - sounds like we need a combination of `n` and `t` to meet all requirements, but that\u0027s easily doable and testable.\n\nI\u0027m open to being convinced though.",
+      "parentUuid": "beceeee7_15a6476c",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6396e8e3_9556a0d8",
         "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
         "patchSetId": 3
