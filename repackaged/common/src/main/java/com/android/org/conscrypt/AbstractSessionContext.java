@@ -44,7 +44,7 @@ abstract class AbstractSessionContext implements SSLSessionContext {
     private volatile int maximumSize;
     private volatile int timeout = DEFAULT_SESSION_TIMEOUT_SECONDS;
 
-    private volatile long sslCtxNativePointer = NativeCrypto.SSL_CTX_new();
+    private volatile long sslCtxNativePointer;
 
     private final ReadWriteLock lock = new ReentrantReadWriteLock();
 
@@ -71,6 +71,7 @@ abstract class AbstractSessionContext implements SSLSessionContext {
      */
     AbstractSessionContext(int maximumSize) {
         this.maximumSize = maximumSize;
+        this.sslCtxNativePointer = NativeCrypto.SSL_CTX_new();
     }
 
     /**
@@ -203,6 +204,78 @@ abstract class AbstractSessionContext implements SSLSessionContext {
     // result may be incorrect by the time it is used.
     private boolean isValid() {
         return (sslCtxNativePointer != 0);
+    }
+
+    NativeRef.SSL_CREDENTIAL initSpake(SSLParametersImpl parameters) throws SSLException {
+        Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
+        byte[] context =
+                spakeKeyManager.getContext() == null
+                        ? "spake2+".getBytes()
+                        : spakeKeyManager.getContext();
+        byte[] idProverArray = spakeKeyManager.getIdProver();
+        byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
+        byte[] pwArray = spakeKeyManager.getPassword();
+        byte[] w0Array = spakeKeyManager.getW0();
+        byte[] w1Array = spakeKeyManager.getW1();
+        byte[] lArray = spakeKeyManager.getL();
+        boolean isClient = spakeKeyManager.isClient();
+        lock.readLock().lock();
+        NativeRef.SSL_CREDENTIAL credential;
+        try {
+            if (isValid()) {
+                if (pwArray != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential(
+                                            context,
+                                            pwArray,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            isClient,
+                                            sslCtxNativePointer,
+                                            parameters));
+                    return credential;
+                } else if (isClient && w0Array != null && w1Array != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential_client(
+                                            context,
+                                            w0Array,
+                                            w1Array,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            sslCtxNativePointer,
+                                            parameters));
+                    return credential;
+                } else if (!isClient && w0Array != null && lArray != null) {
+                    credential =
+                            new NativeRef.SSL_CREDENTIAL(
+                                    NativeCrypto.SSL_CTX_set_spake_credential_server(
+                                            context,
+                                            w0Array,
+                                            lArray,
+                                            idProverArray,
+                                            idVerifierArray,
+                                            sslCtxNativePointer,
+                                            parameters));
+                    return credential;
+                }
+            }
+            throw new SSLException("Invalid session context");
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
+    void addSslCredential(NativeSsl nativeSsl, NativeRef.SSL_CREDENTIAL credential) {
+        lock.writeLock().lock();
+        try {
+            if (isValid()) {
+                NativeCrypto.SSL_CTX_set_credential(credential, sslCtxNativePointer, nativeSsl);
+            }
+        } finally {
+            lock.writeLock().unlock();
+        }
     }
 
     /**
