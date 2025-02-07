@@ -17,6 +17,8 @@
 
 package com.android.org.conscrypt;
 
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -43,7 +45,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-
+import java.util.HexFormat;
 import javax.net.SocketFactory;
 import javax.net.ssl.KeyManager;
 import javax.net.ssl.KeyManagerFactory;
@@ -57,6 +59,8 @@ import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.TrustManagerFactory;
 
+import tests.util.Pair;
+
 /**
  * @hide This class is not part of the Android public SDK API
  */
@@ -68,46 +72,29 @@ public class SpakeTest {
     private final ExecutorService executor =
             Executors.newCachedThreadPool(t -> new Thread(threadGroup, t));
 
-    @Test
-    public void testSpake2Plus() throws Exception {
+    private Pair<SSLContext, SSLContext> createContexts(
+            PakeClientKeyManagerParameters clientParams,
+            PakeServerKeyManagerParameters serverParams)
+            throws Exception {
         InetAddress hostC = TestUtils.getLoopbackAddress();
         InetAddress hostS = TestUtils.getLoopbackAddress();
-
-        byte[] password = new byte[] {1, 2, 3};
-
-        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
-                                    .addMessageComponent("password", password)
-                                    .build();
 
         TrustManagerFactory tmf = TrustManagerFactory.getInstance("PAKE");
         tmf.init((ManagerFactoryParameters) null);
 
-        PakeClientKeyManagerParameters kmfParamsClient =
-                new PakeClientKeyManagerParameters.Builder()
-                        .setClientId(CLIENT_ID.clone())
-                        .setServerId(SERVER_ID.clone())
-                        .addOption(option)
-                        .build();
-
         KeyManagerFactory kmfClient = KeyManagerFactory.getInstance("PAKE");
-        kmfClient.init(kmfParamsClient);
+        kmfClient.init(clientParams);
         KeyManager[] keyManagersClient = kmfClient.getKeyManagers();
         assertTrue(keyManagersClient.length == 1);
         assertTrue(keyManagersClient[0] instanceof Spake2PlusKeyManager);
         Spake2PlusKeyManager spake2PlusKeyManagerClient =
                 (Spake2PlusKeyManager) keyManagersClient[0];
         assertTrue(spake2PlusKeyManagerClient.isClient());
-
         SSLContext contextClient = SSLContext.getInstance("TlsV1.3");
         contextClient.init(keyManagersClient, tmf.getTrustManagers(), null);
 
-        PakeServerKeyManagerParameters kmfParamsServer =
-                new PakeServerKeyManagerParameters.Builder()
-                        .setOptions(CLIENT_ID.clone(), SERVER_ID.clone(), Arrays.asList(option))
-                        .build();
-
         KeyManagerFactory kmfServer = KeyManagerFactory.getInstance("PAKE");
-        kmfServer.init(kmfParamsServer);
+        kmfServer.init(serverParams);
         KeyManager[] keyManagersServer = kmfServer.getKeyManagers();
         assertTrue(keyManagersServer.length == 1);
         assertTrue(keyManagersServer[0] instanceof Spake2PlusKeyManager);
@@ -116,23 +103,320 @@ public class SpakeTest {
 
         SSLContext contextServer = SSLContext.getInstance("TlsV1.3");
         contextServer.init(keyManagersServer, tmf.getTrustManagers(), null);
+        return Pair.of(contextClient, contextServer);
+    }
 
+    private Pair<SSLSocket, SSLSocket> createSockets(Pair<SSLContext, SSLContext> contexts)
+            throws Exception {
+        InetAddress hostC = TestUtils.getLoopbackAddress();
+        InetAddress hostS = TestUtils.getLoopbackAddress();
         SSLServerSocket serverSocket =
-                (SSLServerSocket) contextServer.getServerSocketFactory().createServerSocket();
+                (SSLServerSocket)
+                        contexts.getSecond().getServerSocketFactory().createServerSocket();
         serverSocket.bind(new InetSocketAddress(hostS, 0));
-        SSLSocket client = (SSLSocket) contextClient.getSocketFactory().createSocket(
-                hostC, serverSocket.getLocalPort());
+        SSLSocket client =
+                (SSLSocket)
+                        contexts.getFirst()
+                                .getSocketFactory()
+                                .createSocket(hostC, serverSocket.getLocalPort());
         SSLSocket server = (SSLSocket) serverSocket.accept();
 
         assertTrue(client.getUseClientMode());
-        Future<Void> s = runAsync(() -> {
-            server.startHandshake();
-            return null;
-        });
+        return Pair.of(client, server);
+    }
+
+    @Test
+    public void testSpake2PlusPassword() throws Exception {
+        byte[] password = new byte[] {1, 2, 3};
+
+        PakeOption option =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password)
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(SERVER_ID.clone())
+                        .addOption(option)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(CLIENT_ID.clone(), SERVER_ID.clone(), Arrays.asList(option))
+                        .build();
+
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+        Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+        SSLSocket client = sockets.getFirst();
+        SSLSocket server = sockets.getSecond();
+
+        Future<Void> s =
+                runAsync(
+                        () -> {
+                            server.startHandshake();
+                            return null;
+                        });
+        client.startHandshake();
+        s.get();
+        server.getOutputStream().write(new byte[] {1, 2, 3});
+        client.getOutputStream().write(new byte[] {4, 5, 6});
+        assertArrayEquals(new byte[] {4, 5, 6}, server.getInputStream().readNBytes(3));
+        assertArrayEquals(new byte[] {1, 2, 3}, client.getInputStream().readNBytes(3));
+        server.close();
+        client.close();
+    }
+
+    @Test
+    public void testSpake2PlusPasswordMultipleConnections() throws Exception {
+        byte[] password = new byte[] {1, 2, 3};
+
+        PakeOption option =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password)
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(SERVER_ID.clone())
+                        .addOption(option)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(CLIENT_ID.clone(), SERVER_ID.clone(), Arrays.asList(option))
+                        .build();
+
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+
+        for (int i = 0; i < 10; i++) {
+            Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+            SSLSocket client = sockets.getFirst();
+            SSLSocket server = sockets.getSecond();
+            Future<Void> s =
+                    runAsync(
+                            () -> {
+                                server.startHandshake();
+                                return null;
+                            });
+            client.startHandshake();
+            s.get();
+            server.getOutputStream().write(new byte[] {1, 2, 3});
+            client.getOutputStream().write(new byte[] {4, 5, 6});
+            assertArrayEquals(new byte[] {4, 5, 6}, server.getInputStream().readNBytes(3));
+            assertArrayEquals(new byte[] {1, 2, 3}, client.getInputStream().readNBytes(3));
+            server.close();
+            client.close();
+        }
+    }
+
+    @Test
+    public void testSpake2PlusMismatchedPassword() throws Exception {
+        byte[] password = new byte[] {1, 2, 3};
+        byte[] password2 = new byte[] {4, 5, 6};
+
+        PakeOption option =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password)
+                        .build();
+        PakeOption option2 =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password2)
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(SERVER_ID.clone())
+                        .addOption(option)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(CLIENT_ID.clone(), SERVER_ID.clone(), Arrays.asList(option2))
+                        .build();
+
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+
+        try {
+            Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+            SSLSocket client = sockets.getFirst();
+            SSLSocket server = sockets.getSecond();
+            Future<Void> s =
+                    runAsync(
+                            () -> {
+                                server.startHandshake();
+                                return null;
+                            });
+            client.startHandshake();
+            s.get();
+            fail("Expected SSLHandshakeException");
+        } catch (SSLHandshakeException e) {
+            // Expected
+        }
+    }
+
+    // Test vector 1 from https://www.rfc-editor.org/rfc/rfc9383
+    private static final byte[] ID_PROVER =
+            new byte[] {0x63, 0x6c, 0x69, 0x65, 0x6e, 0x74}; // "client"
+    private static final byte[] ID_VERIFIER =
+            new byte[] {0x73, 0x65, 0x72, 0x76, 0x65, 0x72}; // "server"
+    private static final byte[] W_0 =
+            HexFormat.of()
+                    .parseHex("bb8e1bbcf3c48f62c08db243652ae55d3e5586053fca77102994f23ad95491b3");
+    private static final byte[] W_1 =
+            HexFormat.of()
+                    .parseHex("7e945f34d78785b8a3ef44d0df5a1a97d6b3b460409a345ca7830387a74b1dba");
+    private static final byte[] L =
+            HexFormat.of()
+                    .parseHex(
+                            "04eb7c9db3d9a9eb1f8adab81b5794c1f13ae3e225efbe91ea487425854c7fc00f00bf"
+                                + "edcbd09b2400142d40a14f2064ef31dfaa903b91d1faea7093d835966efd");
+
+    @Test
+    public void testSpake2PlusFields() throws Exception {
+        PakeOption optionClient =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("w0", W_0.clone())
+                        .addMessageComponent("w1", W_1.clone())
+                        .build();
+        PakeOption optionServer =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("w0", W_0.clone())
+                        .addMessageComponent("L", L.clone())
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(ID_PROVER.clone())
+                        .setServerId(ID_VERIFIER.clone())
+                        .addOption(optionClient)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(
+                                ID_PROVER.clone(), ID_VERIFIER.clone(), Arrays.asList(optionServer))
+                        .build();
+
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+        Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+        SSLSocket client = sockets.getFirst();
+        SSLSocket server = sockets.getSecond();
+
+        assertTrue(client.getUseClientMode());
+        Future<Void> s =
+                runAsync(
+                        () -> {
+                            server.startHandshake();
+                            return null;
+                        });
+        client.startHandshake();
+        s.get();
+        server.getOutputStream().write(new byte[] {1, 2, 3});
+        client.getOutputStream().write(new byte[] {4, 5, 6});
+        assertArrayEquals(new byte[] {4, 5, 6}, server.getInputStream().readNBytes(3));
+        assertArrayEquals(new byte[] {1, 2, 3}, client.getInputStream().readNBytes(3));
+        server.close();
+        client.close();
+    }
+
+    @Test
+    public void testSpake2PlusFieldsInvalidIds() throws Exception {
+
+        PakeOption optionClient =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("w0", W_1.clone())
+                        .addMessageComponent("w1", W_1.clone())
+                        .build();
+        PakeOption optionServer =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("w0", W_1.clone())
+                        .addMessageComponent("L", L.clone())
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(ID_VERIFIER.clone())
+                        .addOption(optionClient)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(
+                                CLIENT_ID.clone(), ID_VERIFIER.clone(), Arrays.asList(optionServer))
+                        .build();
+
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+        Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+        SSLSocket client = sockets.getFirst();
+        SSLSocket server = sockets.getSecond();
+
+        Future<Void> s =
+                runAsync(
+                        () -> {
+                            server.startHandshake();
+                            return null;
+                        });
         try {
             client.startHandshake();
             s.get();
-            fail();
+        } catch (SSLHandshakeException e) {
+            // Expected
+        }
+        server.getOutputStream().write(new byte[] {1, 2, 3});
+        client.getOutputStream().write(new byte[] {4, 5, 6});
+        assertArrayEquals(new byte[] {4, 5, 6}, server.getInputStream().readNBytes(3));
+        assertArrayEquals(new byte[] {1, 2, 3}, client.getInputStream().readNBytes(3));
+        server.close();
+        client.close();
+    }
+
+    @Test
+    public void testSpake2PlusFieldsInvalidFields() throws Exception {
+        PakeOption optionClient =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("w0", W_1.clone())
+                        .addMessageComponent("w1", W_1.clone())
+                        .build();
+        PakeOption optionServer =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("w0", W_1.clone())
+                        .addMessageComponent("L", L.clone())
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(ID_PROVER.clone())
+                        .setServerId(ID_VERIFIER.clone())
+                        .addOption(optionClient)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(
+                                ID_PROVER.clone(), ID_VERIFIER.clone(), Arrays.asList(optionServer))
+                        .build();
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+
+        try {
+            for (int i = 0; i < 10; i++) {
+                Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+                SSLSocket client = sockets.getFirst();
+                SSLSocket server = sockets.getSecond();
+
+                Future<Void> s =
+                        runAsync(
+                                () -> {
+                                    server.startHandshake();
+                                    return null;
+                                });
+                client.startHandshake();
+                s.get();
+            }
+            fail("Expected SSLHandshakeException");
         } catch (SSLHandshakeException e) {
             // Expected
         }
@@ -144,15 +428,17 @@ public class SpakeTest {
     public void testSpake2PlusAndOthersInvalid() throws Exception {
         byte[] password = new byte[] {1, 2, 3};
 
-        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
-                                    .addMessageComponent("password", password)
-                                    .build();
+        PakeOption option =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password)
+                        .build();
 
-        PakeClientKeyManagerParameters pakeParams = new PakeClientKeyManagerParameters.Builder()
-                                                            .setClientId(CLIENT_ID.clone())
-                                                            .setServerId(SERVER_ID.clone())
-                                                            .addOption(option)
-                                                            .build();
+        PakeClientKeyManagerParameters pakeParams =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(SERVER_ID.clone())
+                        .addOption(option)
+                        .build();
 
         KeyManagerFactory kmf = KeyManagerFactory.getInstance("PAKE");
         kmf.init(pakeParams);
@@ -174,7 +460,8 @@ public class SpakeTest {
 
         SSLContext sslContext = SSLContext.getInstance("TlsV1.3");
         // Should throw due to both SPAKE and x509 key managers
-        assertThrows(KeyManagementException.class,
+        assertThrows(
+                KeyManagementException.class,
                 () -> sslContext.init(keyManagersWithx509, trustManagers, null));
     }
 
@@ -182,15 +469,17 @@ public class SpakeTest {
     public void testSpake2PlusNoTrustOrKeyInvalid() throws Exception {
         byte[] password = new byte[] {1, 2, 3};
 
-        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
-                                    .addMessageComponent("password", password)
-                                    .build();
+        PakeOption option =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password)
+                        .build();
 
-        PakeClientKeyManagerParameters pakeParams = new PakeClientKeyManagerParameters.Builder()
-                                                            .setClientId(CLIENT_ID.clone())
-                                                            .setServerId(SERVER_ID.clone())
-                                                            .addOption(option)
-                                                            .build();
+        PakeClientKeyManagerParameters pakeParams =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(SERVER_ID.clone())
+                        .addOption(option)
+                        .build();
 
         KeyManagerFactory kmf = KeyManagerFactory.getInstance("PAKE");
         kmf.init(pakeParams);
