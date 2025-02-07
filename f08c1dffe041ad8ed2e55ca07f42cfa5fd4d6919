@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36629fc2_067ab99e",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-02-07T00:47:53Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "8eaf479f_e80863ec",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 41
+      },
+      "revId": "f08c1dffe041ad8ed2e55ca07f42cfa5fd4d6919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7090fa8_dcc918be",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-02-07T00:47:53Z",
+      "side": 1,
+      "message": "Sending a follow up change. Thanks Bessie!",
+      "parentUuid": "2b983cd1_8bc42950",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 41
+      },
+      "revId": "f08c1dffe041ad8ed2e55ca07f42cfa5fd4d6919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88fca9ac_e1138314",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-24T13:58:42Z",
       "side": 1,
       "message": "Uber nit: /* logId\u003d */ null\n\nIt\u0027s not immediately clear what the semantics of the bare value is, consider documenting it with an inline comment, a named constant or a local variable.\n\ngo/java-practices/methods#call-site-literals",
+      "range": {
+        "startLine": 180,
+        "startChar": 72,
+        "endLine": 180,
+        "endChar": 76
+      },
+      "revId": "f08c1dffe041ad8ed2e55ca07f42cfa5fd4d6919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ea984b_e567d0c7",
+        "filename": "platform/src/test/java/org/conscrypt/ct/LogStoreImplTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-02-07T00:47:53Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "88fca9ac_e1138314",
       "range": {
         "startLine": 180,
         "startChar": 72,
