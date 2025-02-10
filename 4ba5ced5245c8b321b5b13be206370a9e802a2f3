@@ -230,6 +230,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6186fe3e_e82a6a90",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11135,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-10T17:25:56Z",
+      "side": 1,
+      "message": "They do set an error in the queue, but it is always ERR_R_INTERNAL_ERROR, which is not informative at all (or ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED in the case of SSL_CTX_add1_credential). I\u0027ve changed it to use throwExceptionFromBoringSSLError but other than directly throwing IOException I don\u0027t think there\u0027s much translation to do.",
+      "parentUuid": "1386a22d_e42f1148",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa7f9119_aa694da4",
@@ -526,6 +544,42 @@
       "side": 1,
       "message": "Can we make that clear somehow, please, either with comments or naming.",
       "parentUuid": "2c6fe0a8_dc493ecc",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88307311_1429dddd",
+        "filename": "common/src/main/java/org/conscrypt/NativeCrypto.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-10T17:25:56Z",
+      "side": 1,
+      "message": "Yeah, addded comments",
+      "parentUuid": "c7bdd19b_01637beb",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420289fb_7d6f5365",
+        "filename": "common/src/main/java/org/conscrypt/NativeCrypto.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-10T17:25:56Z",
+      "side": 1,
+      "message": "Yeah, addded comments",
+      "parentUuid": "c7bdd19b_01637beb",
       "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
