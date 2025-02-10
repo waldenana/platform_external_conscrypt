@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1386a22d_e42f1148",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11135,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-10T16:25:27Z",
+      "side": 1,
+      "message": "Good catch!\n\nDoes BoringSSL not set an error in its error queue?  If so then you should call throwExceptionFromBoringSSLError instead, and make sure that jniutil.cc knows how to translate that to an appropriate Java exception.\n\nAlso note that if you throw checked exceptions from jniutil then you need to add them to the method signature in Java - the compiler has no way of enforcing this.",
+      "parentUuid": "474e6c38_60579808",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa7f9119_aa694da4",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 9
@@ -490,6 +508,24 @@
       "side": 1,
       "message": "The other two are for using w0, w1 and L instead of the password. They also don\u0027t need to call register at that point.",
       "parentUuid": "e22ee944_ea2e2a03",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bdd19b_01637beb",
+        "filename": "common/src/main/java/org/conscrypt/NativeCrypto.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-10T16:25:27Z",
+      "side": 1,
+      "message": "Can we make that clear somehow, please, either with comments or naming.",
+      "parentUuid": "2c6fe0a8_dc493ecc",
       "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
