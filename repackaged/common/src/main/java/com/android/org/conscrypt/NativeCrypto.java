@@ -674,6 +674,38 @@ public final class NativeCrypto {
     @android.compat.annotation.UnsupportedAppUsage
     static native int X509_supported_extension(long x509ExtensionRef);
 
+    // --- SPAKE ---------------------------------------------------------------
+
+    static native long SSL_CTX_set_spake_credential(
+            byte[] context,
+            byte[] pw_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            boolean is_client,
+            long ssl_ctx,
+            SSLParametersImpl ssl_holder)
+        throws SSLException;
+
+    static native long SSL_CTX_set_spake_credential_client(
+            byte[] context,
+            byte[] w0_array,
+            byte[] w1_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl_ctx,
+            SSLParametersImpl ssl_holder)
+        throws SSLException;
+
+    static native long SSL_CTX_set_spake_credential_server(
+            byte[] context,
+            byte[] w0_array,
+            byte[] l_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl_ctx,
+            SSLParametersImpl ssl_holder)
+        throws SSLException;
+
     // --- ASN1_TIME -----------------------------------------------------------
 
     @android.compat.annotation.UnsupportedAppUsage
