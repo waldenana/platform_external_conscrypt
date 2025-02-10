@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64420793_9f48ca2e",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-10T23:29:03Z",
+      "side": 1,
+      "message": "Why do you have both this client/server-generic function, and then client- and server-specific functions below?",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be06c81_3bd80fde",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11272,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-10T23:29:03Z",
+      "side": 1,
+      "message": "Why is this returning an credential object to the caller, while simultaneously installing it on the SSL_CTX? This doesn\u0027t make a whole lot of sense as a design. Keeping in mind that you all haev a *security requirememnt* to use the *SAME* `SSL_CREDENTAL` object for all connections, it seems you have two ways you could do this:\n\n- If your API is such that all your connections share an `SSL_CTX`, you could do an API like this, and not bother returning the `SSL_CREDENTIAL` at all as that part just doesn\u0027t make sense in this model.\n\n- Or, if your API is not like that, or if you just want more flexibility for the Java side, you bind BoringSSL\u0027s API more straightforwardly, having JNI calls to create `SSL_CREDENTIAL`s, whose lifetimes Java manages, and a separate JNI call that wraps `SSL_CTX_add1_credential` or `SSL_add1_credential`.\n\nThis CL picks a mix of the two designs, which doesn\u0027t make any sense.",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37c68a2_7c7ba3dd",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11358,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-10T23:29:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
