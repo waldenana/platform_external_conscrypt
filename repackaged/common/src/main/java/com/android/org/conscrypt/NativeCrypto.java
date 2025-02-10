@@ -674,6 +674,50 @@ public final class NativeCrypto {
     @android.compat.annotation.UnsupportedAppUsage
     static native int X509_supported_extension(long x509ExtensionRef);
 
+    // --- SPAKE ---------------------------------------------------------------
+
+    /**
+     * Sets the SPAKE credential for the given SSL context using a password.
+     * Used for both client and server.
+     */
+    static native long SSL_CTX_set_spake_credential(
+            byte[] context,
+            byte[] pw_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            boolean is_client,
+            long ssl_ctx,
+            SSLParametersImpl ssl_holder)
+        throws IOException;
+
+    /**
+     * Sets the SPAKE credential for the given SSL context using password
+     * verifiers (w0 and w1). Used for client only.
+     */
+    static native long SSL_CTX_set_spake_credential_client(
+            byte[] context,
+            byte[] w0_array,
+            byte[] w1_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl_ctx,
+            SSLParametersImpl ssl_holder)
+        throws IOException;
+
+    /**
+     * Sets the SPAKE credential for the given SSL context using password
+     * verifiers (w0 and l). Used for server only.
+     */
+    static native long SSL_CTX_set_spake_credential_server(
+            byte[] context,
+            byte[] w0_array,
+            byte[] l_array,
+            byte[] id_prover_array,
+            byte[] id_verifier_array,
+            long ssl_ctx,
+            SSLParametersImpl ssl_holder)
+        throws IOException;
+
     // --- ASN1_TIME -----------------------------------------------------------
 
     @android.compat.annotation.UnsupportedAppUsage
