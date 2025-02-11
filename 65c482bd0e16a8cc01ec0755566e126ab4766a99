@@ -16,6 +16,24 @@
       "message": "I\u0027d suggested testing on GMS before submitting to be sure.\n\nAlso note this can bu submitted directly upstream to save upstreaming it from here and downstreaming again.",
       "revId": "65c482bd0e16a8cc01ec0755566e126ab4766a99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61640b81_22741887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-11T15:41:00Z",
+      "side": 1,
+      "message": "Tap passes (cl/725580350) and so do the failing tests that prompted this (https://fusion2.corp.google.com/invocations/f114ed12-4a8c-4314-8e71-eb789a997f11/targets/%2F%2Fjavatests%2Fcom%2Fgoogle%2Fandroid%2Fgmscore%2Finteg%2Fmodules%2Fgcm%2Fandroid_tests:manifest_tests_34_x86_64_prodsc_alldpi_launches_on/tests). I\u0027ll work on github next.",
+      "parentUuid": "f212f215_ecf052f5",
+      "revId": "65c482bd0e16a8cc01ec0755566e126ab4766a99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
