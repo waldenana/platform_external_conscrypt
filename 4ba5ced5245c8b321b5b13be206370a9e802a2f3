@@ -286,6 +286,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9c67027_cff8a936",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11135,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-11T22:26:03Z",
+      "side": 1,
+      "message": "Can you be more specific about what error condition you would like us to return specially? I mean, the reason it\u0027s always internal error is that this function is basically infallible. It can only failure due to things like malloc failing, or random cases that shouldn\u0027t be reachable. We do not generally allocate a ton of public APIs for internal errors.",
+      "parentUuid": "7e70dfae_2cfd1f2c",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa7f9119_aa694da4",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 9

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ece14a9_9dd9b91d",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11374,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-11T22:26:03Z",
+      "side": 1,
+      "message": "What is the point of these functions, if your SNI calls don\u0027t return the SSL_CREDENTIAL?",
+      "revId": "b77b71f898b64e5f8d0d0c616d7ad0ea6c461f47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76e26bea_d717f0b3",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-11T22:26:03Z",
+      "side": 1,
+      "message": "This does not really answer the question. Why are both modes here? Presumably you\u0027re only going to implement one of them. It is also bizarre to duplicate code like this; this is definitely not how BoringSSL\u0027s API is intended to be used.\n\nIf you mean to support many codepaths that can all add SSL_CREDENTIALs, and already added all these bindings for SSL_CREDENTIAL free, why aren\u0027t these APIs just creating SSL_CREDENTIALs and leaving it to the caller to add to SSL_CTX (by adding an SSL_CTX_add1_credential or SSL_add1_credential binding).\n\nIn particular, it is hard to tell from looking at this CL whether you all will actually meet the security requirement here. Can you confirm that you all will *never* try to configure the same password twice? The rate limiting we added for you has a hard requirement that you use the *same* SSL_CREDENTIAL object each time you use that one password.",
+      "parentUuid": "5d37327c_b8b600f4",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7be06c81_3bd80fde",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 12
