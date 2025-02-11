@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d37327c_b8b600f4",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-11T10:31:34Z",
+      "side": 1,
+      "message": "It\u0027s because the first one uses a password and has to do the register step while the other two use password verifier fields directly and can skip that. I have some comments in NativeCrypto outlining that, and I\u0027ve changed this fist one to have a password suffix to make that clearer.",
+      "parentUuid": "64420793_9f48ca2e",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7be06c81_3bd80fde",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "304c6afd_75ebcbc5",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11272,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-11T10:31:34Z",
+      "side": 1,
+      "message": "I\u0027m doing the first. I thought there was no harm in keeping the credential (that way we could manage its lifetime through Java), but since that doesn\u0027t make sense I\u0027ve gotten rid of that and we\u0027re no longer returning it.",
+      "parentUuid": "7be06c81_3bd80fde",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37c68a2_7c7ba3dd",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-10T23:29:03Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd1caf7_3486ec66",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11358,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-11T10:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37c68a2_7c7ba3dd",
       "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
