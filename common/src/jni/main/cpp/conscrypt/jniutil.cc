@@ -449,6 +449,10 @@ void throwExceptionFromBoringSSLError(JNIEnv* env, CONSCRYPT_UNUSED const char* 
             case ERR_LIB_DSA:
                 throwInvalidKeyException(env, message);
                 break;
+            case ERR_LIB_CRYPTO:
+            case ERR_LIB_SSL:
+                throwIOException(env, message);
+                break;
             default:
                 defaultThrow(env, message);
                 break;
