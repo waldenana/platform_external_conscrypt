@@ -276,6 +276,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3fe9267_c16edc2b",
+        "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-11T13:48:32Z",
+      "side": 1,
+      "message": "I can\u0027t find a reference offhand, but certainly the standard on Android used to be to *avoid* streams in libcore and framework code due to all the extra object allocations.  Fine in tests though.",
+      "parentUuid": "b1864c58_c7da035e",
+      "range": {
+        "startLine": 146,
+        "startChar": 20,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e02807b2_6ba87132",
         "filename": "platform/src/main/java/org/conscrypt/ct/PathWatcher.java",
         "patchSetId": 3
