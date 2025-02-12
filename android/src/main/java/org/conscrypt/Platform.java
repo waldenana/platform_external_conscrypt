@@ -978,7 +978,13 @@ final public class Platform {
         return ENABLED_TLS_V1;
     }
 
+<<<<<<< PATCH SET (57f27a Refactor ReflexiveStatsEvent.getSdkVersion into Platform.get)
+    public static boolean isSdkGreater(int sdk) {
+        return Build.VERSION.SDK_INT > sdk;
+||||||| BASE
+=======
     public static boolean isPakeSupported() {
         return false;
+>>>>>>> BASE      (2a58cd Merge "Update test names" into main)
     }
 }

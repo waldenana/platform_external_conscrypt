@@ -16,6 +16,7 @@
 package org.conscrypt.metrics;
 
 import org.conscrypt.Internal;
+import org.conscrypt.Platform;
 
 /**
  * Reflection wrapper around android.util.StatsEvent.
@@ -24,14 +25,12 @@ import org.conscrypt.Internal;
 public class ReflexiveStatsEvent {
     private static final OptionalMethod newBuilder;
     private static final Class<?> c_statsEvent;
-    private static final Object sdkVersion;
     private static final boolean sdkVersionBiggerThan32;
 
     static {
-        sdkVersion = getSdkVersion();
         c_statsEvent = initStatsEventClass();
         newBuilder = new OptionalMethod(c_statsEvent, "newBuilder");
-        sdkVersionBiggerThan32 = (sdkVersion != null) && ((int) sdkVersion > 32);
+        sdkVersionBiggerThan32 = Platform.isSdkGreater(32);
     }
 
     private static Class<?> initStatsEventClass() {
@@ -87,6 +86,9 @@ public class ReflexiveStatsEvent {
         return builder.build();
     }
 
+<<<<<<< PATCH SET (57f27a Refactor ReflexiveStatsEvent.getSdkVersion into Platform.get)
+||||||| BASE
+
     static Object getSdkVersion() {
         try {
             OptionalMethod getSdkVersion =
@@ -98,6 +100,19 @@ public class ReflexiveStatsEvent {
         }
     }
 
+=======
+    static Object getSdkVersion() {
+        try {
+            OptionalMethod getSdkVersion =
+                    new OptionalMethod(Class.forName("dalvik.system.VMRuntime"),
+                                        "getSdkVersion");
+            return getSdkVersion.invokeStatic();
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
+    }
+
+>>>>>>> BASE      (2a58cd Merge "Update test names" into main)
     public static final class Builder {
         private static final Class<?> c_statsEvent_Builder;
         private static final OptionalMethod setAtomId;
