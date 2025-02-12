@@ -39,6 +39,24 @@
       "message": "This returns the target SDK version that the apps was compiled with, but what you want for ReflexiveStatsEvent is the SDK version running on the device, i.e. `VMRuntime.getSdkVersion()`",
       "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40341d1_1d3dd81e",
+        "filename": "platform/src/main/java/org/conscrypt/Platform.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-12T15:48:48Z",
+      "side": 1,
+      "message": "edit: \"This returns the target SDK version that the currently running app was compiled with [...]\"",
+      "parentUuid": "beebbbe9_582e8c5f",
+      "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
