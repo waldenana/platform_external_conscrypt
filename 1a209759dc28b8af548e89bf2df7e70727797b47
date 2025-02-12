@@ -214,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1f2b2a_74871b62",
+        "filename": "platform/src/main/java/org/conscrypt/ct/LogStoreImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-12T15:29:35Z",
+      "side": 1,
+      "message": "Thanks!\n\nI think it\u0027s probably fine, but it does occur to me that if multiple socket threads race for the lock here (e.g. a connection pool) they\u0027ll all block while one of them reloads the log list.  Probably not worth adding the complexity of finer grained locking to ensure only one of them takes the time hit.",
+      "parentUuid": "95f9399d_223a67ad",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "1a209759dc28b8af548e89bf2df7e70727797b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6396e8e3_9556a0d8",
