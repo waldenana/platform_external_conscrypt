@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "350e35f6_bc12778d",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1567049
+      },
+      "writtenOn": "2025-02-12T17:23:37Z",
+      "side": 1,
+      "message": "Target device generates the password and includes it in QR code. It also acts as the HTTP client;\n\nSource device scans the QR code to get the password. It also acts as the HTTP server.\n\nThen both sides use the password for TLS-SPAKE handshake.",
+      "parentUuid": "f48d2ba0_b1357372",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7be06c81_3bd80fde",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 12
