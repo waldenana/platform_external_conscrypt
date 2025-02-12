@@ -146,6 +146,24 @@
       "parentUuid": "0621730d_0dc07238",
       "revId": "563cb139b62fa2bc955d34783ac8399b60475975",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ad7a57_86a80c37",
+        "filename": "platform/src/main/java/org/conscrypt/Platform.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-12T15:47:31Z",
+      "side": 1,
+      "message": "Ah sorry about that.\n\nNote that unlike `getTargetSdkVersion()`, `getSdkVersion()` should be available on all Mainline devices, so it might just be a matter of adding it to the stable intra-core API to make it visible, rather than reflecting for it.",
+      "parentUuid": "c259d9d3_802b7acb",
+      "revId": "563cb139b62fa2bc955d34783ac8399b60475975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
