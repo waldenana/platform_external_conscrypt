@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "434db752_48eaa3bb",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-12T18:09:01Z",
+      "side": 1,
+      "message": "Ok, if that is the case, then I think I can stick with the current version fo the code without the additional methods for the other scenario.",
+      "parentUuid": "350e35f6_bc12778d",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7be06c81_3bd80fde",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 12
