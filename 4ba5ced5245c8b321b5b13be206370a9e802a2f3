@@ -304,6 +304,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47d435a0_52b31f5a",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11135,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-12T14:43:33Z",
+      "side": 1,
+      "message": "Oh, my bad, I assumed they were some kind of precondition failure.  Definitely not worth changing on the BoringSSL side then.",
+      "parentUuid": "c9c67027_cff8a936",
+      "revId": "4ba5ced5245c8b321b5b13be206370a9e802a2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa7f9119_aa694da4",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 9
