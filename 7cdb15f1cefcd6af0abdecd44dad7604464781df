@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aead46ba_c28c69bf",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-12T15:23:23Z",
+      "side": 1,
+      "message": "I was actually going to implement both of them. The conscrypt api designed is very general and allows for both kinds of inputs (passwords and passwords verifiers). However, it does produce a lot of inconvenient duplication. I\u0027ve gona ahead and deleted the paths that use password verifiers, because if it is best to only keep one, it should be that. Does that sound good sorinbasca@google.com? I can do a follow up cl that restricts verifier usage in the external api.\n\nPerhaps I should have sent out the whole code I have to make this clearer, but I hope after these changes it is. But yes, SSL_Credential creation and adding will only happen once for each SSLParametersImpl object initalisation and thus there is a one-to-one chain from PakeClientKeyManagerParameters -\u003e KeyManagerFactory -\u003e Spake2PlusKeyManager -\u003e SSLContext -\u003e SSLParametersImpl -\u003e AbstractSessionContext -\u003e SSLCredential. Callers would have to create a whole new set of these for a different password.",
+      "parentUuid": "139916ec_5db2c4af",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7be06c81_3bd80fde",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 12
