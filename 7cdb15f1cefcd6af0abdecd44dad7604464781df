@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f48d2ba0_b1357372",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-02-12T16:00:09Z",
+      "side": 1,
+      "message": "My understaning, from the various discussions, is that the actual password will not be shared between the two devices. It will only be kept on one device. That device will share the \"registration\" values with the other end. But we don\u0027t know if the side that does the sharing is the server, or the client. So better to allow both modes.\n\n@sporeba@google.com, do you know if we can be more specific with which side holds the password?",
+      "parentUuid": "aead46ba_c28c69bf",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7be06c81_3bd80fde",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 12
