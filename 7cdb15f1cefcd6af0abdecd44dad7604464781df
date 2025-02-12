@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6dbd274_00a9e207",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-02-12T21:37:22Z",
+      "side": 1,
+      "message": "You also don\u0027t need to duplicate quite so much code even if you did want to support both flows:\n\n* Rather than duplicating the add1_credential bits, you can just have the APIs return an SSL_CREDENTIAL and let the Java code decide where to attach the credentials. (BoringSSL\u0027s API is structured this way intentionally.)\n\n* Rather than duplicating the credential creation, you can just bind the BoringSSL APIs and then separately bind register, and let the Java code decide when to do what. (Although that could be annoying if Java is bad at returning multiple byte strings.)",
+      "parentUuid": "434db752_48eaa3bb",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7be06c81_3bd80fde",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 12
