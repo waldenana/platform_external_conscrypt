@@ -609,4 +609,12 @@ final public class Platform {
             throw new RuntimeException(e);
         }
     }
+
+    public static boolean isSdkGreater(int sdk) {
+        Object targetSdkVersion = getTargetSdkVersion();
+        if ((targetSdkVersion != null) && ((int) targetSdkVersion > sdk)) {
+            return true;
+        }
+        return false;
+    }
 }
