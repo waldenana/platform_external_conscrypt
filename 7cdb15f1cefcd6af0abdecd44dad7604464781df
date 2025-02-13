@@ -162,6 +162,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "256fcb47_b29ddfdf",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11067,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-13T10:41:12Z",
+      "side": 1,
+      "message": "Yeah I had been working on a version like that, but decided against it in order to avoid the copying of so many values back and forth between c++ and java. However, if I do return to that model at a later point I shall structure the code in that way. For the time being I think it\u0027s best to stick with this version so I\u0027ll mark this as resolved. (and will also send a follow up that restricts password verfier inputs in the API.",
+      "parentUuid": "a6dbd274_00a9e207",
+      "revId": "7cdb15f1cefcd6af0abdecd44dad7604464781df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7be06c81_3bd80fde",
