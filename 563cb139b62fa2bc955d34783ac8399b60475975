@@ -164,6 +164,24 @@
       "parentUuid": "c259d9d3_802b7acb",
       "revId": "563cb139b62fa2bc955d34783ac8399b60475975",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b706229_61799da9",
+        "filename": "platform/src/main/java/org/conscrypt/Platform.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-13T13:59:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "98ad7a57_86a80c37",
+      "revId": "563cb139b62fa2bc955d34783ac8399b60475975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

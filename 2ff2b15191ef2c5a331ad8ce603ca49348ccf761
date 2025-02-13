@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90203d7d_a5637e59",
+        "filename": "android/src/main/java/org/conscrypt/Platform.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-13T13:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0ead22_de16f2ef",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 38
+      },
+      "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beebbbe9_582e8c5f",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "edit: \"This returns the target SDK version that the currently running app was compiled with [...]\"",
       "parentUuid": "beebbbe9_582e8c5f",
+      "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9862ca8e_4a050859",
+        "filename": "platform/src/main/java/org/conscrypt/Platform.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-13T13:59:03Z",
+      "side": 1,
+      "message": "Ah, sorry, left this change for so long that I forgot everything about it",
+      "parentUuid": "c40341d1_1d3dd81e",
       "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
