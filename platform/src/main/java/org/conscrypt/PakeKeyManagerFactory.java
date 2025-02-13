@@ -111,12 +111,6 @@ public class PakeKeyManagerFactory extends KeyManagerFactorySpi {
                 return new KeyManager[] {new Spake2PlusKeyManager(
                         context, password, null, null, null, idProver, idVerifier, true)};
             }
-            byte[] w0 = option.getMessageComponent("w0");
-            byte[] w1 = option.getMessageComponent("w1");
-            if (w0 != null && w1 != null) {
-                return new KeyManager[] {new Spake2PlusKeyManager(
-                        context, null, w0, w1, null, idProver, idVerifier, true)};
-            }
             break;
         }
         return new KeyManager[] {};
@@ -137,12 +131,6 @@ public class PakeKeyManagerFactory extends KeyManagerFactorySpi {
                 if (password != null) {
                     return new KeyManager[] {new Spake2PlusKeyManager(
                             context, password, null, null, null, idProver, idVerifier, false)};
-                }
-                byte[] w0 = option.getMessageComponent("w0");
-                byte[] l = option.getMessageComponent("L");
-                if (w0 != null && l != null) {
-                    return new KeyManager[] {new Spake2PlusKeyManager(
-                            context, null, w0, null, l, idProver, idVerifier, false)};
                 }
                 break;
             }
