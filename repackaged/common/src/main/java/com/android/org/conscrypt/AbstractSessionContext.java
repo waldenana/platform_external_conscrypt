@@ -17,6 +17,7 @@
 
 package com.android.org.conscrypt;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.Iterator;
@@ -203,6 +204,30 @@ abstract class AbstractSessionContext implements SSLSessionContext {
     // result may be incorrect by the time it is used.
     private boolean isValid() {
         return (sslCtxNativePointer != 0);
+    }
+
+    void initSpake(SSLParametersImpl parameters) throws IOException {
+        Spake2PlusKeyManager spakeKeyManager = parameters.getSpake2PlusKeyManager();
+        byte[] context = spakeKeyManager.getContext();
+        byte[] idProverArray = spakeKeyManager.getIdProver();
+        byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
+        byte[] pwArray = spakeKeyManager.getPassword();
+        boolean isClient = spakeKeyManager.isClient();
+        lock.readLock().lock();
+        try {
+            if (isValid()) {
+                NativeCrypto.SSL_CTX_set_spake_credential(
+                            context,
+                            pwArray,
+                            idProverArray,
+                            idVerifierArray,
+                            isClient,
+                            sslCtxNativePointer,
+                            parameters);
+            }
+        } finally {
+            lock.readLock().unlock();
+        }
     }
 
     /**
