@@ -688,7 +688,7 @@ public final class NativeCrypto {
             byte[] id_verifier_array,
             boolean is_client,
             long ssl_ctx,
-            SSLParametersImpl ssl_holder)
+            AbstractSessionContext holder)
         throws IOException;
 
     // --- ASN1_TIME -----------------------------------------------------------
