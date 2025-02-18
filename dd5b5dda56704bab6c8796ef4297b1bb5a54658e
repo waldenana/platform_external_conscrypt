@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8883023_4e6d28ed",
+        "filename": "common/src/main/java/org/conscrypt/AbstractSessionContext.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T12:05:48Z",
+      "side": 1,
+      "message": "Ah, sorry for the confusion - I meant we should add a Java unit test to cover the native code which throws on null.",
+      "range": {
+        "startLine": 214,
+        "startChar": 21,
+        "endLine": 214,
+        "endChar": 22
+      },
+      "revId": "dd5b5dda56704bab6c8796ef4297b1bb5a54658e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
