@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57438353_c35a2ea2",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11085,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:55:24Z",
+      "side": 1,
+      "message": "Sorry, should have been clearer. There\u0027s checks for password in the PakeParams classes, and for the others within external/conscrypt/common/src/main/java/org/conscrypt/Spake2PlusKeyManager.java. So it is impossible for these to be null, but I can add extra explicit java checks in AbstractSessionContext if you think it\u0027s a good idea.",
+      "parentUuid": "db7a5a39_d41234fd",
+      "range": {
+        "startLine": 11085,
+        "startChar": 0,
+        "endLine": 11085,
+        "endChar": 94
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "616fd4cc_4300e26f",
         "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
         "patchSetId": 15
