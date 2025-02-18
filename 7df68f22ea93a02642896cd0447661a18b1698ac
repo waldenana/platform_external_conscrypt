@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d08d2c_81a9213f",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11085,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:18:05Z",
+      "side": 1,
+      "message": "You can test this from Java.",
+      "range": {
+        "startLine": 11085,
+        "startChar": 0,
+        "endLine": 11085,
+        "endChar": 94
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616fd4cc_4300e26f",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11161,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:18:05Z",
+      "side": 1,
+      "message": "This code all seems to be duplicated across both branches.",
+      "range": {
+        "startLine": 11148,
+        "startChar": 0,
+        "endLine": 11161,
+        "endChar": 0
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b55eac_ee52c982",
+        "filename": "common/src/main/java/org/conscrypt/AbstractSessionContext.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:18:05Z",
+      "side": 1,
+      "message": "You need to hold the write lock while mutating the SSL_CTX.",
+      "range": {
+        "startLine": 215,
+        "startChar": 13,
+        "endLine": 215,
+        "endChar": 21
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ec6971_2180e964",
+        "filename": "common/src/main/java/org/conscrypt/AbstractSessionContext.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:18:05Z",
+      "side": 1,
+      "message": "Add a message?\n\nAlso, if it\u0027s already an SSLException don\u0027t wrap it in another one.",
+      "range": {
+        "startLine": 228,
+        "startChar": 22,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6d6ef7_9b498fe7",
+        "filename": "common/src/main/java/org/conscrypt/NativeCrypto.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:18:05Z",
+      "side": 1,
+      "message": "I think it only throws SSLException now? (aside from unchecked exceptions)",
+      "range": {
+        "startLine": 665,
+        "startChar": 15,
+        "endLine": 665,
+        "endChar": 26
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ecec05_71379a0e",
+        "filename": "platform/src/test/java/org/conscrypt/SpakeTest.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:18:05Z",
+      "side": 1,
+      "message": "Would be clearer if you reduce the duplicated code still further, i.e. add a method to connect a Pair of sockets and another to test you can pass data across them. That way everything after setting the preconditions has an obvious name.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
