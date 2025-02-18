@@ -99,6 +99,24 @@
       "parentUuid": "c40341d1_1d3dd81e",
       "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc42f20_4a5ded73",
+        "filename": "platform/src/main/java/org/conscrypt/Platform.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-18T11:31:02Z",
+      "side": 1,
+      "message": "Many apologies but I also seem to have got it back to front from an availability point of view!\n\ngetTargetSdkVersion() [*is*](https://cs.android.com/android/platform/superproject/+/android-10.0.0_r1:libcore/libart/src/main/java/dalvik/system/VMRuntime.java;l\u003d285;drc\u003d4ce5524bba0e0fa398a5745911124618636163dd) in the stable core platform API and so should be callable directly.  \n\ngetSdkVersion() was only added in https://r.android.com/2214816 and so needs to be called by reflection as it may not be present.",
+      "parentUuid": "9862ca8e_4a050859",
+      "revId": "2ff2b15191ef2c5a331ad8ce603ca49348ccf761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
