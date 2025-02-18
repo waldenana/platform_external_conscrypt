@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47eb2f6_60ec20bf",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11085,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d08d2c_81a9213f",
+      "range": {
+        "startLine": 11085,
+        "startChar": 0,
+        "endLine": 11085,
+        "endChar": 94
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616fd4cc_4300e26f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-18T11:18:05Z",
       "side": 1,
       "message": "This code all seems to be duplicated across both branches.",
+      "range": {
+        "startLine": 11148,
+        "startChar": 0,
+        "endLine": 11161,
+        "endChar": 0
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641683c8_844e0578",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 11161,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:40:09Z",
+      "side": 1,
+      "message": "Done (sorry, wanted to make sure I wasn\u0027t doing anything wrong with pointer moving, but I think it\u0027s safe to change now)",
+      "parentUuid": "616fd4cc_4300e26f",
       "range": {
         "startLine": 11148,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08084a4_4948e540",
+        "filename": "common/src/main/java/org/conscrypt/AbstractSessionContext.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b55eac_ee52c982",
+      "range": {
+        "startLine": 215,
+        "startChar": 13,
+        "endLine": 215,
+        "endChar": 21
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91ec6971_2180e964",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-18T11:18:05Z",
       "side": 1,
       "message": "Add a message?\n\nAlso, if it\u0027s already an SSLException don\u0027t wrap it in another one.",
+      "range": {
+        "startLine": 228,
+        "startChar": 22,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c8c27f_95187a6f",
+        "filename": "common/src/main/java/org/conscrypt/AbstractSessionContext.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:40:09Z",
+      "side": 1,
+      "message": "A message will be added in SSLParameters anyways so I\u0027ll just skip the wrapping.",
+      "parentUuid": "91ec6971_2180e964",
       "range": {
         "startLine": 228,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37273139_174bced7",
+        "filename": "common/src/main/java/org/conscrypt/NativeCrypto.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6d6ef7_9b498fe7",
+      "range": {
+        "startLine": 665,
+        "startChar": 15,
+        "endLine": 665,
+        "endChar": 26
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ecec05_71379a0e",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-02-18T11:18:05Z",
       "side": 1,
       "message": "Would be clearer if you reduce the duplicated code still further, i.e. add a method to connect a Pair of sockets and another to test you can pass data across them. That way everything after setting the preconditions has an obvious name.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "7df68f22ea93a02642896cd0447661a18b1698ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f31fff_02c6f86f",
+        "filename": "platform/src/test/java/org/conscrypt/SpakeTest.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-02-18T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ecec05_71379a0e",
       "range": {
         "startLine": 147,
         "startChar": 0,
