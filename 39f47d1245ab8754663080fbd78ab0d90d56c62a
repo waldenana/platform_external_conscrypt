@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c226f781_4880dee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-02-19T10:48:44Z",
+      "side": 1,
+      "message": "\u003e Reason for revert: Resubmit without using readNBytes\n\nCan you supply a quick diff for that to ease review, please.",
+      "revId": "39f47d1245ab8754663080fbd78ab0d90d56c62a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
