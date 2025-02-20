@@ -23,7 +23,6 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import android.util.Pair;
 import android.net.ssl.PakeClientKeyManagerParameters;
 import android.net.ssl.PakeOption;
 import android.net.ssl.PakeServerKeyManagerParameters;
