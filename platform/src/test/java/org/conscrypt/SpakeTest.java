@@ -180,6 +180,34 @@ public class SpakeTest {
     }
 
     @Test
+    public void testSpake2PlusPasswordNoExplicitHandshake() throws Exception {
+        byte[] password = new byte[] {1, 2, 3};
+
+        PakeOption option =
+                new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                        .addMessageComponent("password", password)
+                        .build();
+
+        PakeClientKeyManagerParameters kmfParamsClient =
+                new PakeClientKeyManagerParameters.Builder()
+                        .setClientId(CLIENT_ID.clone())
+                        .setServerId(SERVER_ID.clone())
+                        .addOption(option)
+                        .build();
+
+        PakeServerKeyManagerParameters kmfParamsServer =
+                new PakeServerKeyManagerParameters.Builder()
+                        .setOptions(CLIENT_ID.clone(), SERVER_ID.clone(), Arrays.asList(option))
+                        .build();
+
+        Pair<SSLContext, SSLContext> contexts = createContexts(kmfParamsClient, kmfParamsServer);
+        Pair<SSLSocket, SSLSocket> sockets = createSockets(contexts);
+
+        sendData(sockets);
+        closeSockets(sockets);
+    }
+
+    @Test
     public void testSpake2PlusPasswordMultipleConnections() throws Exception {
         byte[] password = new byte[] {1, 2, 3};
 
