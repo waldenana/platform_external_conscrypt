@@ -228,7 +228,7 @@ public class SSLSocketTest {
 
     @Test
     public void test_SSLSocket_getInputStream_available() throws Exception {
-        TestSSLSocketPair pair = TestSSLSocketPair.create().connect();
+        TestSSLSocketPair pair = TestSSLSocketPair.create();
 
         pair.client.getOutputStream().write(new byte[] { 1, 2, 3, 4 });
         // We read a single byte first because it's okay if available() returns zero
