@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260f5ea0_f3137736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-02-27T19:19:08Z",
+      "side": 1,
+      "message": "Is this something that needs to happen? The only difference I see is that you don\u0027t call connectSockets. Why shouldn\u0027t they be connected? It\u0027d be good to explain this better in the CL description.",
+      "range": {
+        "startLine": 7,
+        "startChar": 50,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "69a7f472988e696129916f1fff8d20836dd9785c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99379c2_aa472c23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-02-27T19:19:08Z",
+      "side": 1,
+      "message": "Please add bug number and test",
+      "revId": "69a7f472988e696129916f1fff8d20836dd9785c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
