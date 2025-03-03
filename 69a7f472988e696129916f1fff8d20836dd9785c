@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9571e7f6_587afdb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-03T12:13:45Z",
+      "side": 1,
+      "message": "Kai had said this is a use case for okhttp, and that it works for other ciphers there. However it seems it does not work here nor does it for other ciphers either so I\u0027m guessing they do call the handshakes there through a wrapper. Therefore, I\u0027ll just abandon this.",
+      "parentUuid": "260f5ea0_f3137736",
+      "range": {
+        "startLine": 7,
+        "startChar": 50,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "69a7f472988e696129916f1fff8d20836dd9785c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a99379c2_aa472c23",
