@@ -15,6 +15,7 @@
  */
 package org.conscrypt.metrics;
 
+import org.conscrypt.metrics.GeneratedStatsLog;
 import org.conscrypt.Internal;
 
 /**
@@ -239,6 +240,42 @@ public final class ConscryptStatsLog {
         builder.usePooledBuffer();
         ReflexiveStatsLog.write(builder.build());
     }
+    private static final Object sdkVersion;
+    private static final boolean sdkVersionBiggerThan32;
 
-    // clang-format on
+    static {
+        sdkVersion = getSdkVersion();
+        sdkVersionBiggerThan32 = (sdkVersion != null) && ((int) sdkVersion > 32);
+    }
+
+    @SuppressWarnings("NewApi")
+    public static void write(int atomId, boolean success, int protocol, int cipherSuite,
+            int duration, Source source, int[] uids) {
+      e.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (sdkVersionBiggerThan32) {
+                    GeneratedStatsLog.write(atomId, success, protocol, cipherSuite,
+                        duration, source.ordinal(), uids);
+                } else {
+                    ReflexiveStatsEvent event = ReflexiveStatsEvent.buildEvent(
+                            atomId, success, protocol, cipherSuite, duration,
+                            source.ordinal(), uids);
+                    ReflexiveStatsLog.write(event);
+                }
+            }
+        });
+    }
+
+
+    static Object getSdkVersion() {
+        try {
+            OptionalMethod getSdkVersion =
+                    new OptionalMethod(Class.forName("dalvik.system.VMRuntime"),
+                                        "getSdkVersion");
+            return getSdkVersion.invokeStatic();
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
+    }
 }
