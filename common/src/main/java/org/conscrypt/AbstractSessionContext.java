@@ -212,6 +212,8 @@ abstract class AbstractSessionContext implements SSLSessionContext {
         byte[] idVerifierArray = spakeKeyManager.getIdVerifier();
         byte[] pwArray = spakeKeyManager.getPassword();
         boolean isClient = spakeKeyManager.isClient();
+        int clientHandshakeLimit = spakeKeyManager.getClientHandshakeLimit();
+        int serverHandshakeLimit = spakeKeyManager.getServerHandshakeLimit();
         lock.writeLock().lock();
         try {
             if (isValid()) {
@@ -221,6 +223,8 @@ abstract class AbstractSessionContext implements SSLSessionContext {
                             idProverArray,
                             idVerifierArray,
                             isClient,
+                            clientHandshakeLimit,
+                            serverHandshakeLimit,
                             sslCtxNativePointer,
                             this);
             }

@@ -32,14 +32,18 @@ public class Spake2PlusKeyManager implements KeyManager {
     private final byte[] idProver;
     private final byte[] idVerifier;
     private final boolean isClient;
+    private final int clientHandshakeLimit;
+    private final int serverHandshakeLimit;
 
     Spake2PlusKeyManager(byte[] context, byte[] password, byte[] idProver,
-            byte[] idVerifier, boolean isClient) {
+            byte[] idVerifier, boolean isClient, int clientHandshakeLimit, int serverHandshakeLimit) {
         this.context = context == null ? new byte[0] : context;
         this.password = password;
         this.idProver = idProver == null ? new byte[0] : idProver;
         this.idVerifier = idVerifier == null ? new byte[0] : idVerifier;
         this.isClient = isClient;
+        this.clientHandshakeLimit = clientHandshakeLimit;
+        this.serverHandshakeLimit = serverHandshakeLimit;
     }
 
     public String chooseEngineAlias(String keyType, Principal[] issuers,
@@ -70,5 +74,13 @@ public class Spake2PlusKeyManager implements KeyManager {
 
     public boolean isClient() {
         return isClient;
+    }
+
+    public int getClientHandshakeLimit() {
+        return clientHandshakeLimit;
+    }
+
+    public int getServerHandshakeLimit() {
+        return serverHandshakeLimit;
     }
 }

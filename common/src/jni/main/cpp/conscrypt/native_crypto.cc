@@ -11069,16 +11069,23 @@ static void NativeCrypto_SSL_CTX_set_spake_credential(JNIEnv* env, jclass,
                                                       jbyteArray id_prover_array,
                                                       jbyteArray id_verifier_array,
                                                       jboolean is_client,
+                                                      jint client_handshake_limit,
+                                                      jint server_handshake_limit,
                                                       jlong ssl_ctx_address,
                                                       CONSCRYPT_UNUSED jobject holder) {
     CHECK_ERROR_QUEUE_ON_RETURN;
-    JNI_TRACE("SSL_CTX_set_spake_credential(%p, %p, %p, %p, %d, %lld)", context, pw_array,
-              id_prover_array, id_verifier_array, is_client, ssl_ctx_address);
+    JNI_TRACE("SSL_CTX_set_spake_credential(%p, %p, %p, %p, %d, %d, %d, %lld)", context, pw_array,
+              id_prover_array, id_verifier_array, is_client, client_handshake_limit,
+              server_handshake_limit, ssl_ctx_address);
 
     SSL_CTX* ssl_ctx = to_SSL_CTX(env, ssl_ctx_address, true);
 
-    JNI_TRACE("SSL_CTX_set_spake_credential(%p, %p, %p, %p, %d, %p)", context, pw_array,
-              id_prover_array, id_verifier_array, is_client, ssl_ctx);
+    std::size_t client_limit = static_cast<std::size_t>(client_handshake_limit);
+    std::size_t server_limit = static_cast<std::size_t>(server_handshake_limit);
+
+    JNI_TRACE("SSL_CTX_set_spake_credential(%p, %p, %p, %p, %d,% d, %d, %p)", context, pw_array,
+              id_prover_array, id_verifier_array, is_client, client_handshake_limit,
+              server_handshake_limit, ssl_ctx);
 
     if (context == nullptr || pw_array == nullptr || id_prover_array == nullptr ||
         id_verifier_array == nullptr) {
@@ -11141,7 +11148,7 @@ static void NativeCrypto_SSL_CTX_set_spake_credential(JNIEnv* env, jclass,
             /* client_identity_len= */ id_prover_bytes.size(),
             /* server_identity= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
             /* server_identity_len= */ id_verifier_bytes.size(),
-            /* attempts= */ 1,
+            /* attempts= */ client_handshake_limit,
             /* w0= */ pw_verifier_w0,
             /* w0_len= */ sizeof(pw_verifier_w0),
             /* w1= */ pw_verifier_w1,
@@ -11155,7 +11162,7 @@ static void NativeCrypto_SSL_CTX_set_spake_credential(JNIEnv* env, jclass,
             /* client_identity_len= */ id_prover_bytes.size(),
             /* server_identity= */ reinterpret_cast<const uint8_t*>(id_verifier_bytes.get()),
             /* server_identity_len= */ id_verifier_bytes.size(),
-            /* attempts= */ 1,
+            /* attempts= */ server_handshake_limit,
             /* w0= */ pw_verifier_w0,
             /* w0_len= */ sizeof(pw_verifier_w0),
             /* registration_record= */ registration_record,
