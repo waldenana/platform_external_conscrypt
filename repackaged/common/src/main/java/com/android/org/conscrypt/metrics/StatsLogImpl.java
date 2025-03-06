@@ -31,6 +31,7 @@ import static com.android.org.conscrypt.metrics.ConscryptStatsLog.CERTIFICATE_TR
 import static com.android.org.conscrypt.metrics.ConscryptStatsLog.CERTIFICATE_TRANSPARENCY_VERIFICATION_REPORTED__RESULT__RESULT_UNKNOWN;
 import static com.android.org.conscrypt.metrics.ConscryptStatsLog.TLS_HANDSHAKE_REPORTED;
 
+import android.graphics.ImageDecoder.Source;
 import com.android.org.conscrypt.Internal;
 import com.android.org.conscrypt.Platform;
 import com.android.org.conscrypt.ct.LogStore;
@@ -138,13 +139,24 @@ public final class StatsLogImpl implements StatsLog {
         }
     }
 
+    private static final boolean sdkVersionBiggerThan32;
+
+    static {
+        sdkVersionBiggerThan32 = Platform.isSdkGreater(32);
+    }
+
     private void write(int atomId, boolean success, int protocol, int cipherSuite, int duration,
             int source, int[] uids) {
         e.execute(new Runnable() {
             @Override
             public void run() {
-                ConscryptStatsLog.write(
+                if (sdkVersionBiggerThan32) {
+                    GeneratedStatsLog.write(atomId, success, protocol, cipherSuite,
+                        duration, source, uids);
+                } else {
+                    ConscryptStatsLog.write(
                         atomId, success, protocol, cipherSuite, duration, source, uids);
+                }
             }
         });
     }
