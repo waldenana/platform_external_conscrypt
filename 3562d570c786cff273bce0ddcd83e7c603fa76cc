@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51a006d_d5e35f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567049
+      },
+      "writtenOn": "2025-03-06T17:38:27Z",
+      "side": 1,
+      "message": "I increase it from 5 to 16. I have one question on the codes a few lines above.",
+      "revId": "3562d570c786cff273bce0ddcd83e7c603fa76cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f59e7e_f35c069e",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11144,
+      "author": {
+        "id": 1567049
+      },
+      "writtenOn": "2025-03-06T17:38:27Z",
+      "side": 1,
+      "message": "Is this limit also used by the client\u003eserver connection or not used at all?",
+      "range": {
+        "startLine": 11144,
+        "startChar": 28,
+        "endLine": 11144,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d6719cb_54475f6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+              "range": {
+                "startLine": 11144,
+                "startChar": 0,
+                "endLine": 11145,
+                "endChar": 0
+              },
+              "replacement": "            /* attempts\u003d */ 16,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3562d570c786cff273bce0ddcd83e7c603fa76cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
