@@ -15,7 +15,9 @@
  */
 package org.conscrypt.metrics;
 
+import org.conscrypt.metrics.GeneratedStatsLog;
 import org.conscrypt.Internal;
+import org.conscrypt.Platform;
 
 /**
  * Reimplement with reflection calls the logging class,

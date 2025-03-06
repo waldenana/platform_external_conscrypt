@@ -138,13 +138,24 @@ public final class StatsLogImpl implements StatsLog {
         }
     }
 
+    private static final boolean sdkVersionBiggerThan32;
+
+    static {
+        sdkVersionBiggerThan32 = Platform.isisSdkGreater(32);
+    }
+
     private void write(int atomId, boolean success, int protocol, int cipherSuite, int duration,
             int source, int[] uids) {
         e.execute(new Runnable() {
             @Override
             public void run() {
-                ConscryptStatsLog.write(
+                if (sdkVersionBiggerThan32) {
+                    GeneratedStatsLog.write(atomId, success, protocol, cipherSuite,
+                        duration, source.ordinal(), uids);
+                } else {
+                    ConscryptStatsLog.write(
                         atomId, success, protocol, cipherSuite, duration, source, uids);
+                }
             }
         });
     }
