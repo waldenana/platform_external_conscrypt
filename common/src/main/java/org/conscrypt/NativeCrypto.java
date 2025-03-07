@@ -660,6 +660,8 @@ public final class NativeCrypto {
             byte[] id_prover_array,
             byte[] id_verifier_array,
             boolean is_client,
+            int client_handshake_limit,
+            int server_handshake_limit,
             long ssl_ctx,
             AbstractSessionContext holder)
         throws SSLException;
