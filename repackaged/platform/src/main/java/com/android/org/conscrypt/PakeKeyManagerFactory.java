@@ -109,9 +109,13 @@ public class PakeKeyManagerFactory extends KeyManagerFactorySpi {
             byte[] idVerifier = clientParams.getServerId();
             byte[] context = option.getMessageComponent("context");
             byte[] password = option.getMessageComponent("password");
+            int clientHandshakeLimit =
+                    option.getMessageComponent("client-handshake-limit") != null
+                            ? option.getMessageComponent("client-handshake-limit")[0]
+                            : 1;
             if (password != null) {
                 return new KeyManager[] {new Spake2PlusKeyManager(
-                        context, password, idProver, idVerifier, true)};
+                        context, password, idProver, idVerifier, true, clientHandshakeLimit)};
             }
             break;
         }
@@ -130,9 +134,20 @@ public class PakeKeyManagerFactory extends KeyManagerFactorySpi {
                 byte[] idVerifier = link.getServerId();
                 byte[] context = option.getMessageComponent("context");
                 byte[] password = option.getMessageComponent("password");
+                int serverHandshakeLimit =
+                        option.getMessageComponent("server-handshake-limit") != null
+                                ? option.getMessageComponent("server-handshake-limit")[0]
+                                : 1;
                 if (password != null) {
-                    return new KeyManager[] {new Spake2PlusKeyManager(
-                            context, password, idProver, idVerifier, false)};
+                    return new KeyManager[] {
+                        new Spake2PlusKeyManager(
+                                context,
+                                password,
+                                idProver,
+                                idVerifier,
+                                false,
+                                serverHandshakeLimit)
+                    };
                 }
                 break;
             }
