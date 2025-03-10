@@ -84,6 +84,49 @@ public class PakeOptionTest {
         assertNull(option.getMessageComponent("non_existing_key"));
     }
 
+    @Test
+    @RequiresFlagsEnabled(com.android.org.conscrypt.flags.Flags.FLAG_SPAKE2PLUS_API)
+    public void testBuilder_spake2Plus_passwordWithHandshakeLimits() {
+        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                .addMessageComponent("password", new byte[] {1, 2, 3})
+                .addMessageComponent("server-handshake-limit", new byte[] {16})
+                .addMessageComponent("client-handshake-limit", new byte[] {16})
+                .build();
+        assertNotNull(option.getMessageComponent("password"));
+        assertNotNull(option.getMessageComponent("server-handshake-limit"));
+        assertNotNull(option.getMessageComponent("client-handshake-limit"));
+    }
+
+    @Test(expected = InvalidParameterException.class)
+    @RequiresFlagsEnabled(com.android.org.conscrypt.flags.Flags.FLAG_SPAKE2PLUS_API)
+    public void testBuilder_spake2Plus_passwordInvalidServerHandshakeLimit1() {
+        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                .addMessageComponent("password", new byte[] {1, 2, 3})
+                .addMessageComponent("server-handshake-limit", new byte[] {64})
+                .addMessageComponent("client-handshake-limit", new byte[] {16})
+                .build();
+    }
+
+    @Test(expected = InvalidParameterException.class)
+    @RequiresFlagsEnabled(com.android.org.conscrypt.flags.Flags.FLAG_SPAKE2PLUS_API)
+    public void testBuilder_spake2Plus_passwordInvalidServerHandshakeLimit2() {
+        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                .addMessageComponent("password", new byte[] {1, 2, 3})
+                .addMessageComponent("server-handshake-limit", new byte[] {0})
+                .addMessageComponent("client-handshake-limit", new byte[] {16})
+                .build();
+    }
+
+    @Test(expected = InvalidParameterException.class)
+    @RequiresFlagsEnabled(com.android.org.conscrypt.flags.Flags.FLAG_SPAKE2PLUS_API)
+    public void testBuilder_spake2Plus_passwordInvalidClientHandshakeLimit() {
+        PakeOption option = new PakeOption.Builder("SPAKE2PLUS_PRERELEASE")
+                .addMessageComponent("password", new byte[] {1, 2, 3})
+                .addMessageComponent("server-handshake-limit", new byte[] {16})
+                .addMessageComponent("client-handshake-limit", new byte[] {64})
+                .build();
+    }
+
     @Test(expected = InvalidParameterException.class)
     @RequiresFlagsEnabled(com.android.org.conscrypt.flags.Flags.FLAG_SPAKE2PLUS_API)
     public void testBuilder_invalidSpake2Plus_noPassword() {
