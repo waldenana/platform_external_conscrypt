@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b57156_380d58a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567049
+      },
+      "writtenOn": "2025-03-10T16:23:15Z",
+      "side": 1,
+      "message": "To clarify, it includes the total number of successful and unsuccesful SPAKE2+ attempts as Osmosis uses HTTP 1.1 and requires multiple HTTP connections. Thanks.",
+      "revId": "a1b9111374c5eb9953f01a37a49bd05855720856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
