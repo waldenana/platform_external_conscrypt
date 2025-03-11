@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d5bded_0cf306c0",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11078,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55899a7_aa7861cd",
+      "range": {
+        "startLine": 11078,
+        "startChar": 14,
+        "endLine": 11078,
+        "endChar": 31
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c649f4f_f32e8073",
@@ -70,6 +94,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5fc822_adb57a4f",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11181,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f17d91_fa902a80",
+      "range": {
+        "startLine": 11181,
+        "startChar": 59,
+        "endLine": 11181,
+        "endChar": 98
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04db3dbb_1e66c3f4",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11181,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c649f4f_f32e8073",
+      "range": {
+        "startLine": 11181,
+        "startChar": 68,
+        "endLine": 11181,
+        "endChar": 98
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71107945_5c0951c7",
+        "filename": "common/src/jni/main/cpp/conscrypt/native_crypto.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 11181,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f17d91_fa902a80",
+      "range": {
+        "startLine": 11181,
+        "startChar": 59,
+        "endLine": 11181,
+        "endChar": 98
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170a9692_09a7268d",
@@ -83,6 +179,24 @@
       "writtenOn": "2025-03-11T11:28:22Z",
       "side": 1,
       "message": "I\u0027d prefer if you add some helper method, getByteComponent, that takes in `byte[]` and `String` for key and returns the int from the first byte.",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef56ef5_3386cfcb",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170a9692_09a7268d",
       "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +236,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11589baa_6c99f751",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done. I added that in the API class but as a private constant.",
+      "parentUuid": "7436b46b_599fb109",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7292781_2e6e1de4",
@@ -139,6 +271,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1af9381_5cfa43a3",
+        "filename": "platform/src/test/java/org/conscrypt/PakeKeyManagerFactoryTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "I\u0027d also like to check that passing in the client-handshake-limit truly only affects the KeyManagers for clients. the Spake2PlusKeyManager is a single object for both clients and servers and has a single getHandshakeLimit() method and parameter, so I wanted to double check it is only populated for the right one.",
+      "parentUuid": "c7292781_2e6e1de4",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d8516c_a21ddfea",
@@ -152,6 +302,30 @@
       "writtenOn": "2025-03-10T18:27:27Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Error Prone: [UnusedVariable] The local variable \u0027option\u0027 is never read.\n\nAnalyzer Description: Warnings generated by errorprone.\nOwner: farivar@google.com\n\n    [UnusedVariable] The local variable \u0027option\u0027 is never read.\n            PakeOption option \u003d new PakeOption.Builder(\"SPAKE2PLUS_PRERELEASE\")\n                       ^\n        (see https://errorprone.info/bugpattern/UnusedVariable)\n      Did you mean to remove this line or \u0027new PakeOption.Builder(\"SPAKE2PLUS_PRERELEASE\")\u0027?\n\nUse `m RUN_ERROR_PRONE\u003dtrue MyModule` to reproduce locally.\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P92089448/targets/errorprone-trunk_staging, but may also be present on other builds.\n\nThis is a different branch than your cl originated on (it was automerged), and thus might better reflect the state of the code in the git_main branch.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 75
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973c1035_1c2c2da6",
+        "filename": "publicapi/src/test/java/android/net/ssl/PakeOptionTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d8516c_a21ddfea",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -185,6 +359,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeb58eb_1f22f4f6",
+        "filename": "publicapi/src/test/java/android/net/ssl/PakeOptionTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5876a8_a64dc0b0",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 75
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d376dd40_1c4840c8",
@@ -198,6 +396,30 @@
       "writtenOn": "2025-03-10T18:27:27Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Error Prone: [UnusedVariable] The local variable \u0027option\u0027 is never read.\n\nAnalyzer Description: Warnings generated by errorprone.\nOwner: farivar@google.com\n\n    [UnusedVariable] The local variable \u0027option\u0027 is never read.\n            PakeOption option \u003d new PakeOption.Builder(\"SPAKE2PLUS_PRERELEASE\")\n                       ^\n        (see https://errorprone.info/bugpattern/UnusedVariable)\n      Did you mean to remove this line or \u0027new PakeOption.Builder(\"SPAKE2PLUS_PRERELEASE\")\u0027?\n\nUse `m RUN_ERROR_PRONE\u003dtrue MyModule` to reproduce locally.\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P92089448/targets/errorprone-trunk_staging, but may also be present on other builds.\n\nThis is a different branch than your cl originated on (it was automerged), and thus might better reflect the state of the code in the git_main branch.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 75
+      },
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d30bb98_c018b435",
+        "filename": "publicapi/src/test/java/android/net/ssl/PakeOptionTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:27:38Z",
+      "side": 1,
+      "message": "Done. Just switched everything to AssertThrows which is better anyways",
+      "parentUuid": "d376dd40_1c4840c8",
       "range": {
         "startLine": 123,
         "startChar": 0,
