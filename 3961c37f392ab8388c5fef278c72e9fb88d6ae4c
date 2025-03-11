@@ -72,6 +72,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "170a9692_09a7268d",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-03-11T11:28:22Z",
+      "side": 1,
+      "message": "I\u0027d prefer if you add some helper method, getByteComponent, that takes in `byte[]` and `String` for key and returns the int from the first byte.",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1216c62d_0147da5a",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-03-11T11:28:22Z",
+      "side": 1,
+      "message": "nit: I assume it\u0027s fine to limit this to 256.",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7292781_2e6e1de4",
+        "filename": "platform/src/test/java/org/conscrypt/PakeKeyManagerFactoryTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-03-11T11:28:22Z",
+      "side": 1,
+      "message": "Why do you need the server side in this test?",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2d8516c_a21ddfea",
         "filename": "publicapi/src/test/java/android/net/ssl/PakeOptionTest.java",
         "patchSetId": 12
