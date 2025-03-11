@@ -956,7 +956,12 @@ final public class Platform {
         return Source.SOURCE_GMS;
     }
 
+    public static void countCipherUsage(int cipherId, inh modeId, int paddingId) {
+        ConscryptStatsLog.write(cipherId, modeId, paddingId);
+    }
+
     // Only called from StatsLogImpl, so protected by build version check above.
+
     @TargetApi(30)
     public static int[] getUids() {
         return new int[] {Os.getuid(), Binder.getCallingUid()};

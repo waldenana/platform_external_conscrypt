@@ -111,18 +111,19 @@ public abstract class OpenSSLSocketImpl extends AbstractConscryptSocket {
     /**
      * @deprecated NPN is not supported
      */
+    @Override
     @Deprecated
-    @SuppressWarnings("InlineMeSuggester")
     public final byte[] getNpnSelectedProtocol() {
-        return null;
+        return super.getNpnSelectedProtocol();
     }
 
     /**
      * @deprecated NPN is not supported
      */
+    @Override
     @Deprecated
-    @SuppressWarnings("InlineMeSuggester")
     public final void setNpnProtocols(byte[] npnProtocols) {
+        super.setNpnProtocols(npnProtocols);
     }
 
     /**

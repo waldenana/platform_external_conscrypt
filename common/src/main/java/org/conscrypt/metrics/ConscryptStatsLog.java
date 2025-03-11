@@ -47,6 +47,7 @@ public final class ConscryptStatsLog {
      * Usage: StatsLog.write(StatsLog.TLS_HANDSHAKE_REPORTED, boolean success, int protocol, int cipher_suite, int handshake_duration_millis, int source, int[] uid);<br>
      */
     public static final int TLS_HANDSHAKE_REPORTED = 317;
+    public static final int CONSCRYPT_CIPHER_USED = 500;
 
     /**
      * CertificateTransparencyLogListStateChanged certificate_transparency_log_list_state_changed<br>

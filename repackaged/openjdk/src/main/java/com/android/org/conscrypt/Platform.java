@@ -848,6 +848,9 @@ final public class Platform {
         return null;
     }
 
+    @SuppressWarnings("unused")
+    public static void countCipherUsage(int cipherId, int modeId, int paddingId) {}
+
     public static boolean isJavaxCertificateSupported() {
         return JAVA_VERSION < 15;
     }

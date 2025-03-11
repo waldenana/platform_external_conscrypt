@@ -86,6 +86,28 @@ public class ReflexiveStatsEvent {
         return builder.build();
     }
 
+    public static ReflexiveStatsEvent buildEvent(
+        int atomId, int cipherId, int modeId, int paddingId) {
+        ReflexiveStatsEvent.Builder builder = ReflexiveStatsEvent.newBuilder();
+        builder.setAtomId(atomId);
+        builder.writeInt(cipherId);
+        builder.writeInt(modeId);
+        builder.writeInt(paddingId);
+        builder.usePooledBuffer();
+        return builder.build();
+    }
+
+    static Object getSdkVersion() {
+        try {
+            OptionalMethod getSdkVersion =
+                    new OptionalMethod(Class.forName("dalvik.system.VMRuntime"),
+                                        "getSdkVersion");
+            return getSdkVersion.invokeStatic();
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
+    }
+
     public static final class Builder {
         private static final Class<?> c_statsEvent_Builder;
         private static final OptionalMethod setAtomId;

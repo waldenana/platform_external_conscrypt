@@ -51,29 +51,17 @@ public final class OpenSSLProvider extends Provider {
 
     @SuppressWarnings("deprecation")
     public OpenSSLProvider(String providerName) {
-        this(providerName, Platform.provideTrustManagerByDefault(), "TLSv1.3",
-            Platform.DEPRECATED_TLS_V1, Platform.ENABLED_TLS_V1);
+        this(providerName, Platform.provideTrustManagerByDefault(), "TLSv1.3");
     }
 
-    OpenSSLProvider(String providerName, boolean includeTrustManager,
-            String defaultTlsProtocol) {
-        this(providerName, includeTrustManager, defaultTlsProtocol,
-            Platform.DEPRECATED_TLS_V1, Platform.ENABLED_TLS_V1);
-    }
-
-    OpenSSLProvider(String providerName, boolean includeTrustManager,
-            String defaultTlsProtocol, boolean deprecatedTlsV1,
-            boolean enabledTlsV1) {
+    OpenSSLProvider(String providerName, boolean includeTrustManager, String defaultTlsProtocol) {
         super(providerName, 1.0, "Android's OpenSSL-backed security provider");
 
         // Ensure that the native library has been loaded.
         NativeCrypto.checkAvailability();
 
-        if (!deprecatedTlsV1 && !enabledTlsV1) {
-            throw new IllegalArgumentException("TLSv1 is not deprecated and cannot be disabled.");
-        }
         // Make sure the platform is initialized.
-        Platform.setup(deprecatedTlsV1, enabledTlsV1);
+        Platform.setup();
 
         /* === SSL Contexts === */
         String classOpenSSLContextImpl = PREFIX + "OpenSSLContextImpl";
@@ -530,38 +518,13 @@ public final class OpenSSLProvider extends Provider {
         put("CertificateFactory.X509", PREFIX + "OpenSSLX509CertificateFactory");
         put("Alg.Alias.CertificateFactory.X.509", "X509");
 
-        /* === HPKE === */
-        String baseClass = classExists("android.crypto.hpke.HpkeSpi")
-                ? PREFIX + "AndroidHpkeSpi"
-                : PREFIX + "HpkeImpl";
-
+        /* === HPKE - Conscrypt internal only === */
         put("ConscryptHpke.DHKEM_X25519_HKDF_SHA256/HKDF_SHA256/AES_128_GCM",
-                baseClass + "$X25519_AES_128");
-        put("Alg.Alias.ConscryptHpke.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM",
-                "DHKEM_X25519_HKDF_SHA256/HKDF_SHA256/AES_128_GCM");
+            PREFIX + "HpkeImpl$X25519_AES_128");
         put("ConscryptHpke.DHKEM_X25519_HKDF_SHA256/HKDF_SHA256/AES_256_GCM",
-                baseClass + "$X25519_AES_256");
-        put("Alg.Alias.ConscryptHpke.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM",
-                "DHKEM_X25519_HKDF_SHA256/HKDF_SHA256/AES_256_GCM");
+            PREFIX + "HpkeImpl$X25519_AES_256");
         put("ConscryptHpke.DHKEM_X25519_HKDF_SHA256/HKDF_SHA256/CHACHA20POLY1305",
-                baseClass + "$X25519_CHACHA20");
-        put("Alg.Alias.ConscryptHpke.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_GhpkeCHACHA20POLY1305",
-                "DHKEM_X25519_HKDF_SHA256/HKDF_SHA256/CHACHA20POLY1305");
-
-        /* === PAKE === */
-        if (Platform.isPakeSupported()) {
-            put("TrustManagerFactory.PAKE", PREFIX + "PakeTrustManagerFactory");
-            put("KeyManagerFactory.PAKE", PREFIX + "PakeKeyManagerFactory");
-        }
-    }
-
-    private boolean classExists(String classname) {
-        try {
-            Class.forName(classname);
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
-        return true;
+            PREFIX + "HpkeImpl$X25519_CHACHA20");
     }
 
     private void putMacImplClass(String algorithm, String className) {

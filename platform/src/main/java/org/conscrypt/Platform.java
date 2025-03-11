@@ -560,6 +560,10 @@ final public class Platform {
         return System.currentTimeMillis();
     }
 
+    public static void countCipherUsage(int cipherId, int modeId, int paddingId) {
+        ConscryptStatsLog.write(cipherId, modeId, paddingId);
+    }
+
     public static StatsLog getStatsLog() {
         return StatsLogImpl.getInstance();
     }

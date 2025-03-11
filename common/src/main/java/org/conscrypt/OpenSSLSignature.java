@@ -166,7 +166,6 @@ public class OpenSSLSignature extends SignatureSpi {
 
     @Deprecated
     @Override
-    @SuppressWarnings("InlineMeSuggester")
     protected Object engineGetParameter(String param) throws InvalidParameterException {
         return null;
     }
@@ -454,7 +453,9 @@ public class OpenSSLSignature extends SignatureSpi {
                                 saltSizeBytes,
                                 TRAILER_FIELD_BC_ID));
                 return result;
-            } catch (NoSuchAlgorithmException | InvalidParameterSpecException e) {
+            } catch (NoSuchAlgorithmException e) {
+                throw new ProviderException("Failed to create PSS AlgorithmParameters", e);
+            } catch (InvalidParameterSpecException e) {
                 throw new ProviderException("Failed to create PSS AlgorithmParameters", e);
             }
         }

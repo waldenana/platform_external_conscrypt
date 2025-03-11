@@ -137,10 +137,10 @@ public abstract class OpenSSLSocketImpl extends AbstractConscryptSocket {
      */
     @android.compat.annotation.UnsupportedAppUsage
     @libcore.api.CorePlatformApi(status = libcore.api.CorePlatformApi.Status.STABLE)
+    @Override
     @Deprecated
-    @SuppressWarnings("InlineMeSuggester")
     public final byte[] getNpnSelectedProtocol() {
-        return null;
+        return super.getNpnSelectedProtocol();
     }
 
     /**
@@ -148,9 +148,11 @@ public abstract class OpenSSLSocketImpl extends AbstractConscryptSocket {
      */
     @android.compat.annotation.UnsupportedAppUsage
     @libcore.api.CorePlatformApi(status = libcore.api.CorePlatformApi.Status.STABLE)
+    @Override
     @Deprecated
-    @SuppressWarnings("InlineMeSuggester")
-    public final void setNpnProtocols(byte[] npnProtocols) {}
+    public final void setNpnProtocols(byte[] npnProtocols) {
+        super.setNpnProtocols(npnProtocols);
+    }
 
     /**
      * @deprecated use {@link #setApplicationProtocols(String[])} instead.
