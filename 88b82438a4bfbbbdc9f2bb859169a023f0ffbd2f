@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d3d28a_e0fceeca",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-03-11T15:44:57Z",
+      "side": 1,
+      "message": "I think it\u0027s better to just throw an exception here. If somehow there is a mismatch you want to fail quickly and catch such problems during development.",
+      "fixSuggestions": [
+        {
+          "fixId": "078aaa1d_64df951c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "    private static int getHandshakeLimit(PakeOption option, String limitName)\n            throws InvalidAlgorithmParameterException {\n"
+            },
+            {
+              "path": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "            throw new InvalidAlgorithmParameterException(\"Invalid handshake limit\");\n"
+            },
+            {
+              "path": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "    private KeyManager[] initClient() throws InvalidAlgorithmParameterException {\n"
+            },
+            {
+              "path": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    private KeyManager[] initServer() throws InvalidAlgorithmParameterException {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "88b82438a4bfbbbdc9f2bb859169a023f0ffbd2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19919006_bb6abc95",
+        "filename": "publicapi/src/main/java/android/net/ssl/PakeOption.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-03-11T15:44:57Z",
+      "side": 1,
+      "message": "nit: We should make this public later on, or have a public version of it. This will allow a single place where this needs to be set. Maybe it something that can be done for 25Q4, or later.",
+      "revId": "88b82438a4bfbbbdc9f2bb859169a023f0ffbd2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
