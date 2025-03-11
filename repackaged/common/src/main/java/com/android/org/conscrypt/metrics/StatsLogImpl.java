@@ -80,6 +80,11 @@ public final class StatsLogImpl implements StatsLog {
                 Platform.getStatsSource().getId(), Platform.getUids());
     }
 
+    @Override
+    public void countCipherUsage(int cipherId, int modeId, int paddingId) {
+        write(CIPHER_USAGE_REPORTED, cipherId, modeId, paddingId);
+    }
+
     private static int logStoreStateToMetricsState(LogStore.State state) {
         switch (state) {
             case UNINITIALIZED:
@@ -169,6 +174,15 @@ public final class StatsLogImpl implements StatsLog {
                 ConscryptStatsLog.write(atomId, verificationResult, verificationReason,
                         policyCompatVersion, majorVersion, minorVersion, numEmbeddedScts,
                         numOcspScts, numTlsScts);
+            }
+        });
+    }
+
+    private void write(int atomId, int cipherId, int modeId, int paddingId) {
+        e.execute(new Runnable() {
+            @Override
+            public void run() {
+                ConscryptStatsLog.write(atomId, cipherId, modeId, paddingId);
             }
         });
     }
