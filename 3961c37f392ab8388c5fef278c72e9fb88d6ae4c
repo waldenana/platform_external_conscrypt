@@ -106,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7436b46b_599fb109",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2025-03-11T11:29:58Z",
+      "side": 1,
+      "message": "I saw it\u0027s limited to 24 somewhere else. We should check for that here as well. And also use a constant for the max limit. Can we add that in the API? I assume it may be too late to change it.",
+      "parentUuid": "1216c62d_0147da5a",
+      "revId": "3961c37f392ab8388c5fef278c72e9fb88d6ae4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7292781_2e6e1de4",
         "filename": "platform/src/test/java/org/conscrypt/PakeKeyManagerFactoryTest.java",
         "patchSetId": 12
