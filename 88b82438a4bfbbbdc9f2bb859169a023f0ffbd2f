@@ -78,6 +78,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "50ecfd3a_5a7947a3",
+        "filename": "platform/src/main/java/org/conscrypt/PakeKeyManagerFactory.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-11T15:47:39Z",
+      "side": 1,
+      "message": "I thought of doing so but I can\u0027t because that would require modifying the KeyManagerFactorySpi#engineGetKeyManagers API (and I don\u0027t think we want to do that)",
+      "parentUuid": "87d3d28a_e0fceeca",
+      "revId": "88b82438a4bfbbbdc9f2bb859169a023f0ffbd2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19919006_bb6abc95",
         "filename": "publicapi/src/main/java/android/net/ssl/PakeOption.java",
         "patchSetId": 13
