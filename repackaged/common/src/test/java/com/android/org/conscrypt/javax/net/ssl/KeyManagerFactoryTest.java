@@ -21,6 +21,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
@@ -147,6 +148,11 @@ public class KeyManagerFactoryTest {
             } catch (InvalidAlgorithmParameterException expected) {
                 // Ignore
             }
+        }
+
+        if (kmf.getAlgorithm().equals("PAKE")) {
+            assertThrows(KeyStoreException.class, () -> kmf.init(null, null));
+            return; // Functional testing is in PakeKeyManagerFactoryTest
         }
 
         // init with null for default behavior
