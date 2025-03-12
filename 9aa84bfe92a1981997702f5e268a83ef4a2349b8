@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43000c3e_64f28ef9",
+        "filename": "platform/src/main/java/org/conscrypt/Hex.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-03-12T01:22:45Z",
+      "side": 1,
+      "message": "aosp/3538399 for the follow up. Thanks",
+      "parentUuid": "3d5bd408_4c8c8bbb",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "9aa84bfe92a1981997702f5e268a83ef4a2349b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90ca57f_5cc31817",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-09-24T13:48:50Z",
       "side": 1,
       "message": "Nit: Perhaps also remove this occurrence of `InternalUtil` (or update this comment)?",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "9aa84bfe92a1981997702f5e268a83ef4a2349b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c0e7c6_cfb57b44",
+        "filename": "repackaged/platform/src/main/java/com/android/org/conscrypt/Hex.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-03-12T01:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa7d554_1779dbba",
       "range": {
         "startLine": 26,
         "startChar": 32,
