@@ -22,6 +22,30 @@
       },
       "revId": "4baaba997cefeea5390c5e132e6e4b1cf5681fca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2e9a25_28b82951",
+        "filename": "repackaged/openjdk/src/main/java/com/android/org/conscrypt/Platform.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-03-12T22:07:56Z",
+      "side": 1,
+      "message": "I am not changing anything manually here. This is the result of running `srcgen/generate_android_src.sh`.",
+      "parentUuid": "50c07680_fcb9b271",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 49
+      },
+      "revId": "4baaba997cefeea5390c5e132e6e4b1cf5681fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
