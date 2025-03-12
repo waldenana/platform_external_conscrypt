@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c07680_fcb9b271",
+        "filename": "repackaged/openjdk/src/main/java/com/android/org/conscrypt/Platform.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2025-03-12T10:55:13Z",
+      "side": 1,
+      "message": "Why are you changing this?",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 49
+      },
+      "revId": "4baaba997cefeea5390c5e132e6e4b1cf5681fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
