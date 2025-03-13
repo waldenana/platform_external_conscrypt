@@ -33,4 +33,6 @@ public interface StatsLog {
 
     public void reportCTVerificationResult(LogStore logStore, VerificationResult result,
             PolicyCompliance compliance, CertificateTransparencyVerificationReason reason);
+
+    public void countCipherUsage(int cipherId, int modeId, int paddingId);
 }
