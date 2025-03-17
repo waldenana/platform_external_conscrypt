@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25eeceb2_4196016f",
+        "filename": "common/src/main/java/org/conscrypt/ct/LogInfo.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2016367
+      },
+      "writtenOn": "2025-03-17T16:13:56Z",
+      "side": 1,
+      "message": "Call it `TYPE_STATIC_CT_API`? (I\u0027m not familiar with AOSP style guide)",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "644ceee6_35975920",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/src/main/java/org/conscrypt/ct/LogInfo.java",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    public static final int TYPE_STATIC_CT_API \u003d 2;\n"
+            },
+            {
+              "path": "common/src/main/java/org/conscrypt/ct/LogInfo.java",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "            if (type \u003c 0 || type \u003e TYPE_STATIC_CT_API) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "851b76b3c991a2240ecc529b9130a666e97e67fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
