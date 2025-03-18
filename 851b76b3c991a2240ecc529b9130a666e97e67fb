@@ -50,6 +50,30 @@
       ],
       "revId": "851b76b3c991a2240ecc529b9130a666e97e67fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accef30e_7f7ac70d",
+        "filename": "common/src/main/java/org/conscrypt/ct/LogInfo.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2025-03-18T05:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25eeceb2_4196016f",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "851b76b3c991a2240ecc529b9130a666e97e67fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
