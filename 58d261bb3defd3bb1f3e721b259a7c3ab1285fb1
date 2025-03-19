@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537e2314_650f368d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334152
+      },
+      "writtenOn": "2025-03-19T11:01:41Z",
+      "side": 1,
+      "message": "Nice, but could be submitted directly upstream to save you upstreaming it separately......",
+      "revId": "58d261bb3defd3bb1f3e721b259a7c3ab1285fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
